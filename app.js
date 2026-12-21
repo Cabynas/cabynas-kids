@@ -10,11 +10,11 @@ const SHOP = {
    shape: tee | dress | set | romper | jacket | aodai | pants | hoodie | bag | bow */
 const PRODUCTS = [
   // Áo dài Tết thật (ảnh Liena's Closet, Cabynas Kids là đại lý). price:null = "Liên hệ"
-  {id:101, name:"Áo dài Đan Hy (mẹ & bé)", price:319000, cats:["girl","tet","new"], shape:"aodai", colors:["#8E1B24"], bg:"#F3E6DC", imgs:["assets/products/dan-hy-1.jpg","assets/products/dan-hy-2.jpg","assets/products/dan-hy-3.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Vải phối tơ đỏ đô, cúc hoa tết thủ công. Có mẫu đôi mẹ và bé. Giá trên là áo của bé; áo mẹ nhắn shop báo giá."},
-  {id:102, name:"Áo dài Vân Tường", price:479000, cats:["girl","tet","new"], shape:"aodai", colors:["#F4B6C2"], bg:"#F7E9EC", imgs:["assets/products/van-tuong-1.jpg","assets/products/van-tuong-2.jpg","assets/products/van-tuong-3.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Vải tơ hoa thêu màu hồng phấn, tà nhẹ, thêu hoa tinh tế."},
-  {id:103, name:"Áo dài Lam Kỳ", price:769000, cats:["girl","tet","new"], shape:"aodai", colors:["#8FA35A"], bg:"#E8EEDD", imgs:["assets/products/lam-ky-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài xanh cốm in hoa, kèm túi xinh."},
-  {id:104, name:"Áo dài Đào Yến", price:null, cats:["girl","tet"], shape:"aodai", colors:["#E9A6A6"], bg:"#F5E4E2", imgs:["assets/products/dao-yen-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài hồng đào, dáng suông dễ mặc cho bé."},
-  {id:105, name:"Áo dài Tư Kỳ", price:null, cats:["girl","tet"], shape:"aodai", colors:["#7A1C22"], bg:"#EFE0DA", imgs:["assets/products/tu-ky-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài nhung đỏ đô họa tiết vàng, sang và ấm cho ngày Tết."},
+  {id:101, code:"CKAD02", name:"Áo dài Đan Hy (mẹ & bé)", price:319000, cats:["girl","tet","new"], shape:"aodai", colors:["#8E1B24"], bg:"#F3E6DC", imgs:["assets/products/dan-hy-1.jpg","assets/products/dan-hy-2.jpg","assets/products/dan-hy-3.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Vải phối tơ đỏ đô, cúc hoa tết thủ công. Có mẫu đôi mẹ và bé. Giá trên là áo của bé; áo mẹ nhắn shop báo giá."},
+  {id:102, code:"CKAD05", name:"Áo dài Vân Tường", price:479000, cats:["girl","tet","new"], shape:"aodai", colors:["#F4B6C2"], bg:"#F7E9EC", imgs:["assets/products/van-tuong-1.jpg","assets/products/van-tuong-2.jpg","assets/products/van-tuong-3.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Vải tơ hoa thêu màu hồng phấn, tà nhẹ, thêu hoa tinh tế."},
+  {id:103, code:"CKAD16", name:"Áo dài Lam Kỳ", price:769000, cats:["girl","tet","new"], shape:"aodai", colors:["#8FA35A"], bg:"#E8EEDD", imgs:["assets/products/lam-ky-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài xanh cốm in hoa, kèm túi xinh."},
+  {id:104, code:"CKAD17", name:"Áo dài Đào Yến", price:null, cats:["girl","tet"], shape:"aodai", colors:["#E9A6A6"], bg:"#F5E4E2", imgs:["assets/products/dao-yen-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài hồng đào, dáng suông dễ mặc cho bé."},
+  {id:105, code:"CKAD18", name:"Áo dài Tư Kỳ", price:null, cats:["girl","tet"], shape:"aodai", colors:["#7A1C22"], bg:"#EFE0DA", imgs:["assets/products/tu-ky-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài nhung đỏ đô họa tiết vàng, sang và ấm cho ngày Tết."},
   {id:3, name:"Váy nỉ đỏ nơ xinh", price:199000, old:249000, cats:["girl","tet","sale"], shape:"dress", colors:["#E2574C","#F2A48F"], bg:"#FFE3DA", sizes:["90","100","110","120"], desc:"Nỉ da cá co giãn, giữ ấm nhẹ, cổ nơ tháo rời."},
   {id:4, name:"Bộ nỉ khủng long bé trai", price:189000, cats:["boy","new"], shape:"set", colors:["#A9D8C4","#2F3B59"], bg:"#DDF1E8", sizes:["90","100","110","120","130"], desc:"Nỉ bông mềm, bo gấu chắc chắn, in khủng long không bong tróc."},
   {id:5, name:"Body chip sơ sinh cotton", price:119000, cats:["baby","new"], shape:"romper", colors:["#FFF6EC","#F2A48F"], bg:"#FFF0EA", sizes:["59","66","73"], desc:"Cotton 100% organic, cúc bấm đũng tiện thay tã."},
@@ -87,12 +87,12 @@ const pic = (p, cls="") => p.imgs ? `<img class="ph ${cls}" src="${p.imgs[0]}" a
 function card(p){
     const tag = p.cats.includes("tet") && p.imgs ? `<span class="tag sale">Tết 2027</span>` : p.old ? `<span class="tag sale">-${Math.round((1-p.price/p.old)*100)}%</span>` : p.cats.includes("new") ? `<span class="tag new">Mới</span>` : "";
     return `<article class="card"><div class="pic${p.imgs?" photo":""}" data-qv="${p.id}" style="background:${p.bg}">${tag}${pic(p)}<button class="quick" data-qv="${p.id}">Xem nhanh</button></div>
-      <div class="info"><h3 data-qv="${p.id}">${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
+      <div class="info">${p.code?`<span class="code">Mã: ${p.code}</span>`:""}<h3 data-qv="${p.id}">${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
       <div class="swatch">${p.colors.map(c=>`<i style="background:${c}"></i>`).join("")}</div></div></article>`;
 }
 function render(){
   const q = query.trim().toLowerCase();
-  const list = PRODUCTS.filter(p => (filter==="all" || p.cats.includes(filter)) && (!q || p.name.toLowerCase().includes(q)));
+  const list = PRODUCTS.filter(p => (filter==="all" || p.cats.includes(filter)) && (!q || (p.name+" "+(p.code||"")).toLowerCase().includes(q)));
   $("#grid").innerHTML = list.slice(0, shown).map(card).join("");
   $("#moreBtn").hidden = list.length <= shown;
   $("#empty").hidden = list.length > 0;
@@ -121,7 +121,7 @@ $("#menuBtn").onclick = () => $("#nav").classList.toggle("on");
 function openQV(id){
   const p = PRODUCTS.find(x => x.id===id); let size = null, qty = 1;
   $("#qv").innerHTML = `<div class="pic${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p,"main")}${p.imgs&&p.imgs.length>1?`<div class="thumbs">${p.imgs.map(u=>`<img src="${u}" data-big="${u}" alt="">`).join("")}</div>`:""}</div>
-    <div class="d"><h3>${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
+    <div class="d">${p.code?`<span class="code">Mã: ${p.code}</span>`:""}<h3>${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
     <p class="desc">${esc(p.desc)}</p>
     <div class="opt"><label>Chọn size <a href="#size" data-close style="color:var(--peach-d);font-weight:600;font-size:13px">(xem bảng size)</a></label><div class="sizes">${p.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join("")}</div></div>
     <div class="opt"><label>Số lượng</label><div class="qty"><button data-q="-1">−</button><input id="qvQty" value="1" inputmode="numeric"><button data-q="1">+</button></div></div>
@@ -145,7 +145,7 @@ const lineTotal = (p,i) => p.price==null ? "Liên hệ" : vnd(p.price*i.qty);
 function drawCart(){
   $("#cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
   if(!cart.length){ $("#cartBody").innerHTML = `<p class="empty">Giỏ hàng đang trống.<br>Mẹ dạo một vòng chọn đồ cho bé nhé 🌷</p>`; $("#cartFoot").innerHTML=""; return; }
-  $("#cartBody").innerHTML = cart.map((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="ci-row"><div class="thumb${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p)}</div><div><h5>${esc(p.name)}</h5><small>Size ${i.size} × ${i.qty}</small><div class="price"><b>${lineTotal(p,i)}</b></div></div><button class="rm" data-rm="${k}" aria-label="Xóa">×</button></div>`; }).join("");
+  $("#cartBody").innerHTML = cart.map((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="ci-row"><div class="thumb${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p)}</div><div><h5>${esc(p.name)}${p.code?` (${p.code})`:""}</h5><small>Size ${i.size} × ${i.qty}</small><div class="price"><b>${lineTotal(p,i)}</b></div></div><button class="rm" data-rm="${k}" aria-label="Xóa">×</button></div>`; }).join("");
   const t = sum(), ship = 0;
   $("#cartFoot").innerHTML = `<div class="total" style="font-weight:500;font-size:14px"><span>Phí ship</span><span>Báo theo khu vực khi chốt đơn</span></div><div class="total"><span>Tạm tính</span><span>${vnd(t+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" + hàng Liên hệ":""}</span></div>
     <form class="form" id="orderForm"><input name="name" placeholder="Tên người nhận" required><input name="phone" placeholder="Số điện thoại" required pattern="0[0-9]{9}"><input name="addr" placeholder="Địa chỉ nhận hàng" required><textarea name="note" rows="2" placeholder="Ghi chú (cân nặng, chiều cao của bé…)"></textarea><button class="btn" type="submit">Đặt hàng</button></form>`;
@@ -159,7 +159,7 @@ $("#cartBtn").onclick = openCart; $("#overlay").onclick = closeCart; document.qu
 /* Đặt hàng: tạm thời gửi nội dung đơn qua Messenger (sau có thể nối Google Sheet) */
 function placeOrder(fd){
   const t = sum(), ship = 0;
-  const lines = cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `- ${p.name} | size ${i.size} | SL ${i.qty} | ${lineTotal(p,i)}`;}).join("\n");
+  const lines = cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `- ${p.code?p.code+" ":""}${p.name} | size ${i.size} | SL ${i.qty} | ${lineTotal(p,i)}`;}).join("\n");
   const msg = `ĐƠN HÀNG CABYNAS KIDS\n${lines}\nPhí ship: báo theo khu vực khi chốt đơn\nTổng: ${vnd(t+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" (chưa gồm hàng giá Liên hệ, shop báo giá sau)":""}\n---\nTên: ${fd.get("name")}\nSĐT: ${fd.get("phone")}\nĐịa chỉ: ${fd.get("addr")}\nGhi chú: ${fd.get("note")||""}`;
   navigator.clipboard?.writeText(msg).catch(()=>{});
   $("#cartBody").innerHTML = `<div style="text-align:center;padding:30px 0"><div style="font-size:48px">🎉</div><h3 style="font-size:24px;margin:8px 0">Cảm ơn mẹ đã đặt hàng!</h3><p style="color:var(--muted)">Cabynas đã sao chép nội dung đơn. Mẹ bấm nút dưới để dán gửi qua Zalo hoặc Messenger, shop xác nhận ngay trong ngày nhé 💛</p></div><pre style="white-space:pre-wrap;background:var(--cream);padding:12px;border-radius:12px;font-size:12.5px">${esc(msg)}</pre>`;
