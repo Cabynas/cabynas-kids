@@ -1,0 +1,164 @@
+/* ====== CẤU HÌNH SHOP: sửa ở đây ====== */
+const SHOP = {
+  phone: "0900000000",              // TODO: số hotline/Zalo thật
+  zalo: "0900000000",               // TODO: số Zalo thật
+  messenger: "https://m.me/cabynaskids",
+  freeship: 499000,
+  shipFee: 30000,
+};
+
+/* ====== SẢN PHẨM (VÍ DỤ – thay bằng hàng thật) ======
+   cats: girl | boy | baby | tet | new | sale | acc
+   shape: tee | dress | set | romper | jacket | aodai | pants | hoodie | bag | bow */
+const PRODUCTS = [
+  {id:1, name:"Áo dài cách tân bé gái Hoa Mai", price:259000, old:299000, cats:["girl","tet","new","sale"], shape:"aodai", colors:["#E2574C","#F7C873"], bg:"#FFE7DC", sizes:["90","100","110","120","130"], desc:"Gấm mềm lót cotton, không cấn da. Kèm băng đô hoa mai."},
+  {id:2, name:"Set áo dài nam bé trai Phúc Lộc", price:269000, cats:["boy","tet","new"], shape:"aodai", colors:["#2F3B59","#F7C873"], bg:"#E9EDF7", sizes:["90","100","110","120","130"], desc:"Áo gấm thêu chữ Phúc, quần lụa mát. Bé mặc chúc Tết, chụp ảnh đều xinh."},
+  {id:3, name:"Váy nỉ đỏ nơ xinh", price:199000, old:249000, cats:["girl","tet","sale"], shape:"dress", colors:["#E2574C","#F2A48F"], bg:"#FFE3DA", sizes:["90","100","110","120"], desc:"Nỉ da cá co giãn, giữ ấm nhẹ, cổ nơ tháo rời."},
+  {id:4, name:"Bộ nỉ khủng long bé trai", price:189000, cats:["boy","new"], shape:"set", colors:["#A9D8C4","#2F3B59"], bg:"#DDF1E8", sizes:["90","100","110","120","130"], desc:"Nỉ bông mềm, bo gấu chắc chắn, in khủng long không bong tróc."},
+  {id:5, name:"Body chip sơ sinh cotton", price:119000, cats:["baby","new"], shape:"romper", colors:["#FFF6EC","#F2A48F"], bg:"#FFF0EA", sizes:["59","66","73"], desc:"Cotton 100% organic, cúc bấm đũng tiện thay tã."},
+  {id:6, name:"Áo thun bé Cabynas Smile", price:99000, cats:["girl","boy","new"], shape:"tee", colors:["#F7C873","#A9D8C4","#F2A48F"], bg:"#FFF3D6", sizes:["90","100","110","120","130"], desc:"Cotton 4 chiều thấm hút mồ hôi, form rộng thoải mái."},
+  {id:7, name:"Áo khoác phao siêu nhẹ", price:299000, old:359000, cats:["girl","boy","sale"], shape:"jacket", colors:["#F2A48F","#A9D8C4","#2F3B59"], bg:"#FFE7DC", sizes:["100","110","120","130"], desc:"Trần bông nhẹ, chống gió, gấp gọn vào túi."},
+  {id:8, name:"Quần jogger bé trai", price:139000, cats:["boy"], shape:"pants", colors:["#2F3B59","#9AA3B8"], bg:"#E9EDF7", sizes:["90","100","110","120","130"], desc:"Nỉ mỏng, cạp chun mềm, có dây rút."},
+  {id:9, name:"Hoodie gấu bông", price:219000, old:259000, cats:["girl","boy","sale"], shape:"hoodie", colors:["#F7C873","#F2A48F"], bg:"#FFF3D6", sizes:["90","100","110","120"], desc:"Mũ tai gấu, lót lông mềm, túi kangaroo."},
+  {id:10, name:"Váy hoa nhí cotton", price:179000, cats:["girl"], shape:"dress", colors:["#A9D8C4","#FFF6EC"], bg:"#DDF1E8", sizes:["90","100","110","120","130"], desc:"Cotton lụa mát, chân váy xòe, khóa lưng an toàn."},
+  {id:11, name:"Set yếm sơ sinh gấu nhỏ", price:159000, cats:["baby","tet"], shape:"romper", colors:["#E2574C","#FFF6EC"], bg:"#FFE3DA", sizes:["59","66","73","90"], desc:"Yếm nỉ đỏ kèm áo cotton, mặc Tết ấm áp."},
+  {id:12, name:"Bộ thun dài tay sọc", price:149000, cats:["boy","girl","baby"], shape:"set", colors:["#F2A48F","#FFF6EC"], bg:"#FFF0EA", sizes:["73","90","100","110"], desc:"Cotton co giãn, mặc nhà hay đi chơi đều hợp."},
+  {id:13, name:"Túi tỏi gấu bông", price:59000, old:79000, cats:["acc","sale"], shape:"bag", colors:["#F2A48F","#F7C873"], bg:"#FFF0EA", sizes:["Freesize"], desc:"Túi đeo chéo mini cho bé đựng đồ chơi, quai điều chỉnh được."},
+  {id:14, name:"Set 5 kẹp nơ tóc", price:45000, cats:["acc","girl","tet"], shape:"bow", colors:["#E2574C","#F7C873"], bg:"#FFE3DA", sizes:["Freesize"], desc:"Kẹp bọc vải mềm, không kéo tóc bé."},
+  {id:15, name:"Combo 5 khăn xô sữa", price:69000, cats:["acc","baby"], shape:"bag", colors:["#A9D8C4","#FFF6EC"], bg:"#DDF1E8", sizes:["Freesize"], desc:"Khăn xô 4 lớp thấm hút tốt, càng giặt càng mềm."},
+];
+
+const CATS = [
+  {key:"new", name:"Hàng mới", shape:"tee", c:"#A9D8C4", bg:"#DDF1E8"},
+  {key:"girl", name:"Bé gái", shape:"dress", c:"#F2A48F", bg:"#FFE3DA"},
+  {key:"boy", name:"Bé trai", shape:"set", c:"#2F3B59", bg:"#E9EDF7"},
+  {key:"baby", name:"Sơ sinh", shape:"romper", c:"#F7C873", bg:"#FFF3D6"},
+  {key:"tet", name:"Đồ Tết", shape:"aodai", c:"#E2574C", bg:"#FFE7DC"},
+  {key:"acc", name:"Phụ kiện", shape:"bow", c:"#F7C873", bg:"#FFF3D6"},
+  {key:"sale", name:"Sale", shape:"jacket", c:"#F2A48F", bg:"#FFF0EA"},
+];
+const LABEL = {all:"Tất cả sản phẩm", new:"Hàng mới về", girl:"Thời trang bé gái", boy:"Thời trang bé trai", baby:"Đồ sơ sinh", tet:"Đồ Tết cho bé", sale:"Đang giảm giá", acc:"Phụ kiện xinh"};
+
+/* ====== Hình minh họa quần áo (thay bằng ảnh thật sau) ====== */
+function art(shape, c1, c2 = "#fff") {
+  const s = {
+    tee:`<path d="M30 22 45 14h30l15 8 14 20-16 9-6-8v57H38V43l-6 8-16-9z" fill="${c1}"/><path d="M48 14a12 10 0 0 0 24 0" fill="#fff" opacity=".8"/><circle cx="52" cy="58" r="3" fill="${c2}"/><circle cx="68" cy="58" r="3" fill="${c2}"/><path d="M50 68q10 9 20 0" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    dress:`<path d="M44 12h8l8 8 8-8h8v26l30 70H14l30-70z" fill="${c1}"/><rect x="44" y="36" width="32" height="7" fill="${c2}"/><path d="M60 36l-9-6v12zM60 36l9-6v12z" fill="${c2}"/><circle cx="40" cy="80" r="3" fill="#fff" opacity=".7"/><circle cx="70" cy="90" r="3" fill="#fff" opacity=".7"/><circle cx="82" cy="72" r="3" fill="#fff" opacity=".7"/>`,
+    set:`<path d="M32 12 46 6h28l14 6 12 18-14 8-4-6v30H38V32l-4 6-14-8z" fill="${c1}"/><path d="M38 68h44l4 46H64l-4-30-4 30H34z" fill="${c2}"/><path d="M48 32q4-6 8 0 4 6 8 0" stroke="#fff" stroke-width="3" fill="none"/><circle cx="60" cy="46" r="6" fill="#fff" opacity=".8"/>`,
+    romper:`<path d="M34 16 48 10h24l14 6 10 16-12 8-4-6v44l-14 26h-8l-6-14-6 14h-8L34 78V34l-4 6-12-8z" fill="${c1}"/><path d="M50 10a10 8 0 0 0 20 0" fill="${c2}"/><circle cx="60" cy="40" r="2.5" fill="${c2}"/><circle cx="60" cy="52" r="2.5" fill="${c2}"/><circle cx="60" cy="64" r="2.5" fill="${c2}"/>`,
+    jacket:`<path d="M30 16 46 8h28l16 8 12 22-14 8-4-8v66H36V38l-4 8-14-8z" fill="${c1}"/><path d="M60 14v96" stroke="${c2}" stroke-width="3"/><path d="M36 40h48M36 60h48M36 80h48M36 100h48" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M46 8q14 14 28 0" fill="none" stroke="${c2}" stroke-width="3"/>`,
+    aodai:`<path d="M42 10h36l10 10 16 26-12 6-10-14v74H38V38L28 52l-12-6 16-26z" fill="${c1}"/><path d="M50 10q10 8 20 0v6q-10 6-20 0z" fill="${c2}"/><path d="M60 16 72 32" stroke="${c2}" stroke-width="3"/><circle cx="56" cy="58" r="7" fill="${c2}" opacity=".9"/><circle cx="68" cy="80" r="5" fill="${c2}" opacity=".7"/><circle cx="50" cy="94" r="4" fill="${c2}" opacity=".6"/>`,
+    pants:`<path d="M36 12h48l6 100H66l-6-62-6 62H30z" fill="${c1}"/><rect x="36" y="12" width="48" height="10" fill="${c2}"/><path d="M58 22v8M62 22v8" stroke="#fff" stroke-width="2"/>`,
+    bag:`<path d="M40 30q20-26 40 0" stroke="${c2}" stroke-width="5" fill="none"/><rect x="28" y="40" width="64" height="56" rx="22" fill="${c1}"/><circle cx="50" cy="62" r="3" fill="${c2}"/><circle cx="70" cy="62" r="3" fill="${c2}"/><path d="M54 74q6 6 12 0" stroke="${c2}" stroke-width="3" fill="none"/>`,
+    bow:`<path d="M60 60 22 36v48zM60 60l38-24v48z" fill="${c1}"/><circle cx="60" cy="60" r="11" fill="${c2}"/>`,
+    hoodie:`<path d="M30 30 44 22h32l14 8 12 22-14 8-4-8v54H36V52l-4 8-14-8z" fill="${c1}"/><path d="M42 24q18-26 36 0-18 12-36 0z" fill="${c1}" stroke="${c2}" stroke-width="3"/><circle cx="42" cy="12" r="7" fill="${c1}"/><circle cx="78" cy="12" r="7" fill="${c1}"/><rect x="44" y="78" width="32" height="16" rx="6" fill="${c2}" opacity=".8"/>`,
+  }[shape];
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`;
+}
+const heroArt = {
+  tet: `<svg viewBox="0 0 300 260"><circle cx="150" cy="130" r="120" fill="#fff" opacity=".7"/><g transform="translate(40 40) scale(1.4)">${art("aodai","#E2574C","#F7C873").replace(/<\/?svg[^>]*>/g,"")}</g><g transform="translate(150 70) scale(1.1)">${art("aodai","#2F3B59","#F7C873").replace(/<\/?svg[^>]*>/g,"")}</g><circle cx="250" cy="40" r="10" fill="#F7C873"/><circle cx="40" cy="220" r="8" fill="#F2A48F"/></svg>`,
+  new: `<svg viewBox="0 0 300 260"><circle cx="150" cy="130" r="120" fill="#fff" opacity=".7"/><path d="M30 40h240" stroke="#2F3B59" stroke-width="3"/><g transform="translate(40 40) scale(1.1)">${art("tee","#A9D8C4","#2F3B59").replace(/<\/?svg[^>]*>/g,"")}</g><g transform="translate(150 40) scale(1.1)">${art("dress","#F2A48F","#F7C873").replace(/<\/?svg[^>]*>/g,"")}</g></svg>`,
+  sale: `<svg viewBox="0 0 300 260"><circle cx="150" cy="130" r="120" fill="#fff" opacity=".7"/><g transform="translate(70 50) scale(1.4)">${art("jacket","#F2A48F","#2F3B59").replace(/<\/?svg[^>]*>/g,"")}</g><circle cx="230" cy="70" r="40" fill="#E2574C"/><text x="230" y="80" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#fff">-30%</text></svg>`,
+};
+
+/* ====== Tiện ích ====== */
+const $ = s => document.querySelector(s);
+const vnd = n => n.toLocaleString("vi-VN") + "đ";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2200); }
+
+/* ====== Banner ====== */
+document.querySelectorAll(".slide-art").forEach(el => el.innerHTML = heroArt[el.dataset.art]);
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0, timer;
+const dots = $("#dots");
+slides.forEach((_, i) => { const b=document.createElement("button"); b.setAttribute("aria-label","Banner "+(i+1)); b.onclick=()=>show(i,true); dots.appendChild(b); });
+function show(i, user){ slides[cur].classList.remove("on"); dots.children[cur].classList.remove("on"); cur=(i+slides.length)%slides.length; slides[cur].classList.add("on"); dots.children[cur].classList.add("on"); if(user){clearInterval(timer);timer=setInterval(()=>show(cur+1),5500);} }
+show(0); timer = setInterval(() => show(cur + 1), 5500);
+
+/* ====== Danh mục ====== */
+$("#cats").innerHTML = CATS.map(c => `<div class="cat" data-go="${c.key}"><div class="ci" style="background:${c.bg}">${art(c.shape,c.c,"#fff")}</div><p>${c.name}</p></div>`).join("");
+
+/* ====== Lưới sản phẩm ====== */
+let filter = "all", query = "", shown = 8;
+function card(p){
+    const tag = p.old ? `<span class="tag sale">-${Math.round((1-p.price/p.old)*100)}%</span>` : p.cats.includes("new") ? `<span class="tag new">Mới</span>` : "";
+    return `<article class="card"><div class="pic" data-qv="${p.id}" style="background:${p.bg}">${tag}${art(p.shape,p.colors[0],p.colors[1]||"#fff")}<button class="quick" data-qv="${p.id}">Xem nhanh</button></div>
+      <div class="info"><h3 data-qv="${p.id}">${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
+      <div class="swatch">${p.colors.map(c=>`<i style="background:${c}"></i>`).join("")}</div></div></article>`;
+}
+function render(){
+  const q = query.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (filter==="all" || p.cats.includes(filter)) && (!q || p.name.toLowerCase().includes(q)));
+  $("#grid").innerHTML = list.slice(0, shown).map(card).join("");
+  $("#moreBtn").hidden = list.length <= shown;
+  $("#empty").hidden = list.length > 0;
+  $("#shopTitle").textContent = q ? `Kết quả cho “${query}”` : LABEL[filter];
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.filter===filter));
+}
+$("#newRow").innerHTML = PRODUCTS.filter(p=>p.cats.includes("new")).map(card).join("");
+document.querySelectorAll("[data-scroll]").forEach(b => b.onclick = () => $("#newRow").scrollBy({left: +b.dataset.scroll*280, behavior:"smooth"}));
+$("#moreBtn").onclick = () => { shown += 8; render(); };
+document.querySelectorAll(".js-zalo").forEach(a => a.href = "https://zalo.me/" + SHOP.zalo);
+document.querySelectorAll(".js-tel").forEach(a => { a.href = "tel:" + SHOP.phone; if(!a.classList.contains("f-call")) a.textContent = SHOP.phone.replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3"); });
+function setFilter(f){ filter=f; query=""; shown=8; $("#searchInput").value=""; render(); }
+render();
+
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"); if (go){ setFilter(go.dataset.go); $("#shop").scrollIntoView(); }
+  const nf = e.target.closest("[data-filter]"); if (nf){ setFilter(nf.dataset.filter); $("#nav").classList.remove("on"); }
+  const qv = e.target.closest("[data-qv]"); if (qv) openQV(+qv.dataset.qv);
+  if (e.target.closest("[data-close]") || e.target.id==="modal") $("#modal").hidden = true;
+});
+$("#searchBtn").onclick = () => { $("#searchbar").classList.toggle("on"); $("#searchInput").focus(); };
+$("#searchInput").oninput = e => { query = e.target.value; filter="all"; shown=99; render(); };
+$("#menuBtn").onclick = () => $("#nav").classList.toggle("on");
+
+/* ====== Xem nhanh ====== */
+function openQV(id){
+  const p = PRODUCTS.find(x => x.id===id); let size = null, qty = 1;
+  $("#qv").innerHTML = `<div class="pic" style="background:${p.bg}">${art(p.shape,p.colors[0],p.colors[1]||"#fff")}</div>
+    <div class="d"><h3>${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
+    <p class="desc">${esc(p.desc)}</p>
+    <div class="opt"><label>Chọn size <a href="#size" data-close style="color:var(--peach-d);font-weight:600;font-size:13px">(xem bảng size)</a></label><div class="sizes">${p.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join("")}</div></div>
+    <div class="opt"><label>Số lượng</label><div class="qty"><button data-q="-1">−</button><input id="qvQty" value="1" inputmode="numeric"><button data-q="1">+</button></div></div>
+    <div class="acts"><button class="btn" id="addBtn">Thêm vào giỏ</button><button class="btn ghost" id="buyBtn">Mua ngay</button></div></div>`;
+  const box = $("#qv");
+  box.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { size=b.dataset.s; box.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b)); });
+  box.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { qty=Math.max(1,(+$("#qvQty").value||1)+ +b.dataset.q); $("#qvQty").value=qty; });
+  const add = () => { qty = Math.max(1, +$("#qvQty").value||1); if(!size){ toast("Mẹ chọn size cho bé nhé 💛"); return false; } addCart(p.id,size,qty); $("#modal").hidden=true; return true; };
+  $("#addBtn").onclick = () => { if(add()) toast("Đã thêm vào giỏ 🧸"); };
+  $("#buyBtn").onclick = () => { if(add()) openCart(); };
+  $("#modal").hidden = false;
+}
+
+/* ====== Giỏ hàng ====== */
+let cart = JSON.parse(localStorage.getItem("cbk_cart") || "[]");
+const save = () => { localStorage.setItem("cbk_cart", JSON.stringify(cart)); drawCart(); };
+function addCart(id,size,qty){ const f = cart.find(i=>i.id===id&&i.size===size); f ? f.qty+=qty : cart.push({id,size,qty}); save(); }
+function sum(){ return cart.reduce((s,i)=>s+PRODUCTS.find(p=>p.id===i.id).price*i.qty,0); }
+function drawCart(){
+  $("#cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+  if(!cart.length){ $("#cartBody").innerHTML = `<p class="empty">Giỏ hàng đang trống.<br>Mẹ dạo một vòng chọn đồ cho bé nhé 🌷</p>`; $("#cartFoot").innerHTML=""; return; }
+  $("#cartBody").innerHTML = cart.map((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="ci-row"><div class="thumb" style="background:${p.bg}">${art(p.shape,p.colors[0],p.colors[1]||"#fff")}</div><div><h5>${esc(p.name)}</h5><small>Size ${i.size} × ${i.qty}</small><div class="price"><b>${vnd(p.price*i.qty)}</b></div></div><button class="rm" data-rm="${k}" aria-label="Xóa">×</button></div>`; }).join("");
+  const t = sum(), ship = t>=SHOP.freeship?0:SHOP.shipFee;
+  $("#cartFoot").innerHTML = `<div class="total" style="font-weight:500;font-size:14px"><span>Phí ship</span><span>${ship?vnd(ship):"Miễn phí"}</span></div><div class="total"><span>Tổng cộng</span><span>${vnd(t+ship)}</span></div>
+    <form class="form" id="orderForm"><input name="name" placeholder="Tên người nhận" required><input name="phone" placeholder="Số điện thoại" required pattern="0[0-9]{9}"><input name="addr" placeholder="Địa chỉ nhận hàng" required><textarea name="note" rows="2" placeholder="Ghi chú (cân nặng, chiều cao của bé…)"></textarea><button class="btn" type="submit">Đặt hàng</button></form>`;
+  $("#orderForm").onsubmit = e => { e.preventDefault(); placeOrder(new FormData(e.target)); };
+}
+$("#cartBody").addEventListener("click", e => { const r=e.target.closest("[data-rm]"); if(r){ cart.splice(+r.dataset.rm,1); save(); } });
+function openCart(){ $("#drawer").classList.add("on"); $("#overlay").hidden=false; }
+function closeCart(){ $("#drawer").classList.remove("on"); $("#overlay").hidden=true; }
+$("#cartBtn").onclick = openCart; $("#overlay").onclick = closeCart; document.querySelector("[data-close-cart]").onclick = closeCart;
+
+/* Đặt hàng: tạm thời gửi nội dung đơn qua Messenger (sau có thể nối Google Sheet) */
+function placeOrder(fd){
+  const t = sum(), ship = t>=SHOP.freeship?0:SHOP.shipFee;
+  const lines = cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `- ${p.name} | size ${i.size} | SL ${i.qty} | ${vnd(p.price*i.qty)}`;}).join("\n");
+  const msg = `ĐƠN HÀNG CABYNAS KIDS\n${lines}\nPhí ship: ${ship?vnd(ship):"Miễn phí"}\nTổng: ${vnd(t+ship)}\n---\nTên: ${fd.get("name")}\nSĐT: ${fd.get("phone")}\nĐịa chỉ: ${fd.get("addr")}\nGhi chú: ${fd.get("note")||""}`;
+  navigator.clipboard?.writeText(msg).catch(()=>{});
+  $("#cartBody").innerHTML = `<div style="text-align:center;padding:30px 0"><div style="font-size:48px">🎉</div><h3 style="font-size:24px;margin:8px 0">Cảm ơn mẹ đã đặt hàng!</h3><p style="color:var(--muted)">Cabynas đã sao chép nội dung đơn. Mẹ bấm nút dưới để dán gửi qua Zalo hoặc Messenger, shop xác nhận ngay trong ngày nhé 💛</p></div><pre style="white-space:pre-wrap;background:var(--cream);padding:12px;border-radius:12px;font-size:12.5px">${esc(msg)}</pre>`;
+  $("#cartFoot").innerHTML = `<a class="btn" href="https://zalo.me/${SHOP.zalo}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:8px;background:#0068FF">Gửi đơn qua Zalo</a><a class="btn ghost" href="${SHOP.messenger}" target="_blank" rel="noopener" style="display:block;text-align:center">Gửi qua Messenger</a>`;
+  cart = []; localStorage.setItem("cbk_cart","[]"); $("#cartCount").textContent = 0;
+}
+drawCart();
