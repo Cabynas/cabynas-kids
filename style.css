@@ -260,3 +260,5 @@ details p{margin-top:8px;color:var(--muted)}
 .ci-row .thumb.photo{overflow:hidden}
 .ci-row .thumb.photo img{width:100%;height:100%;object-fit:cover}
 .slide-art img.hero-photo{width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 24px 24px;margin:20px auto;display:block;box-shadow:0 30px 60px -30px rgba(122,28,34,.6)}
+
+.sizehead{text-align:center;font-size:21px;margin:8px 0 12px}
