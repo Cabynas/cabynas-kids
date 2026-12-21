@@ -1,7 +1,7 @@
 /* ====== CẤU HÌNH SHOP: sửa ở đây ====== */
 const SHOP = {
-  phone: "0900000000",              // TODO: số hotline/Zalo thật
-  zalo: "0900000000",               // TODO: số Zalo thật
+  phone: "0385552366",              // TODO: số hotline/Zalo thật
+  zalo: "0385552366",               // TODO: số Zalo thật
   messenger: "https://m.me/cabynaskids",
   freeship: 499000,
   shipFee: 30000,
@@ -100,7 +100,7 @@ $("#newRow").innerHTML = PRODUCTS.filter(p=>p.cats.includes("new")).map(card).jo
 document.querySelectorAll("[data-scroll]").forEach(b => b.onclick = () => $("#newRow").scrollBy({left: +b.dataset.scroll*280, behavior:"smooth"}));
 $("#moreBtn").onclick = () => { shown += 8; render(); };
 document.querySelectorAll(".js-zalo").forEach(a => a.href = "https://zalo.me/" + SHOP.zalo);
-document.querySelectorAll(".js-tel").forEach(a => { a.href = "tel:" + SHOP.phone; if(!a.classList.contains("f-call")) a.textContent = SHOP.phone.replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3"); });
+document.querySelectorAll(".js-tel").forEach(a => { a.href = "tel:" + SHOP.phone; if(!a.classList.contains("f-call")) a.textContent = SHOP.phone.replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3"); });
 function setFilter(f){ filter=f; query=""; shown=8; $("#searchInput").value=""; render(); }
 render();
 
