@@ -79,7 +79,7 @@ h1,h2,h3,h4,.logo span{font-family:"Baloo 2",cursive;line-height:1.15}
 .sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 22px}
 
 /* Danh mục */
-.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:26px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:26px;max-width:900px;margin-left:auto;margin-right:auto}
 .cat{text-align:center;cursor:pointer}
 .cat .ci{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transition:.25s;overflow:hidden}
 .cat .ci svg{width:62%}
@@ -227,7 +227,7 @@ details p{margin-top:8px;color:var(--muted)}
   .menu-btn{display:grid}
   .head-in{justify-content:space-between}
   .grid{grid-template-columns:repeat(3,1fr)}
-  .cats{grid-template-columns:repeat(4,1fr)}
+  .cats{grid-template-columns:repeat(5,minmax(62px,1fr));gap:10px}.cat p{font-size:12px}
   .usp{grid-template-columns:repeat(2,1fr)}
   .foot-in{grid-template-columns:1fr 1fr}
 }
@@ -264,3 +264,16 @@ details p{margin-top:8px;color:var(--muted)}
 .sizehead{text-align:center;font-size:21px;margin:8px 0 12px}
 
 .code{display:inline-block;font-size:12px;font-weight:700;color:var(--peach-d);background:#FFF0EA;border-radius:6px;padding:1px 7px;margin-bottom:4px;letter-spacing:.3px}
+
+/* Ảnh thật cho danh mục và banner đôi */
+.cat .ci.photo{background:#F3E6DC;border:4px solid #fff;box-shadow:0 10px 24px -14px rgba(47,59,89,.45)}
+.cat .ci.photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.duo-card.photo{color:#fff;min-height:340px;background:#2F3B59}
+.duo-card.photo::before{display:none}
+.duo-card.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:0;transition:transform .5s}
+.duo-card.photo:hover img{transform:scale(1.04)}
+.duo-card.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(40,16,24,.72));z-index:1}
+.duo-card.photo>*:not(img){position:relative;z-index:2}
+.duo-card.photo em{color:#FFE3DA}
+@media (max-width:760px){.duo-card.photo{min-height:300px}}
+[hidden]{display:none!important}

@@ -2,7 +2,7 @@
 const SHOP = {
   phone: "0385552366",              // TODO: số hotline/Zalo thật
   zalo: "0385552366",               // TODO: số Zalo thật
-  messenger: "https://m.me/cabynaskids",
+  messenger: "https://m.me/61597995712659",
 };
 
 /* ====== SẢN PHẨM (VÍ DỤ – thay bằng hàng thật) ======
@@ -10,37 +10,23 @@ const SHOP = {
    shape: tee | dress | set | romper | jacket | aodai | pants | hoodie | bag | bow */
 const PRODUCTS = [
   // Áo dài Tết thật (ảnh Liena's Closet, Cabynas Kids là đại lý). price:null = "Liên hệ"
-  {id:106, code:"CKAD01", name:"Áo dài Hoàng Yến", price:240000, cats:["girl","tet","new"], shape:"aodai", colors:["#D9472B"], bg:"#F6E3DA", imgs:["assets/products/hoang-yen-1.jpg","assets/products/hoang-yen-2.jpg","assets/products/hoang-yen-3.jpg","assets/products/hoang-yen-4.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài Tết họa tiết hoa đỏ cam rực rỡ, có mẫu đôi mẹ và bé. Giá trên là áo của bé; áo mẹ nhắn shop báo giá."},
-  {id:101, code:"CKAD02", name:"Áo dài Đan Hy (mẹ & bé)", price:319000, cats:["girl","tet","new"], shape:"aodai", colors:["#8E1B24"], bg:"#F3E6DC", imgs:["assets/products/dan-hy-1.jpg","assets/products/dan-hy-2.jpg?v=2","assets/products/dan-hy-3.jpg?v=2"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Vải phối tơ đỏ đô, cúc hoa tết thủ công. Có mẫu đôi mẹ và bé. Giá trên là áo của bé; áo mẹ nhắn shop báo giá."},
+  {id:107, code:"CKAD03", name:"Áo dài Nguyệt Cầm", price:319000, cats:["girl","tet","new","hot"], shape:"aodai", colors:["#D46A9A","#F6D3E2"], bg:"#F7E4EC", imgs:["assets/products/nguyet-cam-1.jpg","assets/products/nguyet-cam-2.jpg","assets/products/nguyet-cam-3.jpg","assets/products/nguyet-cam-4.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài 2 lớp: thân trong gấm hoa hồng đậm, áo ngoài voan hồng mỏng nhẹ tay loe, cúc hoa kết đính ngọc. Kèm quần lụa hồng nhạt. Bé mặc chụp ảnh Tết, đi chúc Tết đều xinh."},
+  {id:101, code:"CKAD02", name:"Áo dài Đan Hy (mẹ & bé)", price:319000, cats:["girl","tet","new","hot","mom"], shape:"aodai", colors:["#8E1B24"], bg:"#F3E6DC", imgs:["assets/products/dan-hy-4.jpg","assets/products/dan-hy-5.jpg","assets/products/dan-hy-6.jpg","assets/products/dan-hy-7.jpg","assets/products/dan-hy-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Vải phối tơ đỏ đô, cúc hoa tết thủ công, tay loe mềm. Có mẫu đôi mẹ và bé mặc chụp ảnh Tết rất ăn ý. Giá trên là áo của bé; áo mẹ nhắn shop báo giá."},
+  {id:106, code:"CKAD01", name:"Áo dài Hoàng Yến", price:240000, cats:["girl","tet","new","mom"], shape:"aodai", colors:["#D9472B"], bg:"#F6E3DA", imgs:["assets/products/hoang-yen-1.jpg","assets/products/hoang-yen-2.jpg","assets/products/hoang-yen-3.jpg","assets/products/hoang-yen-4.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài Tết họa tiết hoa đỏ cam rực rỡ, có mẫu đôi mẹ và bé. Giá trên là áo của bé; áo mẹ nhắn shop báo giá."},
   {id:102, code:"CKAD05", name:"Áo dài Vân Tường", price:479000, cats:["girl","tet","new"], shape:"aodai", colors:["#F4B6C2"], bg:"#F7E9EC", imgs:["assets/products/van-tuong-1.jpg","assets/products/van-tuong-2.jpg","assets/products/van-tuong-3.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Vải tơ hoa thêu màu hồng phấn, tà nhẹ, thêu hoa tinh tế."},
   {id:103, code:"CKAD16", name:"Áo dài Lam Kỳ", price:769000, cats:["girl","tet","new"], shape:"aodai", colors:["#8FA35A"], bg:"#E8EEDD", imgs:["assets/products/lam-ky-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài xanh cốm in hoa, kèm túi xinh."},
   {id:104, code:"CKAD17", name:"Áo dài Đào Yến", price:null, cats:["girl","tet"], shape:"aodai", colors:["#E9A6A6"], bg:"#F5E4E2", imgs:["assets/products/dao-yen-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài hồng đào, dáng suông dễ mặc cho bé."},
   {id:105, code:"CKAD18", name:"Áo dài Tư Kỳ", price:null, cats:["girl","tet"], shape:"aodai", colors:["#7A1C22"], bg:"#EFE0DA", imgs:["assets/products/tu-ky-1.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài nhung đỏ đô họa tiết vàng, sang và ấm cho ngày Tết."},
-  {id:3, name:"Váy nỉ đỏ nơ xinh", price:199000, old:249000, cats:["girl","tet","sale"], shape:"dress", colors:["#E2574C","#F2A48F"], bg:"#FFE3DA", sizes:["90","100","110","120"], desc:"Nỉ da cá co giãn, giữ ấm nhẹ, cổ nơ tháo rời."},
-  {id:4, name:"Bộ nỉ khủng long bé trai", price:189000, cats:["boy","new"], shape:"set", colors:["#A9D8C4","#2F3B59"], bg:"#DDF1E8", sizes:["90","100","110","120","130"], desc:"Nỉ bông mềm, bo gấu chắc chắn, in khủng long không bong tróc."},
-  {id:5, name:"Body chip sơ sinh cotton", price:119000, cats:["baby","new"], shape:"romper", colors:["#FFF6EC","#F2A48F"], bg:"#FFF0EA", sizes:["59","66","73"], desc:"Cotton 100% organic, cúc bấm đũng tiện thay tã."},
-  {id:6, name:"Áo thun bé Cabynas Smile", price:99000, cats:["girl","boy","new"], shape:"tee", colors:["#F7C873","#A9D8C4","#F2A48F"], bg:"#FFF3D6", sizes:["90","100","110","120","130"], desc:"Cotton 4 chiều thấm hút mồ hôi, form rộng thoải mái."},
-  {id:7, name:"Áo khoác phao siêu nhẹ", price:299000, old:359000, cats:["girl","boy","sale"], shape:"jacket", colors:["#F2A48F","#A9D8C4","#2F3B59"], bg:"#FFE7DC", sizes:["100","110","120","130"], desc:"Trần bông nhẹ, chống gió, gấp gọn vào túi."},
-  {id:8, name:"Quần jogger bé trai", price:139000, cats:["boy"], shape:"pants", colors:["#2F3B59","#9AA3B8"], bg:"#E9EDF7", sizes:["90","100","110","120","130"], desc:"Nỉ mỏng, cạp chun mềm, có dây rút."},
-  {id:9, name:"Hoodie gấu bông", price:219000, old:259000, cats:["girl","boy","sale"], shape:"hoodie", colors:["#F7C873","#F2A48F"], bg:"#FFF3D6", sizes:["90","100","110","120"], desc:"Mũ tai gấu, lót lông mềm, túi kangaroo."},
-  {id:10, name:"Váy hoa nhí cotton", price:179000, cats:["girl"], shape:"dress", colors:["#A9D8C4","#FFF6EC"], bg:"#DDF1E8", sizes:["90","100","110","120","130"], desc:"Cotton lụa mát, chân váy xòe, khóa lưng an toàn."},
-  {id:11, name:"Set yếm sơ sinh gấu nhỏ", price:159000, cats:["baby","tet"], shape:"romper", colors:["#E2574C","#FFF6EC"], bg:"#FFE3DA", sizes:["59","66","73","90"], desc:"Yếm nỉ đỏ kèm áo cotton, mặc Tết ấm áp."},
-  {id:12, name:"Bộ thun dài tay sọc", price:149000, cats:["boy","girl","baby"], shape:"set", colors:["#F2A48F","#FFF6EC"], bg:"#FFF0EA", sizes:["73","90","100","110"], desc:"Cotton co giãn, mặc nhà hay đi chơi đều hợp."},
-  {id:13, name:"Túi tỏi gấu bông", price:59000, old:79000, cats:["acc","sale"], shape:"bag", colors:["#F2A48F","#F7C873"], bg:"#FFF0EA", sizes:["Freesize"], desc:"Túi đeo chéo mini cho bé đựng đồ chơi, quai điều chỉnh được."},
-  {id:14, name:"Set 5 kẹp nơ tóc", price:45000, cats:["acc","girl","tet"], shape:"bow", colors:["#E2574C","#F7C873"], bg:"#FFE3DA", sizes:["Freesize"], desc:"Kẹp bọc vải mềm, không kéo tóc bé."},
-  {id:15, name:"Combo 5 khăn xô sữa", price:69000, cats:["acc","baby"], shape:"bag", colors:["#A9D8C4","#FFF6EC"], bg:"#DDF1E8", sizes:["Freesize"], desc:"Khăn xô 4 lớp thấm hút tốt, càng giặt càng mềm."},
 ];
 
 const CATS = [
-  {key:"new", name:"Hàng mới", shape:"tee", c:"#A9D8C4", bg:"#DDF1E8"},
-  {key:"girl", name:"Bé gái", shape:"dress", c:"#F2A48F", bg:"#FFE3DA"},
-  {key:"boy", name:"Bé trai", shape:"set", c:"#2F3B59", bg:"#E9EDF7"},
-  {key:"baby", name:"Sơ sinh", shape:"romper", c:"#F7C873", bg:"#FFF3D6"},
-  {key:"tet", name:"Đồ Tết", shape:"aodai", c:"#E2574C", bg:"#FFE7DC"},
-  {key:"acc", name:"Phụ kiện", shape:"bow", c:"#F7C873", bg:"#FFF3D6"},
-  {key:"sale", name:"Sale", shape:"jacket", c:"#F2A48F", bg:"#FFF0EA"},
+  {key:"hot", name:"Mẫu nổi bật", img:"assets/products/nguyet-cam-1.jpg"},
+  {key:"tet", name:"Áo dài Tết", img:"assets/products/hoang-yen-1.jpg"},
+  {key:"mom", name:"Đồ đôi mẹ & bé", img:"assets/products/dan-hy-4.jpg"},
+  {key:"girl", name:"Bé gái", img:"assets/products/van-tuong-1.jpg"},
+  {key:"new", name:"Hàng mới", img:"assets/products/dan-hy-5.jpg"},
 ];
-const LABEL = {all:"Tất cả sản phẩm", new:"Hàng mới về", girl:"Thời trang bé gái", boy:"Thời trang bé trai", baby:"Đồ sơ sinh", tet:"Đồ Tết cho bé", sale:"Đang giảm giá", acc:"Phụ kiện xinh"};
+const LABEL = {all:"Tất cả sản phẩm", hot:"Mẫu nổi bật", mom:"Đồ đôi mẹ & bé", new:"Hàng mới về", girl:"Thời trang bé gái", boy:"Thời trang bé trai", baby:"Đồ sơ sinh", tet:"Đồ Tết cho bé", sale:"Đang giảm giá", acc:"Phụ kiện xinh"};
 
 /* ====== Hình minh họa quần áo (thay bằng ảnh thật sau) ====== */
 function art(shape, c1, c2 = "#fff") {
@@ -58,11 +44,6 @@ function art(shape, c1, c2 = "#fff") {
   }[shape];
   return `<svg viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`;
 }
-const heroArt = {
-  tet: `<svg viewBox="0 0 300 260"><circle cx="150" cy="130" r="120" fill="#fff" opacity=".7"/><g transform="translate(40 40) scale(1.4)">${art("aodai","#E2574C","#F7C873").replace(/<\/?svg[^>]*>/g,"")}</g><g transform="translate(150 70) scale(1.1)">${art("aodai","#2F3B59","#F7C873").replace(/<\/?svg[^>]*>/g,"")}</g><circle cx="250" cy="40" r="10" fill="#F7C873"/><circle cx="40" cy="220" r="8" fill="#F2A48F"/></svg>`,
-  new: `<svg viewBox="0 0 300 260"><circle cx="150" cy="130" r="120" fill="#fff" opacity=".7"/><path d="M30 40h240" stroke="#2F3B59" stroke-width="3"/><g transform="translate(40 40) scale(1.1)">${art("tee","#A9D8C4","#2F3B59").replace(/<\/?svg[^>]*>/g,"")}</g><g transform="translate(150 40) scale(1.1)">${art("dress","#F2A48F","#F7C873").replace(/<\/?svg[^>]*>/g,"")}</g></svg>`,
-  sale: `<svg viewBox="0 0 300 260"><circle cx="150" cy="130" r="120" fill="#fff" opacity=".7"/><g transform="translate(70 50) scale(1.4)">${art("jacket","#F2A48F","#2F3B59").replace(/<\/?svg[^>]*>/g,"")}</g><circle cx="230" cy="70" r="40" fill="#E2574C"/><text x="230" y="80" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#fff">-30%</text></svg>`,
-};
 
 /* ====== Tiện ích ====== */
 const $ = s => document.querySelector(s);
@@ -71,7 +52,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2200); }
 
 /* ====== Banner ====== */
-document.querySelectorAll(".slide-art[data-art]").forEach(el => el.innerHTML = heroArt[el.dataset.art]);
 const slides = [...document.querySelectorAll(".slide")];
 let cur = 0, timer;
 const dots = $("#dots");
@@ -80,13 +60,13 @@ function show(i, user){ slides[cur].classList.remove("on"); dots.children[cur].c
 show(0); timer = setInterval(() => show(cur + 1), 5500);
 
 /* ====== Danh mục ====== */
-$("#cats").innerHTML = CATS.map(c => `<div class="cat" data-go="${c.key}"><div class="ci" style="background:${c.bg}">${art(c.shape,c.c,"#fff")}</div><p>${c.name}</p></div>`).join("");
+$("#cats").innerHTML = CATS.map(c => `<div class="cat" data-go="${c.key}"><div class="ci photo"><img src="${c.img}" alt="${c.name}" loading="lazy"></div><p>${c.name}</p></div>`).join("");
 
 /* ====== Lưới sản phẩm ====== */
 let filter = "all", query = "", shown = 8;
 const pic = (p, cls="") => p.imgs ? `<img class="ph ${cls}" src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy">` : art(p.shape,p.colors[0],p.colors[1]||"#fff");
 function card(p){
-    const tag = p.cats.includes("tet") && p.imgs ? `<span class="tag sale">Tết 2027</span>` : p.old ? `<span class="tag sale">-${Math.round((1-p.price/p.old)*100)}%</span>` : p.cats.includes("new") ? `<span class="tag new">Mới</span>` : "";
+    const tag = p.cats.includes("hot") ? `<span class="tag sale">Nổi bật</span>` : p.cats.includes("tet") && p.imgs ? `<span class="tag sale">Tết 2027</span>` : p.old ? `<span class="tag sale">-${Math.round((1-p.price/p.old)*100)}%</span>` : p.cats.includes("new") ? `<span class="tag new">Mới</span>` : "";
     return `<article class="card"><div class="pic${p.imgs?" photo":""}" data-qv="${p.id}" style="background:${p.bg}">${tag}${pic(p)}<button class="quick" data-qv="${p.id}">Xem nhanh</button></div>
       <div class="info">${p.code?`<span class="code">Mã: ${p.code}</span>`:""}<h3 data-qv="${p.id}">${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
       <div class="swatch">${p.colors.map(c=>`<i style="background:${c}"></i>`).join("")}</div></div></article>`;
@@ -112,6 +92,7 @@ document.addEventListener("click", e => {
   const go = e.target.closest("[data-go]"); if (go){ setFilter(go.dataset.go); $("#shop").scrollIntoView(); }
   const nf = e.target.closest("[data-filter]"); if (nf){ setFilter(nf.dataset.filter); $("#nav").classList.remove("on"); }
   const qv = e.target.closest("[data-qv]"); if (qv) openQV(+qv.dataset.qv);
+  const ml = e.target.closest('a[href^="#CKAD"]'); if (ml){ e.preventDefault(); history.replaceState(null,"",ml.getAttribute("href")); openFromHash(); }
   if (e.target.closest("[data-close]") || e.target.id==="modal") $("#modal").hidden = true;
 });
 $("#searchBtn").onclick = () => { $("#searchbar").classList.toggle("on"); $("#searchInput").focus(); };
@@ -168,3 +149,7 @@ function placeOrder(fd){
   cart = []; localStorage.setItem("cbk_cart","[]"); $("#cartCount").textContent = 0;
 }
 drawCart();
+
+/* Link thẳng tới mẫu: kids.cabynas.com.vn/#CKAD03 (dùng cho quảng cáo) */
+function openFromHash(){ const m=location.hash.match(/CKAD\d+/i); if(!m) return; const p=PRODUCTS.find(x=>x.code===m[0].toUpperCase()); if(p) openQV(p.id); }
+openFromHash(); window.addEventListener("hashchange", openFromHash);
