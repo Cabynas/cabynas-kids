@@ -61,13 +61,21 @@ const vnd = n => n == null ? "Liên hệ" : n.toLocaleString("vi-VN") + "đ";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2200); }
 
-/* ====== Banner ====== */
-const slides = [...document.querySelectorAll(".slide")];
+/* ====== Banner: chấm màu đổi mẫu (giống web Liena) ====== */
+const HERO = ["ADNC 03","ADDH 02","ADHY 05","ADVT 01","ADMC 07","ADUC 08","ADPQ 15","ADLK 16","ADCT 14"].map(c=>PRODUCTS.find(p=>p.code===c)).filter(Boolean);
 let cur = 0, timer;
-const dots = $("#dots");
-slides.forEach((_, i) => { const b=document.createElement("button"); b.setAttribute("aria-label","Banner "+(i+1)); b.onclick=()=>show(i,true); dots.appendChild(b); });
-function show(i, user){ slides[cur].classList.remove("on"); dots.children[cur].classList.remove("on"); cur=(i+slides.length)%slides.length; slides[cur].classList.add("on"); dots.children[cur].classList.add("on"); if(user){clearInterval(timer);timer=setInterval(()=>show(cur+1),5500);} }
-show(0); timer = setInterval(() => show(cur + 1), 5500);
+$("#swatches").innerHTML = HERO.map((p,i)=>`<button style="background:${p.colors[0]}" aria-label="${esc(p.name)}" data-sw="${i}"></button>`).join("");
+HERO.forEach(p=>{ const i=new Image(); i.src=p.imgs[0]; });
+function show(i, user){
+  cur=(i+HERO.length)%HERO.length; const p=HERO[cur], img=$("#heroImg");
+  img.classList.add("out"); setTimeout(()=>{ img.src=p.imgs[0]; img.alt=p.name; img.classList.remove("out"); },220);
+  document.querySelectorAll("#swatches button").forEach((b,k)=>b.classList.toggle("on",k===cur));
+  const n=$("#swName"); n.textContent=`${p.name} · ${p.code}`; n.href="#"+p.code.replace(" ","");
+  if(user){ clearInterval(timer); timer=setInterval(()=>show(cur+1),5000); }
+}
+$("#swatches").addEventListener("click",e=>{ const b=e.target.closest("[data-sw]"); if(b) show(+b.dataset.sw,true); });
+$("#swName").addEventListener("click",e=>{ e.preventDefault(); openQV(HERO[cur].id); });
+show(0); timer = setInterval(() => show(cur + 1), 5000);
 
 /* ====== Danh mục ====== */
 $("#cats").innerHTML = CATS.map(c => `<div class="cat" data-go="${c.key}"><div class="ci photo"><img src="${c.img}" alt="${c.name}" loading="lazy"></div><p>${c.name}</p></div>`).join("");
@@ -90,7 +98,9 @@ function render(){
   $("#shopTitle").textContent = q ? `Kết quả cho “${query}”` : LABEL[filter];
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.filter===filter));
 }
-$("#newRow").innerHTML = PRODUCTS.filter(p=>p.cats.includes("new")).map(card).join("");
+$("#tetRow").innerHTML = [...PRODUCTS.filter(p=>p.cats.includes("hot")), ...PRODUCTS.filter(p=>!p.cats.includes("hot")&&p.cats.includes("tet"))].slice(0,8).map(card).join("");
+const polaroid = (p,i) => `<figure class="pola" style="--r:${[-4,3,-2,4,-3,2][i%6]}deg" data-qv="${p.id}"><i class="pin" style="--c:${["#E2574C","#F5C542","#5BB98C","#4A90D9"][i%4]}"></i><img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy"><figcaption>${esc(p.name.replace("Áo dài ","Áo dài "))}<b>${vnd(p.price)}</b></figcaption></figure>`;
+$("#newRow").innerHTML = PRODUCTS.filter(p=>p.cats.includes("new")&&p.imgs).map(polaroid).join("");
 document.querySelectorAll("[data-scroll]").forEach(b => b.onclick = () => $("#newRow").scrollBy({left: +b.dataset.scroll*280, behavior:"smooth"}));
 $("#moreBtn").onclick = () => { shown += 8; render(); };
 document.querySelectorAll(".js-zalo").forEach(a => a.href = "https://zalo.me/" + SHOP.zalo);

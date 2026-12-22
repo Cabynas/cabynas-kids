@@ -277,3 +277,111 @@ details p{margin-top:8px;color:var(--muted)}
 .duo-card.photo em{color:#FFE3DA}
 @media (max-width:760px){.duo-card.photo{min-height:300px}}
 [hidden]{display:none!important}
+
+/* ===== Giao diện Tết kiểu web Liena (22/12) ===== */
+:root{--wine:#7A1230;--wine-d:#4E0B1E;--gold:#F5C542;--gold-d:#E9AE14;--ink:#2A1A22}
+.serif,.lhero h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.5px}
+.serif em,.lhero h1 em{font-style:italic;color:var(--gold)}
+.lk{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:10px}
+.lk.dark{color:#B23A55}.center{text-align:center}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 10px 24px -10px rgba(245,197,66,.9)}
+.btn.gold:hover{background:var(--gold-d)}
+.btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn.line:hover{background:rgba(255,255,255,.12)}
+
+/* Menu dạng viên nổi */
+.header{background:transparent;border:0;backdrop-filter:none;padding:10px 0;margin-bottom:-92px}
+.head-in{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:999px;height:62px;max-width:1080px;padding:0 10px 0 18px;box-shadow:0 12px 30px -16px rgba(78,11,30,.55)}
+.searchbar{max-width:1080px;margin:10px auto 0}
+.searchbar .wrap{padding:0}
+.cart-btn{background:var(--wine);}
+.cart-btn svg{stroke:#fff}
+.cart-btn:hover{background:var(--wine-d)}
+
+/* Banner đỏ đô */
+.lhero{position:relative;background:radial-gradient(120% 90% at 20% 20%,#9A1A3D 0%,var(--wine) 45%,var(--wine-d) 100%);color:#fff;overflow:hidden;padding-top:92px}
+.lhero-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 12% 70%,rgba(245,197,66,.18) 0 3px,transparent 4px),radial-gradient(circle at 70% 15%,rgba(255,255,255,.14) 0 3px,transparent 4px),radial-gradient(circle at 40% 85%,rgba(255,182,193,.25) 0 2px,transparent 3px);background-size:180px 180px,240px 240px,140px 140px;opacity:.9}
+.lhero-in{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:end;min-height:560px}
+.lhero-txt{padding:40px 0 60px}
+.lhero h1{font-size:clamp(40px,6vw,76px);line-height:1.05;margin-bottom:18px}
+.lsub{opacity:.85;max-width:460px;margin-bottom:24px;font-size:16px}
+.lbtns{display:flex;gap:10px;flex-wrap:wrap}
+.swatch-row{display:flex;align-items:center;gap:16px;margin-top:34px;flex-wrap:wrap}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.75);transition:.2s;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.swatches button.on{outline:3px solid var(--gold);outline-offset:3px;transform:scale(1.08)}
+.sw-name{font-family:"Playfair Display",serif;font-style:italic;font-size:18px;opacity:.95;border-bottom:1px dashed rgba(255,255,255,.5)}
+.lhero-pic{align-self:stretch;display:flex;align-items:flex-end;justify-content:center}
+.lhero-pic img{height:min(560px,70vw);width:auto;max-width:100%;object-fit:cover;aspect-ratio:2/3;border-radius:240px 240px 0 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transition:opacity .22s}
+.lhero-pic img.out{opacity:0}
+
+/* Dải ruy băng vàng */
+.ribbon{background:var(--gold);transform:rotate(-1.6deg);margin:-14px -20px 0;position:relative;z-index:2;overflow:hidden;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(0,0,0,.4)}
+.ribbon-in{display:inline-flex;animation:mq 28s linear infinite;padding:12px 0}
+.ribbon span{font-family:"Playfair Display",serif;font-weight:700;font-size:24px;color:var(--wine);padding-right:10px}
+
+/* Khu áo dài Tết */
+.tetsec{background:linear-gradient(180deg,var(--wine) 0%,var(--wine-d) 100%);color:#fff;padding:90px 0 80px;margin-top:-10px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+.tetsec h2.serif{font-size:clamp(36px,5vw,62px)}
+.tetrow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tetsec .card{background:transparent;box-shadow:none}
+.tetsec .card .pic{border-radius:18px}
+.tetsec .card .info h3{color:#fff}
+.tetsec .card .price b{color:var(--gold)}
+.tetsec .card .price s{color:rgba(255,255,255,.5)}
+.tetsec .card .code{background:rgba(255,255,255,.14);color:#FFE3A3}
+.tetsec .card .swatch{display:none}
+.tetsec .tag.sale{background:var(--gold);color:var(--ink)}
+
+/* Mới về: ảnh kẹp dây phơi */
+.newrow{background:#FFF6EE;padding:80px 0 60px}
+.newrow h2.serif,.block h2.serif{font-size:clamp(34px,4.6vw,56px);color:var(--ink)}
+.block h2.serif em,.newrow h2.serif em{color:#C8264F}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.clothesline{position:relative;margin-top:26px}
+.clothesline::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:#7B5A44;opacity:.55;border-radius:2px}
+.hscroll.line{grid-auto-columns:200px;gap:26px;padding-top:6px;padding-bottom:30px}
+.pola{background:#fff;padding:10px 10px 14px;box-shadow:0 14px 28px -14px rgba(42,26,34,.45);transform:rotate(var(--r));transition:.25s;cursor:pointer;position:relative;margin-top:14px;scroll-snap-align:start}
+.pola:hover{transform:rotate(0) translateY(-4px)}
+.pola .pin{position:absolute;top:-14px;left:50%;width:14px;height:30px;margin-left:-7px;background:var(--c);border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.pola img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.pola figcaption{font-family:"Playfair Display",serif;text-align:center;font-size:15px;margin-top:8px;color:var(--ink);line-height:1.25}
+.pola figcaption b{display:block;color:#C8264F;font-size:14px}
+
+/* Tủ đồ của bé */
+#shop .shop-head{flex-direction:row;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+.shop-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Chân trang sọc màu */
+.rainbow{height:8px;background:linear-gradient(90deg,#C8264F 0 20%,#F5C542 20% 40%,#5BB98C 40% 60%,#4A90D9 60% 80%,#B05FC9 80% 100%)}
+.footer{background:var(--ink)}
+
+@media (max-width:900px){
+  .tetrow{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .header{margin-bottom:-80px;padding:8px 10px}
+  .head-in{height:56px;padding:0 6px 0 10px}
+  .lhero{padding-top:80px}
+  .lhero-in{grid-template-columns:1fr;min-height:0;gap:0}
+  .lhero-pic{order:-1;padding-top:10px}
+  .lhero-pic img{height:auto;width:78%;}
+  .lhero-txt{padding:24px 0 44px;text-align:center}
+  .lsub{margin-left:auto;margin-right:auto}
+  .lbtns,.swatch-row,.swatches{justify-content:center}
+  .ribbon span{font-size:18px}
+  .tetsec{padding:60px 0}
+  .tetrow{gap:12px}
+  .hscroll.line{grid-auto-columns:160px}
+}
+main{overflow-x:clip}
+.title{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+.about h2{font-family:"Playfair Display",Georgia,serif}
+.tetsec .quick{color:var(--navy)}
+@media (max-width:760px){
+  .head-in{backdrop-filter:none;background:rgba(255,255,255,.97)}
+  .nav{transform:translateX(-110%);box-shadow:none}
+  .nav.on{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}
+}
