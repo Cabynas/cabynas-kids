@@ -9,5 +9,9 @@ export const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS orders_psid ON orders(psid, ts)`,
   `CREATE TABLE IF NOT EXISTS handoffs(id INTEGER PRIMARY KEY AUTOINCREMENT, psid TEXT NOT NULL, reason TEXT NOT NULL, ts INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS usage(day TEXT NOT NULL, psid TEXT NOT NULL, calls INTEGER NOT NULL, PRIMARY KEY(day, psid))`,
+  // Hội thoại Pancake: tin khách đã xử lý (mid), đang giữ từ lúc nào (busy), lần cập nhật đã xem (seen); và các tin agent đã gửi.
+  `CREATE TABLE IF NOT EXISTS pancake(conv TEXT PRIMARY KEY, psid TEXT NOT NULL, mid TEXT NOT NULL, busy INTEGER NOT NULL DEFAULT 0, seen TEXT NOT NULL DEFAULT '')`,
+  `CREATE TABLE IF NOT EXISTS sent(id INTEGER PRIMARY KEY AUTOINCREMENT, conv TEXT NOT NULL, mid TEXT NOT NULL, text TEXT NOT NULL, ts INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS sent_conv ON sent(conv)`,
   `CREATE TABLE IF NOT EXISTS spend(day TEXT PRIMARY KEY, usd REAL NOT NULL)`,
 ];

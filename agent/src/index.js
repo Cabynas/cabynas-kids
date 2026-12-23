@@ -1,8 +1,10 @@
-// Agent sale và chăm khách của Cabynas Kids. Botcake gọi vào đây bằng khối JSON API và gửi phần trả về cho khách.
+// Agent sale và chăm khách của Cabynas Kids. Chạy theo một trong hai đường: Pancake (mỗi phút tự xem hội thoại, xem pancake.js)
+// hoặc Botcake (gọi vào đây bằng khối JSON API và gửi phần trả về cho khách).
 import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM } from "./prompt.js";
 import { SCHEMA } from "./schema.js";
 import { buildTools, handoff } from "./tools.js";
+import { pancakeMode, pollPancake } from "./pancake.js";
 
 const HOUR = 36e5, DAY = 24 * HOUR;
 const FALLBACK = "Dạ shop đã nhận được tin của mẹ, shop sẽ trả lời mẹ sớm ạ. Cần gấp mẹ gọi giúp shop số 038 555 2366 nha.";
@@ -10,7 +12,12 @@ const WAIT = "Dạ mẹ chờ shop một chút nha.";
 const SKIP = "BO_QUA";
 
 let ready; // mỗi lần máy chủ khởi động chỉ kiểm tra bảng một lần
-const prepareDb = (env) => (ready ??= env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))).catch((e) => { ready = undefined; throw e; }));
+async function createTables(env) {
+  // Gói miễn phí giới hạn số câu lệnh mỗi lượt chạy, nên đủ bảng rồi thì chỉ tốn một câu.
+  const done = await env.DB.prepare("SELECT 1 FROM sqlite_master WHERE name='sent_conv'").first();
+  if (!done) await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)));
+}
+const prepareDb = (env) => (ready ??= createTables(env).catch((e) => { ready = undefined; throw e; }));
 
 const vnTime = (ts) => new Date(ts + 7 * HOUR); // đọc bằng các hàm UTC
 const vnDay = (ts) => vnTime(ts).toISOString().slice(0, 10);
@@ -58,13 +65,14 @@ async function takePending(env, psid, now) {
   return results.filter((r) => now - r.ts < 23 * HOUR).sort((a, b) => a.id - b.id).flatMap((r) => JSON.parse(r.body));
 }
 
-async function askClaude(env, psid, now, instruction) {
+/** source: { conv, history } khi tin nhắn lấy từ Pancake; không có thì đọc lịch sử trong kho của mình. */
+async function askClaude(env, psid, now, instruction, source) {
   const [{ results: rows }, { results: orders }, customer] = await Promise.all([
-    env.DB.prepare("SELECT role,text FROM messages WHERE psid=? ORDER BY id DESC LIMIT 30").bind(psid).all(),
+    source ? { results: [] } : env.DB.prepare("SELECT role,text FROM messages WHERE psid=? ORDER BY id DESC LIMIT 30").bind(psid).all(),
     env.DB.prepare("SELECT code,cart,total,status,ts FROM orders WHERE psid=? ORDER BY ts DESC LIMIT 5").bind(psid).all(),
     env.DB.prepare("SELECT name FROM customers WHERE psid=?").bind(psid).first(),
   ]);
-  const history = rows.reverse();
+  const history = source ? [...source.history] : rows.reverse();
   while (history.length && history[0].role !== "user") history.shift();
   const customerText = history.filter((m) => m.role === "user").map((m) => m.text).join("\n");
   const bought = orders.map((o) =>
@@ -81,7 +89,7 @@ async function askClaude(env, psid, now, instruction) {
   if (messages.at(-1)?.role !== "user") messages.push({ role: "user", content: "(Khách chưa nhắn thêm.)" });
   messages.push({ role: "system", content: state });
 
-  const ctx = { env, psid, customerText, now, images: [] };
+  const ctx = { env, psid, customerText, now, images: [], conv: source?.conv, handoff: false };
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 40000, maxRetries: 1 });
   const runner = client.beta.messages.toolRunner({
     model: "claude-opus-5-6",
@@ -104,7 +112,7 @@ async function askClaude(env, psid, now, instruction) {
   }
   const text = final.content.filter((b) => b.type === "text").map((b) => b.text).join("\n\n").trim();
   if (final.stop_reason !== "end_turn" || !text) throw new Error(`Claude dừng: ${final.stop_reason}`);
-  return { text, images: ctx.images };
+  return { text, images: ctx.images, handoff: ctx.handoff };
 }
 
 async function chat(env, exec, body, now) {
@@ -156,12 +164,21 @@ async function follow(env, body, now) {
   const waiting = await takePending(env, psid, now);
   if (waiting.length) return json(reply(waiting.slice(0, 10)));
 
+  const out = await careMessage(env, c, now);
+  if (!out) return json(reply());
+  await save(env, psid, "assistant", out.text, Date.now());
+  return json(reply(format(out.text, out.images)));
+}
+
+/** Soạn tin chăm khách c (một dòng của bảng customers). Trả null khi chưa đến lúc hoặc không nên nhắn. */
+async function careMessage(env, c, now, source) {
+  const { psid } = c, silent = now - c.last_in;
   const t = vnTime(now), minutes = t.getUTCHours() * 60 + t.getUTCMinutes();
   const quiet = minutes < 7 * 60 + 30 || minutes >= 21 * 60 + 30;
-  if (c.optout || quiet || silent < 2.5 * HOUR || c.nudges >= 2 || now - c.last_nudge < 8 * HOUR) return json(reply());
+  if (c.optout || quiet || silent < 2.5 * HOUR || c.nudges >= 2 || now - c.last_nudge < 8 * HOUR) return null;
   // Giữ lượt trước khi gọi AI, để hai lần gọi cùng lúc không nhắn trùng.
   const claim = await env.DB.prepare("UPDATE customers SET nudges=nudges+1,last_nudge=? WHERE psid=? AND last_nudge=?").bind(now, psid, c.last_nudge).run();
-  if (!claim.meta.changes || !(await withinLimits(env, psid, now))) return json(reply());
+  if (!claim.meta.changes || !(await withinLimits(env, psid, now))) return null;
 
   const bought = await env.DB.prepare("SELECT 1 FROM orders WHERE psid=? AND status='ok' LIMIT 1").bind(psid).first();
   const instruction = `Khách đã im ${Math.round(silent / HOUR)} giờ. Soạn đúng một tin chăm khách ngắn, tối đa 2 câu, dựa trên cuộc trò chuyện. `
@@ -170,14 +187,12 @@ async function follow(env, body, now) {
       : "Khách chưa mua: gỡ đúng điều khách đang phân vân, hoặc hỏi một câu dễ trả lời để đi tiếp.")
     + ` Không thúc ép, không tạo khan hiếm giả, không lặp lại tin trước, không gọi chot_don. Nếu khách đã từ chối, đang bực, hoặc đang chờ người của shop liên hệ thì chỉ trả lời ${SKIP}.`;
   try {
-    const { text, images } = await askClaude(env, psid, now, instruction);
+    const out = await askClaude(env, psid, now, instruction, source);
     const fresh = await env.DB.prepare("SELECT last_in,optout FROM customers WHERE psid=?").bind(psid).first();
-    if (text.includes(SKIP) || fresh.last_in !== c.last_in || fresh.optout) return json(reply());
-    await save(env, psid, "assistant", text, Date.now());
-    return json(reply(format(text, images)));
+    return out.text.includes(SKIP) || fresh.last_in !== c.last_in || fresh.optout ? null : out;
   } catch (e) {
     console.error("follow", e?.status ?? "", e?.message);
-    return json(reply());
+    return null;
   }
 }
 
@@ -190,7 +205,7 @@ async function report(env, now) {
     q("SELECT COUNT(*) AS n FROM customers WHERE last_in>=?"),
     env.DB.prepare("SELECT usd FROM spend WHERE day=?").bind(vnDay(now)).first("usd"),
   ]);
-  return json({ khach_nhan_tin: customers[0].n, tien_ai_hom_nay_usd: usd ?? 0, don: orders, can_nguoi_xu_ly: handoffs });
+  return json({ pancake: pancakeMode(env), khach_nhan_tin: customers[0].n, tien_ai_hom_nay_usd: usd ?? 0, don: orders, can_nguoi_xu_ly: handoffs });
 }
 
 /** Botcake chép nguyên lời khách vào khuôn JSON, nên dấu ngoặc kép hay xuống dòng có thể làm hỏng JSON. Trường text luôn để cuối. */
@@ -215,7 +230,14 @@ export default {
     if (pathname === "/follow") return follow(env, body, now);
     return json({ error: "không có" }, 404);
   },
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
+    // Lịch mỗi phút dành cho Pancake; lịch còn lại dọn dữ liệu cũ mỗi đêm.
+    if (event.cron === "* * * * *") {
+      if (pancakeMode(env) === "off") return;
+      await prepareDb(env);
+      await pollPancake(env, Date.now(), { askClaude, careMessage, withinLimits, format });
+      return;
+    }
     await prepareDb(env);
     const old = Date.now() - 90 * DAY;
     await env.DB.batch([
@@ -223,6 +245,7 @@ export default {
       env.DB.prepare("DELETE FROM pending WHERE ts<?").bind(Date.now() - DAY),
       env.DB.prepare("DELETE FROM handoffs WHERE ts<?").bind(old),
       env.DB.prepare("DELETE FROM customers WHERE last_in<? AND psid NOT IN (SELECT psid FROM orders)").bind(old),
+      env.DB.prepare("DELETE FROM sent WHERE ts<?").bind(old),
       env.DB.prepare("DELETE FROM usage WHERE day<?").bind(vnDay(old)),
     ]);
   },

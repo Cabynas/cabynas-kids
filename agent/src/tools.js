@@ -1,5 +1,6 @@
 import { betaTool } from "@anthropic-ai/sdk/helpers/beta/json-schema";
 import data from "./catalog.json";
+import { posLines, posOrder, posReady } from "./pancake.js";
 
 const catalog = data.products;
 
@@ -16,7 +17,8 @@ async function sha(text) {
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
-async function placeOrder(input, { env, psid, customerText, now }) {
+async function placeOrder(input, ctx) {
+  const { env, psid, customerText, now, conv } = ctx;
   const phone = normalizePhone(input.sdt);
   if (!phone) throw new Error("Số điện thoại không đúng, cần 10 số di động Việt Nam. Hỏi lại khách.");
   // Số điện thoại phải do chính khách gõ, tránh ghi nhầm số do AI đoán.
@@ -41,6 +43,11 @@ async function placeOrder(input, { env, psid, customerText, now }) {
   // Còn món chưa có giá thì không ghi tổng tiền, để người xem không tưởng là tổng thật.
   const total = unpriced ? 0 : cart.reduce((s, i) => s + i.qty * i.price, 0);
 
+  // Khách nhắn qua Pancake thì đơn vào Pancake POS, khách qua Botcake thì đơn vào Sheet.
+  const usePos = Boolean(conv);
+  if (usePos && !posReady(env)) throw new Error("Chưa nối POS nên chưa lên đơn được. Dùng chuyen_shop kèm đủ thông tin đơn.");
+  const lines = usePos ? await posLines(env, cart) : null;
+
   // Giữ chỗ trước khi gửi: cùng khách, cùng giỏ hàng trong 24 giờ chỉ ghi một lần.
   const id = await sha(JSON.stringify([psid, phone, cart]));
   await env.DB.prepare("DELETE FROM orders WHERE id=? AND ts<?").bind(id, now - 864e5).run();
@@ -60,9 +67,9 @@ async function placeOrder(input, { env, psid, customerText, now }) {
   });
   let res = null;
   try {
-    const r = await fetch(env.ORDER_URL, { method: "POST", body, signal: AbortSignal.timeout(15000) });
-    res = await r.json();
-  } catch { /* hết giờ hoặc Google trả trang lỗi: không rõ đơn đã ghi chưa */ }
+    if (usePos) res = await posOrder(env, { conv, name, phone, address, note: body.get("note"), lines });
+    else res = await (await fetch(env.ORDER_URL, { method: "POST", body, signal: AbortSignal.timeout(15000) })).json();
+  } catch { /* hết giờ hoặc bên nhận trả trang lỗi: không rõ đơn đã ghi chưa */ }
   if (res?.ok === true && res.id) {
     await env.DB.prepare("UPDATE orders SET status='ok', code=? WHERE id=?").bind(res.id, id).run();
     return `Đã ghi đơn ${res.id}. ` + (unpriced ? "Đơn chưa có giá: báo khách shop sẽ gọi báo giá và phí ship, khách đồng ý thì mới giao." : `Tiền hàng ${total}đ, chưa gồm phí ship.`);
@@ -71,21 +78,22 @@ async function placeOrder(input, { env, psid, customerText, now }) {
     await env.DB.prepare("DELETE FROM orders WHERE id=?").bind(id).run();
     throw new Error(`Chưa ghi được đơn: ${clean(res.error, 200)}`);
   }
+  ctx.handoff = true;
   await env.DB.prepare("UPDATE orders SET status='unknown' WHERE id=?").bind(id).run();
-  await handoff(env, psid, `Đơn chưa chắc đã vào Sheet, cần kiểm tra. ${name}, ${phone}, ${address}. ${body.get("items")}`, now);
+  await handoff(env, psid, `Đơn chưa chắc đã vào ${usePos ? "POS" : "Sheet"}, cần kiểm tra. ${name}, ${phone}, ${address}. ${body.get("items")}`, now);
   return "Hệ thống chưa phản hồi nên chưa chắc đơn đã ghi. Không gửi lại, không nói đã lên đơn; báo khách shop đã nhận thông tin và sẽ gọi xác nhận.";
 }
 
 export const handoff = (env, psid, reason, now) =>
   env.DB.prepare("INSERT INTO handoffs(psid,reason,ts) VALUES(?,?,?)").bind(psid, clean(reason, 1000), now).run();
 
-/** ctx: { env, psid, customerText, now, images } */
+/** ctx: { env, psid, customerText, now, images, conv, handoff }. conv có khi khách nhắn qua Pancake. */
 export function buildTools(ctx) {
   const str = (description) => ({ type: "string", description });
   return [
     betaTool({
       name: "chot_don",
-      description: "Ghi đơn vào Sheet của shop. Chỉ gọi khi khách đã đồng ý với phần nhắc lại đơn. Giá do hệ thống tự điền; mẫu chưa có giá vẫn ghi được, shop gọi báo giá sau.",
+      description: "Ghi đơn vào hệ thống của shop. Chỉ gọi khi khách đã đồng ý với phần nhắc lại đơn. Giá do hệ thống tự điền; mẫu chưa có giá vẫn ghi được, shop gọi báo giá sau.",
       inputSchema: {
         type: "object", additionalProperties: false,
         properties: {
@@ -122,7 +130,7 @@ export function buildTools(ctx) {
       name: "chuyen_shop",
       description: "Báo người của shop liên hệ lại với khách khi bạn không tự xử lý được.",
       inputSchema: { type: "object", additionalProperties: false, properties: { ly_do: str("Khách cần gì, kèm số điện thoại nếu có") }, required: ["ly_do"] },
-      run: async ({ ly_do }) => { await handoff(ctx.env, ctx.psid, ly_do, ctx.now); return "Đã báo shop."; },
+      run: async ({ ly_do }) => { ctx.handoff = true; await handoff(ctx.env, ctx.psid, ly_do, ctx.now); return "Đã báo shop."; },
     }),
     betaTool({
       name: "ngung_nhan_tin",
