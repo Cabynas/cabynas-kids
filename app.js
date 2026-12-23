@@ -3,7 +3,11 @@ const SHOP = {
   phone: "0385552366",              // TODO: số hotline/Zalo thật
   zalo: "0385552366",               // TODO: số Zalo thật
   messenger: "https://m.me/61597995712659",
+  orderUrl: "https://script.google.com/macros/s/AKfycbxcIXcUsGZHdy4nrIO3PFy61MyqptkElf1b5eOIaTBuzt1sdE0-Lo6ZEIz_CjGQuQLK/exec",                     // link Apps Script nhận đơn -> Google Sheet "Data Cabynas Kids", tab Web
 };
+
+/* Nguồn khách: lưu lần đầu vào web (utm/fbclid/referrer) để biết đơn từ ads, page hay vào thẳng */
+(function(){ try{ if(sessionStorage.getItem("cbk_src")) return; const q=new URLSearchParams(location.search); let s=q.get("utm_source")?[q.get("utm_source"),q.get("utm_medium"),q.get("utm_campaign")].filter(Boolean).join(" / "):q.get("fbclid")?"facebook (ads/bài viết)":document.referrer?(/facebook|fb\.|messenger/i.test(document.referrer)?"facebook":new URL(document.referrer).hostname):"vào thẳng web"; sessionStorage.setItem("cbk_src", s); }catch(e){} })();
 
 /* ====== SẢN PHẨM (VÍ DỤ – thay bằng hàng thật) ======
    cats: girl | boy | baby | tet | new | sale | acc
@@ -150,7 +154,7 @@ function drawCart(){
   $("#cartBody").innerHTML = cart.map((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="ci-row"><div class="thumb${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p)}</div><div><h5>${esc(p.name)}${p.code?` (${p.code})`:""}</h5><small>Size ${i.size} × ${i.qty}</small><div class="price"><b>${lineTotal(p,i)}</b></div></div><button class="rm" data-rm="${k}" aria-label="Xóa">×</button></div>`; }).join("");
   const t = sum(), ship = 0;
   $("#cartFoot").innerHTML = `<div class="total" style="font-weight:500;font-size:14px"><span>Phí ship</span><span>Báo theo khu vực khi chốt đơn</span></div><div class="total"><span>Tạm tính</span><span>${vnd(t+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" + hàng Liên hệ":""}</span></div>
-    <form class="form" id="orderForm"><input name="name" placeholder="Tên người nhận" required><input name="phone" placeholder="Số điện thoại" required pattern="0[0-9]{9}"><input name="addr" placeholder="Địa chỉ nhận hàng" required><textarea name="note" rows="2" placeholder="Ghi chú (cân nặng, chiều cao của bé…)"></textarea><button class="btn" type="submit">Đặt hàng</button></form>`;
+    <form class="form" id="orderForm"><input name="name" placeholder="Tên người nhận" required><input name="phone" placeholder="Số điện thoại" required pattern="0[0-9]{9}"><input name="addr" placeholder="Địa chỉ nhận hàng" required><textarea name="note" rows="2" placeholder="Ghi chú (cân nặng, chiều cao của bé…)"></textarea><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" type="submit">Đặt hàng</button></form>`;
   $("#orderForm").onsubmit = e => { e.preventDefault(); placeOrder(new FormData(e.target)); };
 }
 $("#cartBody").addEventListener("click", e => { const r=e.target.closest("[data-rm]"); if(r){ cart.splice(+r.dataset.rm,1); save(); } });
@@ -158,13 +162,22 @@ function openCart(){ $("#drawer").classList.add("on"); $("#overlay").hidden=fals
 function closeCart(){ $("#drawer").classList.remove("on"); $("#overlay").hidden=true; }
 $("#cartBtn").onclick = openCart; $("#overlay").onclick = closeCart; document.querySelector("[data-close-cart]").onclick = closeCart;
 
-/* Đặt hàng: tạm thời gửi nội dung đơn qua Messenger (sau có thể nối Google Sheet) */
-function placeOrder(fd){
+/* Đặt hàng: gửi đơn về Google Sheet (SHOP.orderUrl), kèm nút Zalo/Messenger */
+async function sendToSheet(fd, lines, t){
+  if(!SHOP.orderUrl) return false;
+  const body = new URLSearchParams({ name:fd.get("name")||"", phone:fd.get("phone")||"", address:fd.get("addr")||"", note:fd.get("note")||"", website:fd.get("website")||"",
+    items: lines.replace(/^- /gm,""), cart: JSON.stringify(cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {code:p.code||"",name:p.name,size:i.size,qty:i.qty,price:p.price||""};})), qty: cart.reduce((s,i)=>s+i.qty,0), total: t, source: sessionStorage.getItem("cbk_src")||"", page: location.href.slice(0,300) });
+  try{ await fetch(SHOP.orderUrl,{method:"POST",mode:"no-cors",body}); return true; }catch(e){ return false; }
+}
+async function placeOrder(fd){
+  const btn=$("#orderForm button[type=submit]"); if(btn){ btn.disabled=true; btn.textContent="Đang gửi đơn…"; }
   const t = sum(), ship = 0;
   const lines = cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `- ${p.code?p.code+" ":""}${p.name} | size ${i.size} | SL ${i.qty} | ${lineTotal(p,i)}`;}).join("\n");
   const msg = `ĐƠN HÀNG CABYNAS KIDS\n${lines}\nPhí ship: báo theo khu vực khi chốt đơn\nTổng: ${vnd(t+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" (chưa gồm hàng giá Liên hệ, shop báo giá sau)":""}\n---\nTên: ${fd.get("name")}\nSĐT: ${fd.get("phone")}\nĐịa chỉ: ${fd.get("addr")}\nGhi chú: ${fd.get("note")||""}`;
+  const sent = await sendToSheet(fd, lines, t+ship);
+  if(sent){ try{ window.fbq&&fbq("track","Purchase",{value:t+ship,currency:"VND"}); }catch(e){} }
   navigator.clipboard?.writeText(msg).catch(()=>{});
-  $("#cartBody").innerHTML = `<div style="text-align:center;padding:30px 0"><div style="font-size:48px">🎉</div><h3 style="font-size:24px;margin:8px 0">Cảm ơn mẹ đã đặt hàng!</h3><p style="color:var(--muted)">Cabynas đã sao chép nội dung đơn. Mẹ bấm nút dưới để dán gửi qua Zalo hoặc Messenger, shop xác nhận ngay trong ngày nhé 💛</p></div><pre style="white-space:pre-wrap;background:var(--cream);padding:12px;border-radius:12px;font-size:12.5px">${esc(msg)}</pre>`;
+  $("#cartBody").innerHTML = `<div style="text-align:center;padding:30px 0"><div style="font-size:48px">🎉</div><h3 style="font-size:24px;margin:8px 0">Cảm ơn mẹ đã đặt hàng!</h3><p style="color:var(--muted)">${sent?"Cabynas đã nhận đơn, shop sẽ gọi xác nhận trong ngày nhé 💛 Mẹ muốn nhắn shop luôn thì bấm nút dưới.":"Cabynas đã sao chép nội dung đơn. Mẹ bấm nút dưới để dán gửi qua Zalo hoặc Messenger, shop xác nhận ngay trong ngày nhé 💛"}</p></div><pre style="white-space:pre-wrap;background:var(--cream);padding:12px;border-radius:12px;font-size:12.5px">${esc(msg)}</pre>`;
   $("#cartFoot").innerHTML = `<a class="btn" href="https://zalo.me/${SHOP.zalo}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:8px;background:#0068FF">Gửi đơn qua Zalo</a><a class="btn ghost" href="${SHOP.messenger}" target="_blank" rel="noopener" style="display:block;text-align:center">Gửi qua Messenger</a>`;
   cart = []; localStorage.setItem("cbk_cart","[]"); $("#cartCount").textContent = 0;
 }
