@@ -60,6 +60,13 @@ test("sai khoá thì không vào được", async () => {
   assert.equal(calls.length, 0);
 });
 
+test("chưa duyệt giá thì phần dặn AI không có con số giá nào", async () => {
+  script = [say("Dạ shop báo giá sau ạ.")];
+  await chat(`${n}`, "bao nhiêu tiền");
+  const own = JSON.parse(readFileSync(new URL("../gia.json", import.meta.url), "utf8"));
+  if (Object.values(own.gia).every((g) => g === null)) assert.doesNotMatch(calls[0].system[0].text, /\d{2,3}\.\d{3}đ|\d{3}k\b/);
+});
+
 test("trả lời kèm ảnh thật của mẫu", async () => {
   script = [use("gui_anh", { ma: "advt01" }), say("Dạ mẫu Vân Tường đây ạ.\n\nBé mấy kg mẹ ơi?")];
   const m = await chat(`${n}`, "cho xem mẫu Vân Tường");
@@ -69,23 +76,23 @@ test("trả lời kèm ảnh thật của mẫu", async () => {
   assert.equal(calls[0].thread, undefined);
 });
 
-test("chốt đơn: giá do máy tính, đọc được mã đơn sau chuyển hướng, không ghi trùng", async () => {
+test("chốt đơn khi chưa có giá: ghi trống giá và báo trước, đọc được mã đơn sau chuyển hướng, không ghi trùng", async () => {
   script = [use("chot_don", order()), say("Dạ shop đã lên đơn CK261223-093015.")];
   await chat(`${n}`, INFO);
   assert.equal(orders.length, 1);
   const { cart, ...o } = orders[0];
-  assert.deepEqual(JSON.parse(cart), [{ code: "ADVT 01", name: "Áo dài Vân Tường", size: "S3", qty: 2, price: 479000 }]);
-  assert.equal(o.total, "958000"); assert.equal(o.phone, "0912345678"); assert.equal(o.website, ""); assert.equal(o.source, "messenger / agent sale");
-  assert.match(lastResult().content, /CK261223-093015/);
+  assert.deepEqual(JSON.parse(cart), [{ code: "ADVT 01", name: "Áo dài Vân Tường", size: "S3", qty: 2, price: "" }]);
+  assert.equal(o.total, ""); assert.match(o.note, /^CHƯA BÁO GIÁ/); assert.equal(o.phone, "0912345678"); assert.equal(o.website, ""); assert.equal(o.source, "messenger / agent sale");
+  assert.match(lastResult().content, /CK261223-093015.*báo giá/);
   script = [use("chot_don", order()), say("Dạ đơn đã có rồi ạ.")];
   await chat(`${n}`, "ok");
   assert.equal(orders.length, 1);
   assert.match(lastResult().content, /đã ghi từ trước/);
 });
 
-test("đơn sai thì không ghi: số tự đoán, sai size, mẫu chưa có giá", async () => {
+test("đơn sai thì không ghi: số tự đoán, sai size, sai mã", async () => {
   for (const [over, why] of [[{ sdt: "0987654321" }, /không có trong tin/], [{ sdt: "123" }, /không đúng/],
-    [{ san_pham: [{ ma: "ADVT 01", size: "S11", so_luong: 1 }] }, /không có size/], [{ san_pham: [{ ma: "ADDY 17", size: "S3", so_luong: 1 }] }, /chưa có giá/]]) {
+    [{ san_pham: [{ ma: "ADVT 01", size: "S11", so_luong: 1 }] }, /không có size/], [{ san_pham: [{ ma: "ADXX 99", size: "S3", so_luong: 1 }] }, /Không có mã/]]) {
     script = [use("chot_don", order(over)), say("Dạ mẹ kiểm tra giúp shop ạ.")];
     await chat(`${n}`, INFO);
     assert.equal(lastResult().is_error, true);

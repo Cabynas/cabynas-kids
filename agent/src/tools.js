@@ -1,5 +1,7 @@
 import { betaTool } from "@anthropic-ai/sdk/helpers/beta/json-schema";
-import catalog from "./catalog.json";
+import data from "./catalog.json";
+
+const catalog = data.products;
 
 const find = (code) => catalog.find((p) => p.code === String(code).trim().toUpperCase().replace(/^([A-Z]+)\s*(\d+)$/, "$1 $2"));
 const clean = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -29,14 +31,15 @@ async function placeOrder(input, { env, psid, customerText, now }) {
   for (const it of input.san_pham) {
     const p = find(it.ma), size = String(it.size).toUpperCase().trim(), qty = Number(it.so_luong);
     if (!p) throw new Error(`Không có mã ${it.ma}.`);
-    if (!p.price) throw new Error(`${p.code} chưa có giá, dùng chuyen_shop.`);
     if (!p.sizes.includes(size)) throw new Error(`${p.code} không có size ${it.size}.`);
     if (!Number.isInteger(qty) || qty < 1 || qty > 10) throw new Error("Số lượng mỗi dòng từ 1 đến 10, nhiều hơn thì dùng chuyen_shop.");
     const key = p.code + size, old = merged.get(key);
-    merged.set(key, { code: p.code, name: p.name, size, qty: qty + (old?.qty ?? 0), price: p.price });
+    merged.set(key, { code: p.code, name: p.name, size, qty: qty + (old?.qty ?? 0), price: p.price ?? "" });
   }
   const cart = [...merged.values()].sort((a, b) => (a.code + a.size).localeCompare(b.code + b.size));
-  const qty = cart.reduce((s, i) => s + i.qty, 0), total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+  const qty = cart.reduce((s, i) => s + i.qty, 0), unpriced = cart.some((i) => !i.price);
+  // Còn món chưa có giá thì không ghi tổng tiền, để người xem không tưởng là tổng thật.
+  const total = unpriced ? 0 : cart.reduce((s, i) => s + i.qty * i.price, 0);
 
   // Giữ chỗ trước khi gửi: cùng khách, cùng giỏ hàng trong 24 giờ chỉ ghi một lần.
   const id = await sha(JSON.stringify([psid, phone, cart]));
@@ -50,9 +53,9 @@ async function placeOrder(input, { env, psid, customerText, now }) {
   }
 
   const body = new URLSearchParams({
-    name, phone, address, note: clean(input.ghi_chu, 500), website: "",
+    name, phone, address, note: clean((unpriced ? "CHƯA BÁO GIÁ, gọi báo giá trước khi giao. " : "") + (input.ghi_chu ?? ""), 500), website: "",
     items: cart.map((i) => `${i.name} (${i.code}) size ${i.size} x${i.qty}`).join("\n"),
-    cart: JSON.stringify(cart), qty: String(qty), total: String(total),
+    cart: JSON.stringify(cart), qty: String(qty), total: unpriced ? "" : String(total),
     source: "messenger / agent sale", page: "Messenger Cabynas Kids",
   });
   let res = null;
@@ -62,7 +65,7 @@ async function placeOrder(input, { env, psid, customerText, now }) {
   } catch { /* hết giờ hoặc Google trả trang lỗi: không rõ đơn đã ghi chưa */ }
   if (res?.ok === true && res.id) {
     await env.DB.prepare("UPDATE orders SET status='ok', code=? WHERE id=?").bind(res.id, id).run();
-    return `Đã ghi đơn ${res.id}. Tiền hàng ${total}đ, chưa gồm phí ship.`;
+    return `Đã ghi đơn ${res.id}. ` + (unpriced ? "Đơn chưa có giá: báo khách shop sẽ gọi báo giá và phí ship, khách đồng ý thì mới giao." : `Tiền hàng ${total}đ, chưa gồm phí ship.`);
   }
   if (res?.ok === false) {
     await env.DB.prepare("DELETE FROM orders WHERE id=?").bind(id).run();
@@ -82,7 +85,7 @@ export function buildTools(ctx) {
   return [
     betaTool({
       name: "chot_don",
-      description: "Ghi đơn vào Sheet của shop. Chỉ gọi khi khách đã đồng ý với phần nhắc lại đơn. Giá do hệ thống tự tính.",
+      description: "Ghi đơn vào Sheet của shop. Chỉ gọi khi khách đã đồng ý với phần nhắc lại đơn. Giá do hệ thống tự điền; mẫu chưa có giá vẫn ghi được, shop gọi báo giá sau.",
       inputSchema: {
         type: "object", additionalProperties: false,
         properties: {

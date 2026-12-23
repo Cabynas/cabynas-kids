@@ -11,7 +11,7 @@ Botcake nhận tin của khách trên page, gọi vào máy chủ này, rồi g�
 Mọi lời gọi cần header `x-agent-key` đúng với khoá `AGENT_KEY`.
 
 ## Quy tắc đã đặt trong code
-- Giá lấy từ `app.js` của web, AI không tự đặt giá. Đổi giá trên web thì phải chạy `npm run deploy` lại.
+- Giá từng mẫu, phí ship, combo nằm trong `gia.json`, không lấy giá trên web. `null` hoặc `""` là chưa duyệt: AI không nêu số, hẹn shop báo; đơn vẫn ghi vào Sheet, để trống giá và ghi chú "CHƯA BÁO GIÁ". Điền số (ví dụ `"ADVT 01": 479000`) rồi chạy `npm run deploy`.
 - Số điện thoại phải do khách gõ. Cùng khách, cùng giỏ hàng chỉ ghi một đơn trong 24 giờ. Sheet không trả lời rõ thì không gửi lại, chuyển người xem.
 - Facebook chỉ cho nhắn trong 24 giờ kể từ tin cuối của khách, nên `/follow` dừng ở giờ thứ 23, tối đa 2 tin mỗi lần khách im, không nhắn từ 21h30 đến 7h30.
 - Giới hạn mỗi ngày: 40 lượt một khách, 800 lượt cả page (sửa trong `wrangler.toml`).

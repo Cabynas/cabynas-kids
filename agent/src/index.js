@@ -57,7 +57,7 @@ async function askClaude(env, psid, now, instruction) {
   while (history.length && history[0].role !== "user") history.shift();
   const customerText = history.filter((m) => m.role === "user").map((m) => m.text).join("\n");
   const bought = orders.map((o) =>
-    `${o.status === "ok" ? o.code : "đơn chưa chắc đã ghi"} ngày ${vnDay(o.ts)}: ${JSON.parse(o.cart).map((i) => `${i.code} size ${i.size} x${i.qty}`).join(", ")}, ${o.total}đ`);
+    `${o.status === "ok" ? o.code : "đơn chưa chắc đã ghi"} ngày ${vnDay(o.ts)}: ${JSON.parse(o.cart).map((i) => `${i.code} size ${i.size} x${i.qty}`).join(", ")}, ${o.total ? `${o.total}đ` : "chưa báo giá"}`);
   const state = [
     "Thông tin từ hệ thống của shop (khách không thấy).",
     `Hôm nay ${vnDay(now)}. Tên Facebook của khách: ${JSON.stringify(customer?.name || "không rõ")}.`,
