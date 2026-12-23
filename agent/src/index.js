@@ -1,12 +1,16 @@
 // Agent sale và chăm khách của Cabynas Kids. Botcake gọi vào đây bằng khối JSON API và gửi phần trả về cho khách.
 import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM } from "./prompt.js";
+import { SCHEMA } from "./schema.js";
 import { buildTools, handoff } from "./tools.js";
 
 const HOUR = 36e5, DAY = 24 * HOUR;
 const FALLBACK = "Dạ shop đã nhận được tin của mẹ, shop sẽ trả lời mẹ sớm ạ. Cần gấp mẹ gọi giúp shop số 038 555 2366 nha.";
 const WAIT = "Dạ mẹ chờ shop một chút nha.";
 const SKIP = "BO_QUA";
+
+let ready; // mỗi lần máy chủ khởi động chỉ kiểm tra bảng một lần
+const prepareDb = (env) => (ready ??= env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))).catch((e) => { ready = undefined; throw e; }));
 
 const vnTime = (ts) => new Date(ts + 7 * HOUR); // đọc bằng các hàm UTC
 const vnDay = (ts) => vnTime(ts).toISOString().slice(0, 10);
@@ -35,12 +39,19 @@ const save = (env, psid, role, text, ts) =>
 
 /** Đếm lượt gọi AI, chặn khi một khách hoặc cả ngày vượt mức để không tốn tiền ngoài ý muốn. */
 async function withinLimits(env, psid, now) {
+  const spent = await env.DB.prepare("SELECT usd FROM spend WHERE day=?").bind(vnDay(now)).first("usd");
+  if ((spent ?? 0) >= Number(env.MAX_USD_DAY)) return false;
   const add = env.DB.prepare("INSERT INTO usage(day,psid,calls) VALUES(?,?,1) ON CONFLICT(day,psid) DO UPDATE SET calls=calls+1 RETURNING calls");
   const day = vnDay(now);
   const mine = await add.bind(day, psid).first("calls");
   if (mine > Number(env.MAX_PER_CUSTOMER_DAY)) return false;
   return (await add.bind(day, "*").first("calls")) <= Number(env.MAX_PER_DAY);
 }
+
+// Giá claude-opus-5-6, USD cho một triệu token. Ghi bộ nhớ đệm 5 phút tính 1,25 lần giá vào.
+const PRICE = { input: 4, output: 20, read: 0.2, write: 5 };
+const cost = (u) => ((u.input_tokens ?? 0) * PRICE.input + (u.output_tokens ?? 0) * PRICE.output
+  + (u.cache_read_input_tokens ?? 0) * PRICE.read + (u.cache_creation_input_tokens ?? 0) * PRICE.write) / 1e6;
 
 async function takePending(env, psid, now) {
   const { results } = await env.DB.prepare("DELETE FROM pending WHERE psid=? RETURNING id,body,ts").bind(psid).all();
@@ -72,7 +83,7 @@ async function askClaude(env, psid, now, instruction) {
 
   const ctx = { env, psid, customerText, now, images: [] };
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 40000, maxRetries: 1 });
-  const final = await client.beta.messages.toolRunner({
+  const runner = client.beta.messages.toolRunner({
     model: "claude-opus-5-6",
     max_tokens: 4000,
     max_iterations: 5,
@@ -84,6 +95,13 @@ async function askClaude(env, psid, now, instruction) {
     tools: buildTools(ctx),
     messages,
   });
+  let final, usd = 0;
+  try {
+    for await (const m of runner) { final = m; usd += cost(m.usage); }
+  } finally {
+    // Ghi cả khi lỗi giữa chừng, vì phần đã chạy vẫn mất tiền.
+    if (usd) await env.DB.prepare("INSERT INTO spend(day,usd) VALUES(?,?) ON CONFLICT(day) DO UPDATE SET usd=usd+excluded.usd").bind(vnDay(now), usd).run();
+  }
   const text = final.content.filter((b) => b.type === "text").map((b) => b.text).join("\n\n").trim();
   if (final.stop_reason !== "end_turn" || !text) throw new Error(`Claude dừng: ${final.stop_reason}`);
   return { text, images: ctx.images };
@@ -103,7 +121,7 @@ async function chat(env, exec, body, now) {
   if (last !== id) return json(reply());
 
   if (!(await withinLimits(env, psid, now))) {
-    await handoff(env, psid, "Vượt giới hạn trả lời tự động trong ngày.", now);
+    await handoff(env, psid, "Vượt giới hạn lượt hoặc tiền AI trong ngày, cần người trả lời.", now);
     return json(reply(format(FALLBACK)));
   }
 
@@ -166,12 +184,20 @@ async function follow(env, body, now) {
 async function report(env, now) {
   const since = now - DAY;
   const q = (sql) => env.DB.prepare(sql).bind(since).all().then((r) => r.results);
-  const [orders, handoffs, customers] = await Promise.all([
+  const [orders, handoffs, customers, usd] = await Promise.all([
     q("SELECT code,cart,total,status,ts FROM orders WHERE ts>=? ORDER BY ts DESC"),
     q("SELECT h.psid,c.name,h.reason,h.ts FROM handoffs h LEFT JOIN customers c ON c.psid=h.psid WHERE h.ts>=? ORDER BY h.ts DESC"),
     q("SELECT COUNT(*) AS n FROM customers WHERE last_in>=?"),
+    env.DB.prepare("SELECT usd FROM spend WHERE day=?").bind(vnDay(now)).first("usd"),
   ]);
-  return json({ khach_nhan_tin: customers[0].n, don: orders, can_nguoi_xu_ly: handoffs });
+  return json({ khach_nhan_tin: customers[0].n, tien_ai_hom_nay_usd: usd ?? 0, don: orders, can_nguoi_xu_ly: handoffs });
+}
+
+/** Botcake chép nguyên lời khách vào khuôn JSON, nên dấu ngoặc kép hay xuống dòng có thể làm hỏng JSON. Trường text luôn để cuối. */
+function parseBody(raw) {
+  try { return JSON.parse(raw); } catch { /* đọc theo khuôn bên dưới */ }
+  const m = raw.match(/^\s*\{\s*"psid"\s*:\s*"(\d+)"\s*,\s*"name"\s*:\s*"([\s\S]*?)"\s*,\s*"text"\s*:\s*"([\s\S]*)"\s*\}\s*$/);
+  return m && { psid: m[1], name: m[2], text: m[3] };
 }
 
 export default {
@@ -179,16 +205,18 @@ export default {
     const { pathname } = new URL(req.url);
     if (pathname === "/") return json({ ok: true, app: "cabynas-kids-agent" });
     if (!(await authorized(req, env))) return json({ error: "không có quyền" }, 401);
+    await prepareDb(env);
     const now = Date.now();
     if (req.method === "GET" && pathname === "/report") return report(env, now);
     if (req.method !== "POST") return json({ error: "không có" }, 404);
-    const body = await req.json().catch(() => null);
+    const body = parseBody(await req.text());
     if (!body || typeof body !== "object") return json({ error: "sai dữ liệu" }, 400);
     if (pathname === "/chat") return chat(env, exec, body, now);
     if (pathname === "/follow") return follow(env, body, now);
     return json({ error: "không có" }, 404);
   },
   async scheduled(_event, env) {
+    await prepareDb(env);
     const old = Date.now() - 90 * DAY;
     await env.DB.batch([
       env.DB.prepare("DELETE FROM messages WHERE ts<?").bind(old),

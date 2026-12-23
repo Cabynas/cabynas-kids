@@ -39,10 +39,9 @@ before(async () => {
     modules: true, scriptPath: new URL("../dist/index.js", import.meta.url).pathname,
     compatibilityDate: "2026-12-01", compatibilityFlags: ["nodejs_compat"], d1Databases: ["DB"],
     bindings: { AGENT_KEY: KEY, ANTHROPIC_API_KEY: "gia", ANTHROPIC_BASE_URL: url(ai), ORDER_URL: url(sheet),
-      SITE: "https://kids.cabynas.com.vn", DEADLINE_MS: "1200", DEBOUNCE_MS: "150", MAX_PER_CUSTOMER_DAY: "5", MAX_PER_DAY: "800" },
+      SITE: "https://kids.cabynas.com.vn", DEADLINE_MS: "1200", DEBOUNCE_MS: "150", MAX_PER_CUSTOMER_DAY: "5", MAX_PER_DAY: "800", MAX_USD_DAY: "3" },
   }));
   db = await mf.getD1Database("DB");
-  for (const s of readFileSync(new URL("../schema.sql", import.meta.url), "utf8").split(";")) if (s.trim()) await db.prepare(s).run();
 });
 after(async () => { await mf?.dispose(); ai?.close(); sheet?.close(); });
 beforeEach(() => { calls = []; orders = []; script = []; sheetMode = "ok"; n++; });
@@ -122,6 +121,25 @@ test("AI lỗi thì có câu dự phòng, vượt giới hạn thì ngừng gọ
   assert.match((await chat(`${n}`, "a"))[0].text, /038 555 2366/);
   for (let i = 0; i < 5; i++) await chat(`${n}`, "b");
   assert.equal(calls.length, 5);
+});
+
+test("lời khách có ngoặc kép và xuống dòng vẫn đọc được", async () => {
+  script = [say("Dạ có ạ.")];
+  const raw = `{"psid":"${n}","name":"Mẹ "Na"","text":"mẫu "Đan Hy"\ncòn không"}`;
+  const r = await mf.dispatchFetch("http://agent/chat", { method: "POST", headers: { "x-agent-key": KEY }, body: raw });
+  assert.equal((await r.json()).content.messages[0].text, "Dạ có ạ.");
+  assert.equal(calls[0].messages[0].content, 'mẫu "Đan Hy"\ncòn không');
+});
+
+test("chạm trần tiền trong ngày thì không gọi AI nữa", async () => {
+  await chat(`${n}`, "a");
+  const day = await db.prepare("SELECT day,usd FROM spend").first();
+  assert.ok(day.usd > 0);
+  await db.prepare("UPDATE spend SET usd=3").run();
+  calls = [];
+  assert.match((await chat(`${n}`, "b"))[0].text, /038 555 2366/);
+  assert.equal(calls.length, 0);
+  await db.prepare("UPDATE spend SET usd=0").run();
 });
 
 test("AI chậm thì xin chờ, câu trả lời thật được gửi ở lần gọi sau", async () => {
