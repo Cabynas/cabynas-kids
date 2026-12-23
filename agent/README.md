@@ -22,7 +22,11 @@ Mọi lời gọi cần header `x-agent-key` đúng với khoá `AGENT_KEY`.
    - Worker `cabynas-kids-agent`: Edit code, dán toàn bộ `ban-dung/worker.txt`, Deploy. Bản này tạo bằng `npx wrangler deploy --dry-run --minify --outdir <thư mục>`; đổi giá hay code thì tạo và dán lại.
    - Settings: Bindings thêm D1 `cabynas-kids-agent` với tên biến `DB`; Variables dán `ban-dung/bien.txt`; Trigger events thêm cron `0 20 * * *`. Bảng dữ liệu tự tạo.
 2. Chủ shop tự nhập hai khoá `ANTHROPIC_API_KEY` và `AGENT_KEY` ở Settings, Variables and Secrets, loại Secret. Không ghi khoá vào repo này vì repo công khai.
-3. Botcake, luồng "Agent sale AI": khối JSON API gọi `POST /chat`, header `x-agent-key`, body đúng thứ tự `{"psid":"...","name":"...","text":"tin cuối của khách"}`. Sau đó chờ 1 phút gọi `/follow` (gửi nốt câu trả lời bị chậm), rồi chờ 3 giờ và 20 giờ gọi `/follow` tiếp, body `{"psid":"..."}`. Đặt luồng này làm Tin nhắn mặc định.
+3. Botcake:
+   - Luồng "Agent sale AI": khối JSON API gọi `POST /chat`, header `x-agent-key`, body đúng thứ tự `{"psid":"...","name":"...","text":"tin cuối của khách"}`. Bước sau là hành động huỷ rồi đăng ký lại kịch bản "Cham khach AI", để giờ tính lại từ tin mới nhất.
+   - Luồng "Cham khach AI": khối JSON API gọi `POST /follow`, cùng header, body `{"psid":"..."}`.
+   - Kịch bản chăm sóc "Cham khach AI": gửi luồng "Cham khach AI" sau 1 phút (gửi nốt câu trả lời bị chậm), 3 giờ và 20 giờ.
+   - Khi đã thử xong, đặt "Agent sale AI" làm Tin nhắn mặc định.
 4. Tắt tin chào và câu hỏi thường gặp tự động của Meta để khách không nhận hai câu trả lời.
 
 `npm test` chạy với Claude giả và Sheet giả, không tốn tiền và không ghi đơn thật.
