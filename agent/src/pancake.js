@@ -187,11 +187,11 @@ export async function pollPancake(env, now, deps) {
 
 export const posReady = (env) => Boolean(env.POS_API_KEY && env.POS_SHOP_ID);
 
-async function pos(env, path, { query = {}, json } = {}) {
+async function pos(env, path, { query = {}, json, method = json ? "POST" : "GET" } = {}) {
   const url = new URL(`${env.POS_API || "https://pos.pages.fm/api/v1"}/shops/${env.POS_SHOP_ID}/${path}`);
   for (const [k, v] of Object.entries({ ...query, api_key: env.POS_API_KEY })) url.searchParams.set(k, v);
   const r = await fetch(url, {
-    method: json ? "POST" : "GET", signal: AbortSignal.timeout(15000),
+    method, signal: AbortSignal.timeout(15000),
     ...(json && { headers: { "content-type": "application/json" }, body: JSON.stringify(json) }),
   });
   return { status: r.status, data: await r.json().catch(() => null) };
@@ -218,8 +218,19 @@ export async function posLines(env, cart) {
   return lines;
 }
 
+/** Pancake có thể tự tạo đơn trống ngay khi khách nhắn số điện thoại. Trả { draft } là đơn trống để điền tiếp, { taken } là đơn người của shop đã lên. */
+async function openOrder(env, conv, phone, mine) {
+  const { status, data } = await pos(env, "orders", { query: { search: phone, "filter_status[]": 0, page_size: 30 } });
+  if (status !== 200 || !Array.isArray(data?.data)) throw new Error(`POS ${status}`);
+  const open = data.data.filter((o) => o.status === 0 && String(o.conversation_id) === conv && !mine.includes(`POS ${o.id}`));
+  return { taken: open.find((o) => o.items?.length)?.id, draft: open.find((o) => !o.items?.length)?.id };
+}
+
 /** Trả { ok: true, id } khi chắc chắn đã ghi, { ok: false, error } khi chắc chắn chưa ghi, null khi không rõ. */
-export async function posOrder(env, { conv, name, phone, address, note, lines }) {
+export async function posOrder(env, { conv, name, phone, address, note, lines, mine }) {
+  let found;
+  try { found = await openOrder(env, conv, phone, mine); } catch { return { ok: false, error: "Chưa xem được đơn trên POS" }; }
+  if (found.taken) return { ok: false, error: `Shop đã lên đơn POS ${found.taken} cho khách này. Không lên thêm, dùng chuyen_shop` };
   let warehouse = env.POS_WAREHOUSE_ID;
   if (!warehouse) {
     const { data } = await pos(env, "warehouses").catch(() => ({}));
@@ -227,7 +238,7 @@ export async function posOrder(env, { conv, name, phone, address, note, lines })
     if (!warehouse) return { ok: false, error: "Chưa lấy được kho trên POS" };
   }
   try {
-    const { status, data } = await pos(env, "orders", { json: {
+    const { status, data } = await pos(env, found.draft ? `orders/${found.draft}` : "orders", { method: found.draft ? "PUT" : "POST", json: {
       shop_id: Number(env.POS_SHOP_ID), status: 0, page_id: String(env.PANCAKE_PAGE_ID), conversation_id: conv,
       bill_full_name: name, bill_phone_number: phone, note, warehouse_id: warehouse, items: lines,
       // Để trống tỉnh, POS tự tách tỉnh, huyện, xã từ địa chỉ khách gõ.

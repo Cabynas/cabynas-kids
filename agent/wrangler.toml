@@ -21,7 +21,7 @@ PANCAKE_TAG_AI = "AI"
 PANCAKE_TAG_HUMAN = "Cần người"
 # Người của shop vừa nhắn thì agent im bao nhiêu giờ với khách đó.
 PANCAKE_HUMAN_HOURS = "24"
-POS_SHOP_ID = ""
+POS_SHOP_ID = "715210586"
 
 [[d1_databases]]
 binding = "DB"

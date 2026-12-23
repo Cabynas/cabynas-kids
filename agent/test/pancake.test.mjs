@@ -6,7 +6,7 @@ import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 
 const PAGE = "1495936620276290", MIN = 6e4, HOUR = 60 * MIN;
 let ai, pancake, pos, mf, off, n = 50000, mid = 0;
-let calls, script, onAi, convs, threads, sent, tagged, posOrders, posMode, hits;
+let calls, script, onAi, convs, threads, sent, tagged, posOrders, posOpen, posMode, hits;
 
 const listen = (handler) => new Promise((ok) => {
   const s = http.createServer((req, res) => {
@@ -65,7 +65,8 @@ before(async () => {
       { id: "v-s4", product_id: "p1", display_id: "x", retail_price: 0, product: { display_id: "ADVT01" }, fields: [{ name: "Size", value: "S4" }] },
       { id: "v-s3", product_id: "p1", display_id: "y", retail_price: 0, product: { display_id: "ADVT01" }, fields: [{ name: "Size", value: "S3" }] }] };
     if (u.pathname.endsWith("/warehouses")) return { data: [{ id: "kho-1", allow_create_order: true }] };
-    posOrders.push(JSON.parse(b));
+    if (req.method === "GET") { assert.equal(u.searchParams.get("search"), "0912345678"); return { success: true, data: posOpen }; }
+    posOrders.push({ ...JSON.parse(b), via: `${req.method} ${u.pathname.split("/").slice(3).join("/")}` });
     return posMode === "loi" ? { status: 500, body: {} } : { success: true, data: { id: 88 } };
   });
   const make = (over) => new Miniflare(convertV4MiniflareOptions({
@@ -79,7 +80,7 @@ before(async () => {
   mf = make({}); off = make({ PANCAKE_MODE: "off" });
 });
 after(async () => { await mf?.dispose(); await off?.dispose(); for (const s of [ai, pancake, pos]) s?.close(); });
-beforeEach(() => { calls = []; script = []; onAi = null; convs = []; threads = {}; sent = []; tagged = []; posOrders = []; posMode = "ok"; hits = 0; });
+beforeEach(() => { calls = []; script = []; onAi = null; convs = []; threads = {}; sent = []; tagged = []; posOrders = []; posOpen = []; posMode = "ok"; hits = 0; });
 
 const tick = async (m = mf) => { await (await m.getWorker()).scheduled({ cron: "* * * * *" }); };
 const texts = () => sent.map((s) => s.message);
@@ -161,6 +162,31 @@ test("chốt đơn vào POS đúng biến thể, gắn với hội thoại", asy
   assert.equal(o.conversation_id, c.id); assert.equal(o.page_id, PAGE); assert.equal(o.warehouse_id, "kho-1"); assert.equal(o.status, 0);
   assert.equal(o.bill_phone_number, "0912345678"); assert.match(o.note, /CHƯA BÁO GIÁ/);
   assert.match(calls.at(-1).messages.at(-1).content[0].content, /Đã ghi đơn POS 88/);
+});
+
+test("Pancake đã tự tạo đơn trống thì điền vào đơn đó, không tạo đơn thứ hai", async () => {
+  const c = open(); push(c, "khach", INFO);
+  posOpen = [{ id: 70, status: 0, conversation_id: "khac", items: [] }, { id: 88, status: 0, conversation_id: c.id, items: [] }];
+  script = [use("chot_don", order), say("Dạ xong ạ.")];
+  await tick();
+  assert.deepEqual(posOrders.map((o) => o.via), ["PUT orders/88"]);
+  assert.equal(posOrders[0].items[0].variation_id, "v-s3");
+  // Khách mua thêm: đơn cũ là của agent nên lên đơn mới.
+  for (const m of threads[c.id]) m.inserted_at = iso(Date.now() - MIN);
+  posOpen = [{ id: 88, status: 0, conversation_id: c.id, items: [{}] }];
+  push(c, "khach", "lấy thêm S4 nhé", 20000);
+  script = [use("chot_don", { ...order, san_pham: [{ ma: "ADVT 01", size: "S4", so_luong: 1 }] }), say("Dạ xong ạ.")];
+  await tick();
+  assert.equal(posOrders[1].via, "POST orders");
+});
+
+test("người của shop đã lên đơn thì agent không lên thêm", async () => {
+  const c = open(); push(c, "khach", INFO);
+  posOpen = [{ id: 71, status: 0, conversation_id: c.id, items: [{}] }];
+  script = [use("chot_don", order), say("Dạ shop kiểm tra ạ.")];
+  await tick();
+  assert.equal(posOrders.length, 0);
+  assert.match(JSON.stringify(calls.at(-1).messages.at(-1)), /POS 71/);
 });
 
 test("size chưa có trên POS thì không ghi đơn", async () => {

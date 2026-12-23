@@ -67,7 +67,10 @@ async function placeOrder(input, ctx) {
   });
   let res = null;
   try {
-    if (usePos) res = await posOrder(env, { conv, name, phone, address, note: body.get("note"), lines });
+    if (usePos) {
+      const { results } = await env.DB.prepare("SELECT code FROM orders WHERE psid=? AND status='ok'").bind(psid).all();
+      res = await posOrder(env, { conv, name, phone, address, note: body.get("note"), lines, mine: results.map((r) => r.code) });
+    }
     else res = await (await fetch(env.ORDER_URL, { method: "POST", body, signal: AbortSignal.timeout(15000) })).json();
   } catch { /* hết giờ hoặc bên nhận trả trang lỗi: không rõ đơn đã ghi chưa */ }
   if (res?.ok === true && res.id) {

@@ -15,9 +15,9 @@ Quy tắc không chen vào người của shop:
 - Shop trả lời trong lúc AI đang soạn thì câu của AI bị bỏ.
 - Khách cần người, AI lỗi, hoặc đơn chưa chắc đã ghi: agent gắn thẻ "Cần người" và ngừng. Gỡ thẻ thì agent làm tiếp.
 
-Đơn POS ở trạng thái Mới, gắn với hội thoại. Agent tìm sản phẩm theo mã mẫu và thuộc tính Size (hoặc mã biến thể dạng `ADVT01-S3`); mẫu chưa có trên POS thì không lên đơn mà chuyển người.
+Đơn POS ở trạng thái Mới, gắn với hội thoại. Pancake đang bật tự tạo đơn khi khách nhắn số điện thoại, nên agent điền tiếp vào đơn trống đó; nếu shop đã lên đơn thì agent không lên thêm. Agent tìm sản phẩm theo mã mẫu và thuộc tính Size (hoặc mã biến thể dạng `ADVT01-S3`); mẫu chưa có trên POS thì không lên đơn mà chuyển người.
 
-Bật: nhập Secret `PANCAKE_TOKEN` (Pancake, Cài đặt trang, Công cụ, Public API access token) và `POS_API_KEY` (POS, Cấu hình, Nâng cao, Kết nối bên thứ ba, Webhook/API), điền `POS_SHOP_ID`, thêm cron `* * * * *`, rồi đổi `PANCAKE_MODE`. Kiểm tra thật cần làm một lần với nick của người trong shop: tin agent gửi phải được nhận đúng là của agent, không bị tính là người của shop.
+Bật: nhập Secret `PANCAKE_TOKEN` (Pancake, Cài đặt trang, Công cụ, Public API access token) và `POS_API_KEY` (POS, Cấu hình, Nâng cao, Kết nối bên thứ ba, Webhook/API), rồi đổi `PANCAKE_MODE`. Kiểm tra thật cần làm một lần với nick của người trong shop: tin agent gửi phải được nhận đúng là của agent, không bị tính là người của shop.
 
 ## Đường Botcake
 
