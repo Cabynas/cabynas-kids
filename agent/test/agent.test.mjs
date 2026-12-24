@@ -67,7 +67,7 @@ test("phần dặn AI có đúng giá đã duyệt, không có giá nhập hay s
   const ok = new Set([...Object.values(gia).flat(), phi_ship, 30000, 35000, 40000, 5000]);
   assert.deepEqual(nums.filter((x) => !ok.has(x)), []);
   assert.match(text, /ADVT 01 \| Áo dài Vân Tường \| S1 đến S5 599\.000đ, S6 đến S10 759\.000đ/);
-  assert.match(text, /BDPR 20 \| Body Velvet Petal \| 280\.000đ/);
+  assert.match(text, /BDPR 20 \| Body Velvet Petal \| 299\.000đ/);
   assert.doesNotMatch(text, /\d{11,}/);
 });
 
@@ -76,7 +76,7 @@ test("tính tiền đúng các ví dụ trong bảng giá Anh duyệt, lẫn m�
   for (const [items, total] of [
     [[one("ADVT 01", "S3", 1)], "629.000đ"], [[one("ADVT 01", "S3", 2)], "1.138.000đ"], [[one("ADVT 01", "S3", 3)], "1.692.000đ"],
     [[one("ADVT 01", "S5", 4)], "2.236.000đ"], [[one("ADVT 01", "S5", 5)], "2.770.000đ"],
-    [[one("ADVT 01", "S6", 1), one("ADUK 19", "S5", 1), one("BDPR 20", "S2", 1)], "1.633.000đ"], // 759 + 699 + 280 - 105
+    [[one("ADVT 01", "S6", 1), one("ADUK 19", "S5", 1), one("BDPR 20", "S2", 1)], "1.652.000đ"], // 759 + 699 + 299 - 105
   ]) {
     n++; script = [use("tinh_tien", { san_pham: items }), say("Dạ vâng ạ.")];
     await chat(`${n}`, "tổng bao nhiêu");
