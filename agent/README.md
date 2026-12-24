@@ -53,3 +53,6 @@ Mọi lời gọi cần header `x-agent-key` đúng với khoá `AGENT_KEY`.
 4. Tắt tin chào và câu hỏi thường gặp tự động của Meta để khách không nhận hai câu trả lời.
 
 `npm test` chạy với Claude, Pancake, POS và Sheet giả, không tốn tiền và không ghi đơn thật.
+
+## Dùng AI của Botcake
+`make-botcake.mjs` tạo hướng dẫn, tài liệu sản phẩm và kịch bản chăm khách cho Botcake AI từ cùng `gia.json`. `GET hoặc POST /tinh-tien` (không cần khoá, chỉ đọc) nhận `san_pham` dạng `ADVT 01 S3 x2; BDPR 20 2 x1` và trả tổng tiền, tiền giảm, phí ship để AI không tự cộng trừ. Khi Botcake AI chạy thì `PANCAKE_MODE` phải là `off`.

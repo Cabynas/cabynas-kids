@@ -201,3 +201,15 @@ test("chưa cài số tài khoản thì không gửi, và chặn dãy số lạ 
   script = [say("Dạ stk của shop là 12345678901234 ạ.")];
   assert.doesNotMatch(JSON.stringify(await chat(`${n}`, "stk đâu")), /12345678901234/);
 });
+
+test("máy tính tiền cho Botcake: không cần khoá, tính đúng, báo lỗi dễ hiểu", async () => {
+  const ask = async (san_pham) => (await mf.dispatchFetch("http://agent/tinh-tien", { method: "POST", body: JSON.stringify({ san_pham }) })).json();
+  const a = await ask("ADVT 01 S6 x1; aduk19-s5; BDPR 20 size 2 x1");
+  assert.deepEqual([a.so_bo, a.tong_giam, a.phi_ship, a.tong_khach_tra], [3, 105000, 0, 1652000]);
+  assert.equal((await ask("ADAC 06 S10")).tong_khach_tra, 829000);
+  assert.match((await ask("ADYL 10 S3 x1")).loi, /chưa mở bán.*nhân viên/);
+  assert.match((await ask("hai bộ Vân Tường")).loi, /Viết theo mẫu/);
+  assert.equal((await ask("")).ok, false);
+  const get = await (await mf.dispatchFetch(`http://agent/tinh-tien?san_pham=${encodeURIComponent("ADVT 01 S3 x2")}`)).json();
+  assert.equal(get.tong_khach_tra, 1138000);
+});

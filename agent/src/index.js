@@ -5,6 +5,7 @@ import { SYSTEM } from "./prompt.js";
 import { SCHEMA } from "./schema.js";
 import { buildTools, handoff } from "./tools.js";
 import { pancakeMode, pollPancake } from "./pancake.js";
+import { describe, offPerSet, quote } from "./price.js";
 
 const HOUR = 36e5, DAY = 24 * HOUR;
 const FALLBACK = "Dạ shop đã nhận được tin của mẹ, shop sẽ trả lời mẹ sớm ạ. Cần gấp mẹ gọi giúp shop số 038 555 2366 nha.";
@@ -219,10 +220,28 @@ function parseBody(raw) {
   return m && { psid: m[1], name: m[2], text: m[3] };
 }
 
+/** Máy tính tiền cho AI của Botcake, không cần khoá vì chỉ đọc bảng giá bán. Ví dụ san_pham: "ADVT 01 S3 x2; BDPR 20 2 x1". */
+async function priceCheck(req) {
+  let text = new URL(req.url).searchParams.get("san_pham");
+  if (!text && req.method === "POST") text = (await req.json().catch(() => null))?.san_pham;
+  try {
+    const items = String(text ?? "").slice(0, 1000).split(/[;,\n]+/).filter((x) => x.trim()).map((line) => {
+      const m = line.trim().match(/^([a-z]{4}\s*\d{2})[\s-]+(?:size\s*)?(s?\d{1,2})(?:\s*x\s*(\d{1,3}))?$/i);
+      if (!m) throw new Error(`Không đọc được "${line.trim()}". Viết theo mẫu: ADVT 01 S3 x2; BDPR 20 2 x1`);
+      return { ma: m[1], size: m[2], so_luong: Number(m[3] ?? 1) };
+    });
+    const q = quote(items);
+    return json({ ok: true, so_bo: q.sets, tien_hang: q.goods, giam_moi_bo: offPerSet(q.sets), tong_giam: q.off, phi_ship: q.ship, tong_khach_tra: q.total, noi_dung: describe(q) });
+  } catch (e) {
+    return json({ ok: false, loi: e.message.replace("Dùng chuyen_shop.", "Chuyển nhân viên.").replace(/dùng chuyen_shop/i, "chuyển nhân viên") });
+  }
+}
+
 export default {
   async fetch(req, env, exec) {
     const { pathname } = new URL(req.url);
     if (pathname === "/") return json({ ok: true, app: "cabynas-kids-agent" });
+    if (pathname === "/tinh-tien") return priceCheck(req);
     if (!(await authorized(req, env))) return json({ error: "không có quyền" }, 401);
     await prepareDb(env);
     const now = Date.now();
