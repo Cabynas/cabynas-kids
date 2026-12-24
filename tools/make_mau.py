@@ -17,6 +17,19 @@ for line in src.splitlines():
     desc = re.search(r'desc:"([^"]*)"', line).group(1)
     prods.append(dict(code=m[1], alias=m[2], name=m[3], price=None if m[4]=="null" else int(m[4]), imgs=imgs, desc=desc))
 
+# Thông số chi tiết (specs.js, theo catalog Liena) – không chứa giá
+import json as _json
+_sj = open(os.path.join(ROOT, "specs.js"), encoding="utf-8").read()
+SPECS = _json.loads(_sj[_sj.index("{"):_sj.rindex("}")+1])
+def spec_html(code):
+    S = SPECS.get(code.split(" ")[0])
+    if not S: return ""
+    e = html.escape
+    info = "".join(f"<tr><th>{k}</th><td>{e(v)}</td></tr>" for k, v in [("Chất liệu", S["mat"]), ("Phụ kiện", S["pk"]), ("Bộ gồm", S["bg"]), ("Xuất xứ", S["xx"])] if v)
+    uu = "".join(f"<li>{e(u)}</li>" for u in S["uu"])
+    rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in S["rows"])
+    return f'<table>{info}</table><ul>{uu}</ul><h3>Bảng thông số (cm)</h3><table class="sp"><tr><th>Size</th><th>Cân nặng (kg)</th><th>Dài áo</th><th>Vòng ngực</th><th>Dài tay</th><th>Dài quần</th></tr>{rows}</table>\n'
+
 def vnd(p): return "Liên hệ" if p is None else f"{p:,}".replace(",", ".") + "đ"
 
 def stamp(im, code, name):
@@ -69,14 +82,14 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="{site}/mau/{slug}/">
 <meta property="og:site_name" content="Cabynas Kids">
-{extra}<style>body{{margin:0;font-family:system-ui,sans-serif;background:#FFF6EC;color:#2F3B59}}main{{max-width:720px;margin:auto;padding:20px}}h1{{color:#6E1023;margin:.2em 0}}.code{{display:inline-block;background:#2F3B59;color:#fff;border-radius:12px;padding:4px 14px;font-weight:700}}.price{{font-size:22px;font-weight:800;color:#D9573F;margin:10px 0}}img{{width:100%;border-radius:16px;margin:10px 0}}.btn{{display:block;text-align:center;background:#F2A48F;color:#fff;padding:14px;border-radius:14px;font-weight:700;text-decoration:none;margin:14px 0}}.btn.alt{{background:#2F3B59}}a.home{{color:#2F3B59}}</style>
+{extra}<style>body{{margin:0;font-family:system-ui,sans-serif;background:#FFF6EC;color:#2F3B59}}main{{max-width:720px;margin:auto;padding:20px}}h1{{color:#6E1023;margin:.2em 0}}.code{{display:inline-block;background:#2F3B59;color:#fff;border-radius:12px;padding:4px 14px;font-weight:700}}.price{{font-size:22px;font-weight:800;color:#D9573F;margin:10px 0}}img{{width:100%;border-radius:16px;margin:10px 0}}.btn{{display:block;text-align:center;background:#F2A48F;color:#fff;padding:14px;border-radius:14px;font-weight:700;text-decoration:none;margin:14px 0}}.btn.alt{{background:#2F3B59}}a.home{{color:#2F3B59}}table{{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}}th,td{{padding:6px;border-bottom:1px solid #EADFD3;text-align:left}}.sp th,.sp td{{text-align:center}}.sp th{{background:#F6EEE4}}</style>
 </head><body><main>
 <p><a class="home" href="/">Cabynas Kids</a></p>
 <h1>{name}</h1><span class="code">Mã {code}</span>
 <div class="price">{price}</div>
 <p>{body}<br>Size S1–S10 cho bé 10–35kg. Ship toàn quốc, kiểm hàng trước khi nhận.</p>
 <a class="btn" href="{msg}">Nhắn tin mã {code} để được tư vấn</a>
-{imgs}
+{spec}{imgs}
 <a class="btn alt" href="/#{slugu}">Đặt hàng trên web</a>
 <a class="btn" href="{msg}">Nhắn tin tư vấn size cho bé</a>
 </main></body></html>
@@ -95,7 +108,7 @@ for p in prods:
     og(p, os.path.join(d, "og.jpg"))
     title = f'{p["name"]} ({p["code"]}) – Cabynas Kids'
     desc = f'{p["desc"]} Giá {vnd(p["price"])}. Nhắn mã {p["code"]} để được tư vấn size.'
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=slug, slugu=slug.upper(), extra="", name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, imgs="\n".join(tags)))
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=slug, slugu=slug.upper(), extra="", name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, spec=spec_html(p["code"]), imgs="\n".join(tags)))
     # trang mã cũ -> chuyển sang mã mới (bài đã đăng vẫn bấm được)
     if p["alias"].lower() == slug: continue
     old = os.path.join(mau, p["alias"].lower())
@@ -103,5 +116,5 @@ for p in prods:
     os.makedirs(old)
     shutil.copy(os.path.join(d, "og.jpg"), os.path.join(old, "og.jpg"))
     extra = f'<link rel="canonical" href="{SITE}/mau/{slug}/">\n<meta http-equiv="refresh" content="0;url=/mau/{slug}/">\n'
-    open(os.path.join(old, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=p["alias"].lower(), slugu=slug.upper(), extra=extra, name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, imgs=f'<p>Mẫu này đã đổi mã thành <b>{p["code"]}</b>. <a href="/mau/{slug}/">Xem mẫu</a></p>'))
+    open(os.path.join(old, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=p["alias"].lower(), slugu=slug.upper(), extra=extra, name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, spec="", imgs=f'<p>Mẫu này đã đổi mã thành <b>{p["code"]}</b>. <a href="/mau/{slug}/">Xem mẫu</a></p>'))
     print(p["code"], slug, len(p["imgs"]))

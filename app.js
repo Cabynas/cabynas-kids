@@ -125,11 +125,19 @@ $("#searchInput").oninput = e => { query = e.target.value; filter="all"; shown=9
 $("#menuBtn").onclick = () => $("#nav").classList.toggle("on");
 
 /* ====== Xem nhanh ====== */
+/* Chất liệu, phụ kiện, bộ gồm và bảng thông số theo mã mẫu (specs.js) */
+function specHTML(p){
+  const S = typeof SPECS!=="undefined" && p.code ? SPECS[p.code.split(" ")[0]] : null; if(!S) return "";
+  const info = [["Chất liệu",S.mat],["Phụ kiện",S.pk],["Bộ gồm",S.bg],["Xuất xứ",S.xx]].filter(r=>r[1]).map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("");
+  const rows = S.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+  return `<table class="pinfo">${info}</table>${S.uu&&S.uu.length?`<ul class="puu">${S.uu.map(u=>`<li>${esc(u)}</li>`).join("")}</ul>`:""}
+    <details class="pspec"><summary>Bảng thông số chi tiết (cm)</summary><div class="table-wrap"><table><thead><tr><th>Size</th><th>Cân nặng (kg)</th><th>Dài áo</th><th>Vòng ngực</th><th>Dài tay</th><th>Dài quần</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+}
 function openQV(id){
   const p = PRODUCTS.find(x => x.id===id); let size = null, qty = 1;
   $("#qv").innerHTML = `<div class="pic${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p,"main")}${p.imgs&&p.imgs.length>1?`<div class="thumbs">${p.imgs.map(u=>`<img src="${u}" data-big="${u}" alt="">`).join("")}</div>`:""}</div>
     <div class="d">${p.code?`<span class="code">Mã: ${p.code}</span>`:""}<h3>${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>
-    <p class="desc">${esc(p.desc)}</p>
+    <p class="desc">${esc(p.desc)}</p>${specHTML(p)}
     <div class="opt"><label>Chọn size <a href="#size" data-close style="color:var(--peach-d);font-weight:600;font-size:13px">(xem bảng size)</a></label><div class="sizes">${p.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join("")}</div></div>
     <div class="opt"><label>Số lượng</label><div class="qty"><button data-q="-1">−</button><input id="qvQty" value="1" inputmode="numeric"><button data-q="1">+</button></div></div>
     <div class="acts">${p.price==null?`<a class="btn" style="background:#0068FF" href="https://zalo.me/${SHOP.zalo}" target="_blank" rel="noopener">Nhắn Zalo hỏi giá</a><button class="btn ghost" id="addBtn">Thêm vào giỏ</button>`:`<button class="btn" id="addBtn">Thêm vào giỏ</button><button class="btn ghost" id="buyBtn">Mua ngay</button>`}</div></div>`;
