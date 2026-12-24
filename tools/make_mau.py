@@ -83,6 +83,7 @@ PAGE = """<!DOCTYPE html>
 """
 mau = os.path.join(ROOT, "mau"); os.makedirs(mau, exist_ok=True)
 for p in prods:
+    if not p["imgs"]: continue          # chưa có ảnh đạt chuẩn (có bé, không logo) thì chưa làm trang
     slug = p["code"].replace(" ", "").lower(); d = os.path.join(mau, slug)
     if os.path.isdir(d): shutil.rmtree(d)
     os.makedirs(d)
@@ -96,6 +97,7 @@ for p in prods:
     desc = f'{p["desc"]} Giá {vnd(p["price"])}. Nhắn mã {p["code"]} để được tư vấn size.'
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=slug, slugu=slug.upper(), extra="", name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, imgs="\n".join(tags)))
     # trang mã cũ -> chuyển sang mã mới (bài đã đăng vẫn bấm được)
+    if p["alias"].lower() == slug: continue
     old = os.path.join(mau, p["alias"].lower())
     if os.path.isdir(old): shutil.rmtree(old)
     os.makedirs(old)
