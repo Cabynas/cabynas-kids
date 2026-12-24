@@ -401,3 +401,4 @@ main{overflow-x:clip}
 #qv .pinfo,#qv .pinfo tr,#qv .pinfo th,#qv .pinfo td{background:none!important;border-radius:0!important;text-align:left;box-shadow:none}
 #qv .pinfo th{color:var(--navy)!important;font-weight:600;width:92px}
 #qv .pinfo td{color:var(--muted)!important}
+.deal-note{background:#FFF1E6;border:1px dashed #F2A48F;color:#7A1230;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;margin:6px 0 10px}
