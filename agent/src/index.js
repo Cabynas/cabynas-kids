@@ -25,11 +25,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const json = (data, status = 200) => Response.json(data, { status });
 const reply = (messages = []) => ({ version: "v2", content: { messages, actions: [], quick_replies: [] } });
 
-function format(text, images = []) {
+function format({ text, images = [], fixed }) {
   const parts = text.replace(/\*\*|__|^#+\s*/gm, "").split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
   if (parts.length > 3) parts.splice(2, parts.length, parts.slice(2).join("\n"));
   return [
     ...parts.map((t) => ({ type: "text", text: t.slice(0, 1900) })),
+    ...(fixed ? [{ type: "text", text: fixed }] : []),
     ...images.map((url) => ({ type: "image", url })),
   ];
 }
@@ -76,7 +77,7 @@ async function askClaude(env, psid, now, instruction, source) {
   while (history.length && history[0].role !== "user") history.shift();
   const customerText = history.filter((m) => m.role === "user").map((m) => m.text).join("\n");
   const bought = orders.map((o) =>
-    `${o.status === "ok" ? o.code : "đơn chưa chắc đã ghi"} ngày ${vnDay(o.ts)}: ${JSON.parse(o.cart).map((i) => `${i.code} size ${i.size} x${i.qty}`).join(", ")}, ${o.total ? `${o.total}đ` : "chưa báo giá"}`);
+    `${o.status === "ok" ? o.code : "đơn chưa chắc đã ghi"} ngày ${vnDay(o.ts)}: ${JSON.parse(o.cart).map((i) => `${i.code} size ${i.size} x${i.qty}`).join(", ")}, ${o.total ? `${o.total}đ` : "chưa có giá"}`);
   const state = [
     "Thông tin từ hệ thống của shop (khách không thấy).",
     `Hôm nay ${vnDay(now)}. Tên Facebook của khách: ${JSON.stringify(customer?.name || "không rõ")}.`,
@@ -89,12 +90,12 @@ async function askClaude(env, psid, now, instruction, source) {
   if (messages.at(-1)?.role !== "user") messages.push({ role: "user", content: "(Khách chưa nhắn thêm.)" });
   messages.push({ role: "system", content: state });
 
-  const ctx = { env, psid, customerText, now, images: [], conv: source?.conv, handoff: false };
+  const ctx = { env, psid, customerText, now, images: [], fixed: "", conv: source?.conv, handoff: false };
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, timeout: 40000, maxRetries: 1 });
   const runner = client.beta.messages.toolRunner({
     model: "claude-opus-5-6",
     max_tokens: 4000,
-    max_iterations: 5,
+    max_iterations: 7,
     thread: false, // không để phía API giữ hội thoại
     output_config: { effort: "low" },
     betas: ["server-side-fallback-2026-07-01"],
@@ -112,7 +113,10 @@ async function askClaude(env, psid, now, instruction, source) {
   }
   const text = final.content.filter((b) => b.type === "text").map((b) => b.text).join("\n\n").trim();
   if (final.stop_reason !== "end_turn" || !text) throw new Error(`Claude dừng: ${final.stop_reason}`);
-  return { text, images: ctx.images, handoff: ctx.handoff };
+  // Dãy số dài mà không phải số tài khoản đã cài là số AI tự viết: không gửi, chuyển người.
+  const account = String(env.CHUYEN_KHOAN ?? "").replace(/[\s.-]/g, "");
+  if ((text.match(/\d{11,}/g) ?? []).some((d) => !account.includes(d))) throw new Error("Tin có dãy số lạ");
+  return { text, images: ctx.images, fixed: ctx.fixed, handoff: ctx.handoff };
 }
 
 async function chat(env, exec, body, now) {
@@ -130,27 +134,27 @@ async function chat(env, exec, body, now) {
 
   if (!(await withinLimits(env, psid, now))) {
     await handoff(env, psid, "Vượt giới hạn lượt hoặc tiền AI trong ngày, cần người trả lời.", now);
-    return json(reply(format(FALLBACK)));
+    return json(reply(format({ text: FALLBACK })));
   }
 
   let late = false;
   const work = (async () => {
     let out;
     try {
-      const { text: answer, images } = await askClaude(env, psid, now);
-      out = format(answer, images);
-      await save(env, psid, "assistant", answer, Date.now());
+      const answer = await askClaude(env, psid, now);
+      out = format(answer);
+      await save(env, psid, "assistant", [answer.text, answer.fixed].filter(Boolean).join("\n"), Date.now());
     } catch (e) {
       console.error("chat", e?.status ?? "", e?.message);
       await handoff(env, psid, "Trợ lý không trả lời được, cần người xem hộp thư.", now);
-      out = format(FALLBACK);
+      out = format({ text: FALLBACK });
     }
     if (late) await env.DB.prepare("INSERT INTO pending(psid,body,ts) VALUES(?,?,?)").bind(psid, JSON.stringify(out), Date.now()).run();
     return out;
   })();
   exec.waitUntil(work);
   const out = await Promise.race([work, sleep(Number(env.DEADLINE_MS)).then(() => null)]);
-  if (!out) { late = true; return json(reply(format(WAIT))); }
+  if (!out) { late = true; return json(reply(format({ text: WAIT }))); }
   return json(reply([...(await takePending(env, psid, now)), ...out].slice(0, 10)));
 }
 
@@ -167,7 +171,7 @@ async function follow(env, body, now) {
   const out = await careMessage(env, c, now);
   if (!out) return json(reply());
   await save(env, psid, "assistant", out.text, Date.now());
-  return json(reply(format(out.text, out.images)));
+  return json(reply(format(out)));
 }
 
 /** Soạn tin chăm khách c (một dòng của bảng customers). Trả null khi chưa đến lúc hoặc không nên nhắn. */

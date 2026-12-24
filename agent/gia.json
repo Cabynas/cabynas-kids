@@ -1,23 +1,17 @@
 {
-  "phi_ship": "",
-  "combo": "",
+  "ghi_chu": "Giá Anh duyệt 24/12/2026: [size 1 đến 5, size 6 đến 10]. Mẫu không có ở đây là chưa bán.",
+  "phi_ship": 30000,
   "gia": {
-    "ADVT 01": null,
-    "ADDH 02": null,
-    "ADNC 03": null,
-    "ADNL 04": null,
-    "ADHY 05": null,
-    "ADMC 07": null,
-    "ADUC 08": null,
-    "ADVC 09": null,
-    "ADYL 10": null,
-    "ADHT 11": null,
-    "ADTK 12": null,
-    "ADTL 13": null,
-    "ADCT 14": null,
-    "ADPQ 15": null,
-    "ADLK 16": null,
-    "ADDY 17": null,
-    "ADTK 18": null
+    "ADVT 01": [599000, 759000],
+    "ADDH 02": [459000, 659000],
+    "ADNC 03": [459000, 659000],
+    "ADAC 06": [659000, 859000],
+    "ADMC 07": [659000, 759000],
+    "ADUC 08": [599000, 759000],
+    "ADVC 09": [599000, 859000],
+    "ADTL 13": [599000, 859000],
+    "ADCT 14": [599000, 859000],
+    "ADUK 19": [699000, 859000],
+    "BDPR 20": [280000]
   }
 }

@@ -75,7 +75,7 @@ before(async () => {
     bindings: { AGENT_KEY: "k", ANTHROPIC_API_KEY: "gia", ANTHROPIC_BASE_URL: url(ai), ORDER_URL: "http://127.0.0.1:9", SITE: url(pos),
       DEADLINE_MS: "1200", DEBOUNCE_MS: "10", MAX_PER_CUSTOMER_DAY: "40", MAX_PER_DAY: "800", MAX_USD_DAY: "3",
       PANCAKE_API: url(pancake), PANCAKE_TOKEN: "token-gia", PANCAKE_PAGE_ID: PAGE, PANCAKE_MODE: "tag", PANCAKE_TAG_AI: "AI",
-      PANCAKE_TAG_HUMAN: "Cần người", PANCAKE_HUMAN_HOURS: "24", PANCAKE_GAP_MS: "1", POS_API: url(pos), POS_API_KEY: "khoa-pos", POS_SHOP_ID: "4", ...over },
+      PANCAKE_TAG_HUMAN: "Cần người", PANCAKE_HUMAN_HOURS: "24", PANCAKE_GAP_MS: "1", POS_API: url(pos), POS_API_KEY: "khoa-pos", POS_SHOP_ID: "4", CHUYEN_KHOAN: "Ngân hàng Thử\nSố tài khoản: 0000 1111 2222 33\nChủ tài khoản: NGUOI THU", QR_URL: `${url(pos)}/assets/qr.jpg`, ...over },
   }));
   mf = make({}); off = make({ PANCAKE_MODE: "off" });
 });
@@ -115,7 +115,7 @@ test("khách chen tin vào lúc agent đang gửi thì lượt sau vẫn đượ
 });
 
 test("agent gửi ảnh mẫu qua Pancake", async () => {
-  push(open(), "khach", "xem Vân Tường"); script = [use("gui_anh", { ma: "ADVT 01" }), say("Dạ ảnh đây ạ.")];
+  push(open(), "khach", "xem Vân Tường"); script = [use("gui_anh", { ma: "ADVT 01", bang_size: false }), say("Dạ ảnh đây ạ.")];
   await tick();
   assert.deepEqual(sent.map((s) => s.content_ids?.[0] ?? s.message), ["Dạ ảnh đây ạ.", "anh-1", "anh-1"]);
 });
@@ -149,7 +149,7 @@ test("Anh trả lời trong lúc AI đang soạn thì bỏ câu của AI", async
   assert.equal(calls.length, 1); assert.equal(sent.length, 0);
 });
 
-const order = { ten: "Nguyễn Lan", sdt: "0912345678", dia_chi: "12 Lê Lợi, Vinh, Nghệ An", san_pham: [{ ma: "ADVT 01", size: "S3", so_luong: 2 }], ghi_chu: "" };
+const order = { ten: "Nguyễn Lan", sdt: "0912345678", dia_chi: "12 Lê Lợi, Vinh, Nghệ An", san_pham: [{ ma: "ADVT 01", size: "S3", so_luong: 2 }], thanh_toan: "khi_nhan", ghi_chu: "" };
 const INFO = "Nguyễn Lan 0912 345 678, 12 Lê Lợi, Vinh, Nghệ An. Đúng rồi";
 
 test("chốt đơn vào POS đúng biến thể, gắn với hội thoại", async () => {
@@ -160,7 +160,9 @@ test("chốt đơn vào POS đúng biến thể, gắn với hội thoại", asy
   const [o] = posOrders;
   assert.deepEqual(o.items.map((i) => [i.variation_id, i.quantity]), [["v-s3", 2]]);
   assert.equal(o.conversation_id, c.id); assert.equal(o.page_id, PAGE); assert.equal(o.warehouse_id, "kho-1"); assert.equal(o.status, 0);
-  assert.equal(o.bill_phone_number, "0912345678"); assert.match(o.note, /CHƯA BÁO GIÁ/);
+  assert.equal(o.bill_phone_number, "0912345678"); assert.match(o.note, /Giảm 60\.000đ, miễn ship/);
+  assert.equal(o.items[0].variation_info.retail_price, 599000);
+  assert.equal(o.total_discount, 60000); assert.equal(o.shipping_fee, 0); assert.equal(o.is_free_shipping, true);
   assert.match(calls.at(-1).messages.at(-1).content[0].content, /Đã ghi đơn POS 88/);
 });
 
@@ -171,13 +173,30 @@ test("Pancake đã tự tạo đơn trống thì điền vào đơn đó, không
   await tick();
   assert.deepEqual(posOrders.map((o) => o.via), ["PUT orders/88"]);
   assert.equal(posOrders[0].items[0].variation_id, "v-s3");
-  // Khách mua thêm: đơn cũ là của agent nên lên đơn mới.
+  // Khách mua thêm: để người của shop gộp đơn, không lên đơn thứ hai.
   for (const m of threads[c.id]) m.inserted_at = iso(Date.now() - MIN);
   posOpen = [{ id: 88, status: 0, conversation_id: c.id, items: [{}] }];
   push(c, "khach", "lấy thêm S4 nhé", 20000);
-  script = [use("chot_don", { ...order, san_pham: [{ ma: "ADVT 01", size: "S4", so_luong: 1 }] }), say("Dạ xong ạ.")];
+  script = [use("chot_don", { ...order, san_pham: [{ ma: "ADVT 01", size: "S4", so_luong: 1 }] }), say("Dạ shop gộp đơn cho mẹ ạ.")];
   await tick();
-  assert.equal(posOrders[1].via, "POST orders");
+  assert.equal(posOrders.length, 1);
+  assert.match(JSON.stringify(calls.at(-1).messages.at(-1)), /gộp đơn/);
+});
+
+test("khách chuyển khoản: đơn 1 bộ cộng ship, gửi nguyên văn số tài khoản, số tiền và mã QR; báo đã chuyển thì gọi người", async () => {
+  const c = open(); push(c, "khach", `${INFO}, chuyển khoản trước`);
+  script = [use("chot_don", { ...order, thanh_toan: "chuyen_khoan", san_pham: [{ ma: "ADVT01", size: "3", so_luong: 1 }] }), use("gui_chuyen_khoan", {}), say("Dạ shop đã lên đơn POS 88 ạ.")];
+  await tick();
+  const [o] = posOrders;
+  assert.equal(o.shipping_fee, 30000); assert.equal(o.is_free_shipping, false); assert.equal(o.total_discount, 0); assert.match(o.note, /^KHÁCH CHUYỂN KHOẢN TRƯỚC/);
+  assert.deepEqual(sent.map((s) => s.content_ids?.[0] ?? s.message), ["Dạ shop đã lên đơn POS 88 ạ.",
+    "Ngân hàng Thử\nSố tài khoản: 0000 1111 2222 33\nChủ tài khoản: NGUOI THU\nSố tiền: 629.000đ\nNội dung: POS 88", "anh-1"]);
+  assert.doesNotMatch(JSON.stringify(calls[0].system), /0000 1111/);
+  for (const m of threads[c.id]) m.inserted_at = iso(Date.now() - MIN);
+  push(c, "khach", "chuyển rồi nha", 20000);
+  script = [use("chuyen_shop", { ly_do: "Khách báo đã chuyển khoản, cần kiểm tra tiền về" }), say("Dạ shop kiểm tra và xác nhận với mẹ ạ.")];
+  await tick();
+  assert.equal(tagged.length, 1);
 });
 
 test("người của shop đã lên đơn thì agent không lên thêm", async () => {

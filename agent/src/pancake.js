@@ -132,7 +132,7 @@ async function answer(env, conv, prevMid, now, deps) {
       if (out.handoff) await callHuman(env, conv.id, psid, "", now);
       return "xong";
     }
-    await send(env, conv.id, deps.format(out.text, out.images));
+    await send(env, conv.id, deps.format(out));
     if (out.handoff) await callHuman(env, conv.id, psid, "", now);
   } catch (e) {
     console.error("pancake", e?.status ?? "", e?.message);
@@ -155,7 +155,7 @@ async function care(env, conversations, mode, now, deps) {
     const last = messages.at(-1);
     if (!last?.shop || humanHolds(env, conv, await lastHuman(env, c.conv, messages), now)) continue;
     const out = await deps.careMessage(env, c, now, { conv: c.conv, history: historyOf(messages) });
-    if (out && (await messagesOf(env, c.conv)).at(-1)?.id === last.id) await send(env, c.conv, deps.format(out.text, out.images));
+    if (out && (await messagesOf(env, c.conv)).at(-1)?.id === last.id) await send(env, c.conv, deps.format(out));
     return;
   }
 }
@@ -198,13 +198,14 @@ async function pos(env, path, { query = {}, json, method = json ? "POST" : "GET"
 }
 
 const key = (s) => String(s ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const sizeNo = (s) => key(s).replace(/^(SIZE|S)(?=\d)/, ""); // POS có thể ghi "S3", "Size 3" hoặc "3"
 
 /** Tìm biến thể trên POS theo mã mẫu và size. Trả null khi POS chưa có. */
 async function findVariation(env, code, size) {
   const { data } = await pos(env, "products/variations", { query: { search: code, page_size: 100 } });
   return (data?.data ?? []).find((v) => !v.is_hidden && !v.is_locked && (
-    key(v.display_id) === key(code + size)
-    || (key(v.product?.display_id) === key(code) && (v.fields ?? []).some((f) => key(f.value) === key(size))))) ?? null;
+    [key(code) + sizeNo(size), `${key(code)}S${sizeNo(size)}`].includes(key(v.display_id))
+    || (key(v.product?.display_id) === key(code) && (v.fields ?? []).some((f) => sizeNo(f.value) === sizeNo(size))))) ?? null;
 }
 
 /** Kiểm tra trước khi giữ chỗ đơn: thiếu mẫu trên POS thì báo ngay, chưa ghi gì. */
@@ -213,7 +214,7 @@ export async function posLines(env, cart) {
   for (const i of cart) {
     const v = await findVariation(env, i.code, i.size);
     if (!v) throw new Error(`${i.code} size ${i.size} chưa có trên POS nên chưa lên đơn được. Dùng chuyen_shop kèm đủ mẫu, size, số lượng, tên, số điện thoại và địa chỉ.`);
-    lines.push({ variation_id: v.id, product_id: v.product_id, quantity: i.qty, variation_info: { name: i.name, retail_price: i.price || v.retail_price || 0 } });
+    lines.push({ variation_id: v.id, product_id: v.product_id, quantity: i.qty, variation_info: { name: i.name, retail_price: i.price } });
   }
   return lines;
 }
@@ -227,7 +228,7 @@ async function openOrder(env, conv, phone, mine) {
 }
 
 /** Trả { ok: true, id } khi chắc chắn đã ghi, { ok: false, error } khi chắc chắn chưa ghi, null khi không rõ. */
-export async function posOrder(env, { conv, name, phone, address, note, lines, mine }) {
+export async function posOrder(env, { conv, name, phone, address, note, lines, quote, mine }) {
   let found;
   try { found = await openOrder(env, conv, phone, mine); } catch { return { ok: false, error: "Chưa xem được đơn trên POS" }; }
   if (found.taken) return { ok: false, error: `Shop đã lên đơn POS ${found.taken} cho khách này. Không lên thêm, dùng chuyen_shop` };
@@ -243,7 +244,7 @@ export async function posOrder(env, { conv, name, phone, address, note, lines, m
       bill_full_name: name, bill_phone_number: phone, note, warehouse_id: warehouse, items: lines,
       // Để trống tỉnh, POS tự tách tỉnh, huyện, xã từ địa chỉ khách gõ.
       shipping_address: { full_name: name, phone_number: phone, address, full_address: address },
-      received_at_shop: false, is_free_shipping: false, shipping_fee: 0, total_discount: 0,
+      received_at_shop: false, is_free_shipping: !quote.ship, shipping_fee: quote.ship, total_discount: quote.off,
     } });
     const order = data?.data ?? data;
     if (status < 300 && data?.success !== false && order?.id) return { ok: true, id: `POS ${order.id}` };

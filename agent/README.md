@@ -32,7 +32,9 @@ Botcake nhận tin của khách trên page, gọi vào máy chủ này, rồi g�
 Mọi lời gọi cần header `x-agent-key` đúng với khoá `AGENT_KEY`.
 
 ## Quy tắc đã đặt trong code
-- Giá từng mẫu, phí ship, combo nằm trong `gia.json`, không lấy giá trên web. `null` hoặc `""` là chưa duyệt: AI không nêu số, hẹn shop báo; đơn vẫn ghi vào Sheet, để trống giá và ghi chú "CHƯA BÁO GIÁ". Điền số (ví dụ `"ADVT 01": 479000`) rồi tạo lại và dán bản dựng (mục Cài đặt).
+- Giá nằm trong `gia.json` theo hai nhóm size (S1 đến S5, S6 đến S10), không lấy giá trên web. Mẫu không có ở đó là chưa bán: agent không báo giá, không lên đơn, chuyển người. Đổi giá thì sửa file này rồi tạo lại và dán bản dựng (mục Cài đặt).
+- Ưu đãi và ship tính bằng code trong `src/price.js`: 1 bộ cộng 30k ship; từ 2 bộ miễn ship, giảm 30k mỗi bộ, thêm mỗi bộ giảm thêm 5k. Đơn trên 10 bộ chuyển người. Khách mua thêm trong 24 giờ sau khi đã có đơn thì chuyển người gộp đơn.
+- Chuyển khoản: thông tin tài khoản do code gửi nguyên văn từ biến `CHUYEN_KHOAN`, ảnh mã QR từ `QR_URL`. Hai biến này chỉ đặt trong Cloudflare, không ghi vào repo. Agent không xác nhận tiền về; khách báo đã chuyển thì gắn thẻ "Cần người".
 - Số điện thoại phải do khách gõ. Cùng khách, cùng giỏ hàng chỉ ghi một đơn trong 24 giờ. Sheet không trả lời rõ thì không gửi lại, chuyển người xem.
 - Facebook chỉ cho nhắn trong 24 giờ kể từ tin cuối của khách, nên `/follow` dừng ở giờ thứ 23, tối đa 2 tin mỗi lần khách im, không nhắn từ 21h30 đến 7h30.
 - Giới hạn mỗi ngày: 40 lượt một khách, 800 lượt cả page, 3 USD tiền AI (sửa trong `wrangler.toml`).
