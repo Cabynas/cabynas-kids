@@ -15,7 +15,8 @@ for line in src.splitlines():
     if not m: continue
     imgs = re.findall(r'"(assets/products/[^"?]+)', line)
     desc = re.search(r'desc:"([^"]*)"', line).group(1)
-    prods.append(dict(code=m[1], alias=m[2], name=m[3], price=None if m[4]=="null" else int(m[4]), imgs=imgs, desc=desc))
+    p2 = re.search(r'price2:(\d+)', line)
+    prods.append(dict(code=m[1], alias=m[2], name=m[3], price=None if m[4]=="null" else int(m[4]), price2=int(p2[1]) if p2 else None, imgs=imgs, desc=desc))
 
 # Thông số chi tiết (specs.js, theo catalog Liena) – không chứa giá
 import json as _json
@@ -32,6 +33,9 @@ def spec_html(code):
 
 def size_txt(code):
     return "Size S1–S10 (bé 10–35kg)" if code.startswith("AD") else "Size 1–3 (bé 5–11kg)"
+
+def plabel(p):
+    return f'{vnd(p["price"])} (size 1–5) · {vnd(p["price2"])} (size 6–10)' if p.get("price2") else vnd(p["price"])
 
 def vnd(p): return "Liên hệ" if p is None else f"{p:,}".replace(",", ".") + "đ"
 
@@ -110,8 +114,8 @@ for p in prods:
         tags.append(f'<img src="{fn}" alt="{html.escape(p["name"])} {p["code"]}" loading="lazy">')
     og(p, os.path.join(d, "og.jpg"))
     title = f'{p["name"]} ({p["code"]}) – Cabynas Kids'
-    desc = f'{p["desc"]} Giá {vnd(p["price"])}. Nhắn mã {p["code"]} để được tư vấn size.'
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=slug, slugu=slug.upper(), extra="", name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, sizes=size_txt(p["code"]), spec=spec_html(p["code"]), imgs="\n".join(tags)))
+    desc = f'{p["desc"]} Giá {plabel(p)}. Nhắn mã {p["code"]} để được tư vấn size.'
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=slug, slugu=slug.upper(), extra="", name=html.escape(p["name"]), code=p["code"], price=plabel(p), body=html.escape(p["desc"]), msg=MSG, sizes=size_txt(p["code"]), spec=spec_html(p["code"]), imgs="\n".join(tags)))
     # trang mã cũ -> chuyển sang mã mới (bài đã đăng vẫn bấm được)
     if p["alias"].lower() == slug: continue
     old = os.path.join(mau, p["alias"].lower())
@@ -119,5 +123,5 @@ for p in prods:
     os.makedirs(old)
     shutil.copy(os.path.join(d, "og.jpg"), os.path.join(old, "og.jpg"))
     extra = f'<link rel="canonical" href="{SITE}/mau/{slug}/">\n<meta http-equiv="refresh" content="0;url=/mau/{slug}/">\n'
-    open(os.path.join(old, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=p["alias"].lower(), slugu=slug.upper(), extra=extra, name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, sizes=size_txt(p["code"]), spec="", imgs=f'<p>Mẫu này đã đổi mã thành <b>{p["code"]}</b>. <a href="/mau/{slug}/">Xem mẫu</a></p>'))
+    open(os.path.join(old, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=p["alias"].lower(), slugu=slug.upper(), extra=extra, name=html.escape(p["name"]), code=p["code"], price=plabel(p), body=html.escape(p["desc"]), msg=MSG, sizes=size_txt(p["code"]), spec="", imgs=f'<p>Mẫu này đã đổi mã thành <b>{p["code"]}</b>. <a href="/mau/{slug}/">Xem mẫu</a></p>'))
     print(p["code"], slug, len(p["imgs"]))
