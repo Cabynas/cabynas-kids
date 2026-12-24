@@ -30,6 +30,9 @@ def spec_html(code):
     rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in S["rows"])
     return f'<table>{info}</table><ul>{uu}</ul><h3>Bảng thông số (cm)</h3><table class="sp"><tr><th>Size</th><th>Cân nặng (kg)</th><th>Dài áo</th><th>Vòng ngực</th><th>Dài tay</th><th>Dài quần</th></tr>{rows}</table>\n'
 
+def size_txt(code):
+    return "Size S1–S10 (bé 10–35kg)" if code.startswith("AD") else "Size 1–3 (bé 5–11kg)"
+
 def vnd(p): return "Liên hệ" if p is None else f"{p:,}".replace(",", ".") + "đ"
 
 def stamp(im, code, name):
@@ -57,7 +60,7 @@ def og(p, out):
         c.paste(r.crop((l, top, l+pw, top+H)), (i*(pw+6), 0))
     x = len(ims)*(pw+6) + 50; d = ImageDraw.Draw(c)
     d.text((x, 90), "Cabynas Kids", font=font("BeVietnamPro-Bold.ttf", 30), fill=(242, 164, 143))
-    d.text((x, 140), "Áo dài Tết cho bé", font=font("BeVietnamPro-Medium.ttf", 34), fill=(47, 59, 89))
+    d.text((x, 140), ("Áo dài Tết cho bé" if p["code"].startswith("AD") else "Đồ Tết cho bé"), font=font("BeVietnamPro-Medium.ttf", 34), fill=(47, 59, 89))
     nm = p["name"].replace("Áo dài ", "").replace(" (mẹ & bé)", "")
     fz = 76
     while font("Baloo2-ExtraBold.ttf", fz).getlength(nm) > W - x - 40: fz -= 4
@@ -66,7 +69,7 @@ def og(p, out):
     d.rounded_rectangle((x, 300, x+cw, 380), radius=18, fill=(47, 59, 89))
     d.text((x+cw/2, 343), p["code"], font=fc, fill="white", anchor="mm")
     fm = font("BeVietnamPro-Medium.ttf", 28)
-    d.text((x, 420), "Size S1–S10 (bé 10–35kg)", font=fm, fill=(47, 59, 89))
+    d.text((x, 420), size_txt(p["code"]), font=fm, fill=(47, 59, 89))
     d.text((x, 462), "Nhắn mã để được tư vấn size", font=fm, fill=(47, 59, 89))
     c.save(out, quality=86)
 
@@ -87,7 +90,7 @@ PAGE = """<!DOCTYPE html>
 <p><a class="home" href="/">Cabynas Kids</a></p>
 <h1>{name}</h1><span class="code">Mã {code}</span>
 <div class="price">{price}</div>
-<p>{body}<br>Size S1–S10 cho bé 10–35kg. Ship toàn quốc, kiểm hàng trước khi nhận.</p>
+<p>{body}<br>{sizes}. Ship toàn quốc, kiểm hàng trước khi nhận.</p>
 <a class="btn" href="{msg}">Nhắn tin mã {code} để được tư vấn</a>
 {spec}{imgs}
 <a class="btn alt" href="/#{slugu}">Đặt hàng trên web</a>
@@ -108,7 +111,7 @@ for p in prods:
     og(p, os.path.join(d, "og.jpg"))
     title = f'{p["name"]} ({p["code"]}) – Cabynas Kids'
     desc = f'{p["desc"]} Giá {vnd(p["price"])}. Nhắn mã {p["code"]} để được tư vấn size.'
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=slug, slugu=slug.upper(), extra="", name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, spec=spec_html(p["code"]), imgs="\n".join(tags)))
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=slug, slugu=slug.upper(), extra="", name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, sizes=size_txt(p["code"]), spec=spec_html(p["code"]), imgs="\n".join(tags)))
     # trang mã cũ -> chuyển sang mã mới (bài đã đăng vẫn bấm được)
     if p["alias"].lower() == slug: continue
     old = os.path.join(mau, p["alias"].lower())
@@ -116,5 +119,5 @@ for p in prods:
     os.makedirs(old)
     shutil.copy(os.path.join(d, "og.jpg"), os.path.join(old, "og.jpg"))
     extra = f'<link rel="canonical" href="{SITE}/mau/{slug}/">\n<meta http-equiv="refresh" content="0;url=/mau/{slug}/">\n'
-    open(os.path.join(old, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=p["alias"].lower(), slugu=slug.upper(), extra=extra, name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, spec="", imgs=f'<p>Mẫu này đã đổi mã thành <b>{p["code"]}</b>. <a href="/mau/{slug}/">Xem mẫu</a></p>'))
+    open(os.path.join(old, "index.html"), "w", encoding="utf-8").write(PAGE.format(title=html.escape(title), desc=html.escape(desc), site=SITE, slug=p["alias"].lower(), slugu=slug.upper(), extra=extra, name=html.escape(p["name"]), code=p["code"], price=vnd(p["price"]), body=html.escape(p["desc"]), msg=MSG, sizes=size_txt(p["code"]), spec="", imgs=f'<p>Mẫu này đã đổi mã thành <b>{p["code"]}</b>. <a href="/mau/{slug}/">Xem mẫu</a></p>'))
     print(p["code"], slug, len(p["imgs"]))
