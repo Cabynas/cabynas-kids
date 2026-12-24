@@ -90,7 +90,7 @@ PAGE = """<!DOCTYPE html>
 <p><a class="home" href="/">Cabynas Kids</a></p>
 <h1>{name}</h1><span class="code">Mã {code}</span>
 <div class="price">{price}</div>
-<p>{body}<br>{sizes}. Ship toàn quốc, kiểm hàng trước khi nhận.<br><b>Mua 2 bộ bất kỳ giảm 30.000đ/bộ + miễn phí ship. Mua 1 bộ phí ship 30.000đ.</b></p>
+<p>{body}<br>{sizes}. Ship toàn quốc, kiểm hàng trước khi nhận.<br><b>Mua 2 bộ bất kỳ giảm 30.000đ/bộ, 3 bộ giảm 35.000đ/bộ, 4 bộ giảm 40.000đ/bộ, từ 2 bộ miễn phí ship. Mua 1 bộ phí ship 30.000đ.</b></p>
 <a class="btn" href="{msg}">Nhắn tin mã {code} để được tư vấn</a>
 {spec}{imgs}
 <a class="btn alt" href="/#{slugu}">Đặt hàng trên web</a>

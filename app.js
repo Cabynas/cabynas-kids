@@ -93,7 +93,7 @@ const pic = (p, cls="") => p.imgs ? `<img class="ph ${cls}" src="${p.imgs[0]}" a
 function card(p){
     const tag = p.cats.includes("hot") ? `<span class="tag sale">Nổi bật</span>` : p.cats.includes("tet") && p.imgs ? `<span class="tag sale">Tết 2027</span>` : p.old ? `<span class="tag sale">-${Math.round((1-p.price/p.old)*100)}%</span>` : p.cats.includes("new") ? `<span class="tag new">Mới</span>` : "";
     return `<article class="card"><div class="pic${p.imgs?" photo":""}" data-qv="${p.id}" style="background:${p.bg}">${tag}${pic(p)}<button class="quick" data-qv="${p.id}">Xem nhanh</button></div>
-      <div class="info">${p.code?`<span class="code">Mã: ${p.code}</span>`:""}<h3 data-qv="${p.id}">${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div><p class="deal-note">🎁 Mua 2 bộ bất kỳ giảm 30.000đ/bộ + miễn phí ship. Mua 1 bộ phí ship 30.000đ.</p>
+      <div class="info">${p.code?`<span class="code">Mã: ${p.code}</span>`:""}<h3 data-qv="${p.id}">${esc(p.name)}</h3><div class="price"><b>${vnd(p.price)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div><p class="deal-note">🎁 Mua 2 bộ bất kỳ giảm 30.000đ/bộ, 3 bộ giảm 35.000đ/bộ, 4 bộ giảm 40.000đ/bộ, từ 2 bộ miễn phí ship. Mua 1 bộ phí ship 30.000đ.</p>
       <div class="swatch">${p.colors.map(c=>`<i style="background:${c}"></i>`).join("")}</div></div></article>`;
 }
 function render(){
@@ -157,14 +157,14 @@ function openQV(id){
 let cart = JSON.parse(localStorage.getItem("cbk_cart") || "[]");
 const save = () => { localStorage.setItem("cbk_cart", JSON.stringify(cart)); drawCart(); };
 function addCart(id,size,qty){ const f = cart.find(i=>i.id===id&&i.size===size); f ? f.qty+=qty : cart.push({id,size,qty}); save(); }
-/* Chính sách Anh chốt 24/12: mua 1 bộ +30.000đ ship; mua 2 bộ bất kỳ giảm 30.000đ/bộ và miễn ship (mọi mẫu).
-   Từ 3 bộ: shop báo ưu đãi và phí ship khi xác nhận đơn. */
-const SHIP_1 = 30000, OFF_2 = 30000;
+/* Chính sách Anh chốt 24/12: mua 1 bộ +30.000đ ship. Từ 2 bộ miễn ship và giảm mỗi bộ:
+   2 bộ 30.000đ/bộ, 3 bộ 35.000đ/bộ, 4 bộ 40.000đ/bộ, cứ thêm 1 bộ giảm thêm 5.000đ/bộ (mọi mẫu). */
+const SHIP_1 = 30000;
+const offPer = n => n>=2 ? 30000 + 5000*(n-2) : 0;
 function deal(){
-  const n = cart.reduce((s,i)=>s+i.qty,0);
-  if(n===1) return {n, off:0, ship:SHIP_1, shipTxt:vnd(SHIP_1), note:"Mua thêm 1 bộ bất kỳ: giảm 30.000đ/bộ và miễn phí ship"};
-  if(n===2) return {n, off:OFF_2*2, ship:0, shipTxt:"Miễn phí", note:"Đã áp dụng ưu đãi 2 bộ: giảm 30.000đ/bộ, miễn phí ship"};
-  return {n, off:0, ship:0, shipTxt:"Shop báo khi xác nhận", note:"Đơn từ 3 bộ: shop báo ưu đãi và phí ship khi gọi xác nhận đơn"};
+  const n = cart.reduce((s,i)=>s+i.qty,0), per = offPer(n);
+  if(n<=1) return {n, per:0, off:0, ship:SHIP_1, shipTxt:vnd(SHIP_1), note:"Mua thêm 1 bộ bất kỳ: giảm 30.000đ/bộ và miễn phí ship"};
+  return {n, per, off:per*n, ship:0, shipTxt:"Miễn phí", note:`Đã áp dụng ưu đãi ${n} bộ: giảm ${vnd(per)}/bộ, miễn phí ship. Thêm 1 bộ nữa giảm ${vnd(offPer(n+1))}/bộ`};
 }
 function sum(){ return cart.reduce((s,i)=>s+(PRODUCTS.find(p=>p.id===i.id).price||0)*i.qty,0); }
 const lineTotal = (p,i) => p.price==null ? "Liên hệ" : vnd(p.price*i.qty);
@@ -173,7 +173,7 @@ function drawCart(){
   if(!cart.length){ $("#cartBody").innerHTML = `<p class="empty">Giỏ hàng đang trống.<br>Mẹ dạo một vòng chọn đồ cho bé nhé 🌷</p>`; $("#cartFoot").innerHTML=""; return; }
   $("#cartBody").innerHTML = cart.map((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="ci-row"><div class="thumb${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p)}</div><div><h5>${esc(p.name)}${p.code?` (${p.code})`:""}</h5><small>Size ${i.size} × ${i.qty}</small><div class="price"><b>${lineTotal(p,i)}</b></div></div><button class="rm" data-rm="${k}" aria-label="Xóa">×</button></div>`; }).join("");
   const t = sum(), D = deal(), ship = D.ship;
-  $("#cartFoot").innerHTML = `<p class="deal-note">🎁 ${D.note}</p>${D.off?`<div class="total" style="font-weight:500;font-size:14px"><span>Ưu đãi 2 bộ</span><span>-${vnd(D.off)}</span></div>`:""}<div class="total" style="font-weight:500;font-size:14px"><span>Phí ship</span><span>${D.shipTxt}</span></div><div class="total"><span>${D.n>=3?"Tạm tính (chưa gồm ưu đãi)":"Tổng thanh toán"}</span><span>${vnd(t-D.off+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" + hàng Liên hệ":""}</span></div>
+  $("#cartFoot").innerHTML = `<p class="deal-note">🎁 ${D.note}</p>${D.off?`<div class="total" style="font-weight:500;font-size:14px"><span>Ưu đãi ${D.n} bộ</span><span>-${vnd(D.off)}</span></div>`:""}<div class="total" style="font-weight:500;font-size:14px"><span>Phí ship</span><span>${D.shipTxt}</span></div><div class="total"><span>Tổng thanh toán</span><span>${vnd(t-D.off+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" + hàng Liên hệ":""}</span></div>
     <form class="form" id="orderForm"><input name="name" placeholder="Tên người nhận" required><input name="phone" placeholder="Số điện thoại" required pattern="0[0-9]{9}"><input name="addr" placeholder="Địa chỉ nhận hàng" required><textarea name="note" rows="2" placeholder="Ghi chú (cân nặng, chiều cao của bé…)"></textarea><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" type="submit">Đặt hàng</button></form>`;
   $("#orderForm").onsubmit = e => { e.preventDefault(); placeOrder(new FormData(e.target)); };
 }
@@ -185,15 +185,15 @@ $("#cartBtn").onclick = openCart; $("#overlay").onclick = closeCart; document.qu
 /* Đặt hàng: gửi đơn về Google Sheet (SHOP.orderUrl), kèm nút Zalo/Messenger */
 async function sendToSheet(fd, lines, t, D){
   if(!SHOP.orderUrl) return false;
-  const body = new URLSearchParams({ name:fd.get("name")||"", phone:fd.get("phone")||"", address:fd.get("addr")||"", note:[fd.get("note")||"", D.n===2?"Ưu đãi 2 bộ (-30k/bộ, freeship)":D.n>=3?"Đơn từ 3 bộ: báo ưu đãi + ship khi xác nhận":""].filter(Boolean).join(" | "), website:fd.get("website")||"",
-    items: lines.replace(/^- /gm,""), cart: JSON.stringify([...cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {code:p.code||"",name:p.name,size:i.size,qty:i.qty,price:p.price?(D.n===2?p.price-OFF_2:p.price):""};}), ...(D.ship?[{code:"SHIP",name:"Phí ship (đơn 1 bộ)",size:"",qty:1,price:D.ship}]:[])]), qty: cart.reduce((s,i)=>s+i.qty,0), total: t, source: sessionStorage.getItem("cbk_src")||"", page: location.href.slice(0,300) });
+  const body = new URLSearchParams({ name:fd.get("name")||"", phone:fd.get("phone")||"", address:fd.get("addr")||"", note:[fd.get("note")||"", D.per?`Ưu đãi ${D.n} bộ (-${D.per/1000}k/bộ, freeship)`:""].filter(Boolean).join(" | "), website:fd.get("website")||"",
+    items: lines.replace(/^- /gm,""), cart: JSON.stringify([...cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {code:p.code||"",name:p.name,size:i.size,qty:i.qty,price:p.price?p.price-D.per:""};}), ...(D.ship?[{code:"SHIP",name:"Phí ship (đơn 1 bộ)",size:"",qty:1,price:D.ship}]:[])]), qty: cart.reduce((s,i)=>s+i.qty,0), total: t, source: sessionStorage.getItem("cbk_src")||"", page: location.href.slice(0,300) });
   try{ await fetch(SHOP.orderUrl,{method:"POST",mode:"no-cors",body}); return true; }catch(e){ return false; }
 }
 async function placeOrder(fd){
   const btn=$("#orderForm button[type=submit]"); if(btn){ btn.disabled=true; btn.textContent="Đang gửi đơn…"; }
   const D = deal(), t = sum() - D.off, ship = D.ship;
   const lines = cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `- ${p.code?p.code+" ":""}${p.name} | size ${i.size} | SL ${i.qty} | ${lineTotal(p,i)}`;}).join("\n");
-  const msg = `ĐƠN HÀNG CABYNAS KIDS\n${lines}\n${D.off?`Ưu đãi 2 bộ: -${vnd(D.off)}\n`:""}Phí ship: ${D.shipTxt}\nTổng: ${vnd(t+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" (chưa gồm hàng giá Liên hệ, shop báo giá sau)":""}\n---\nTên: ${fd.get("name")}\nSĐT: ${fd.get("phone")}\nĐịa chỉ: ${fd.get("addr")}\nGhi chú: ${fd.get("note")||""}`;
+  const msg = `ĐƠN HÀNG CABYNAS KIDS\n${lines}\n${D.off?`Ưu đãi ${D.n} bộ (-${vnd(D.per)}/bộ): -${vnd(D.off)}\n`:""}Phí ship: ${D.shipTxt}\nTổng: ${vnd(t+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" (chưa gồm hàng giá Liên hệ, shop báo giá sau)":""}\n---\nTên: ${fd.get("name")}\nSĐT: ${fd.get("phone")}\nĐịa chỉ: ${fd.get("addr")}\nGhi chú: ${fd.get("note")||""}`;
   const sent = await sendToSheet(fd, lines, t+ship, D);
   if(sent){ try{ window.fbq&&fbq("track","Purchase",{value:t+ship,currency:"VND"}); }catch(e){} }
   navigator.clipboard?.writeText(msg).catch(()=>{});
