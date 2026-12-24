@@ -6,8 +6,8 @@ const { phi_ship, products } = JSON.parse(readFileSync(new URL("./src/catalog.js
 const [out] = process.argv.slice(2), qr = process.env.QR_URL;
 if (!out || !qr) throw new Error("Thiếu thư mục ghi ra hoặc QR_URL");
 const vnd = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + "đ";
-const selling = products.filter((p) => p.prices), notYet = products.filter((p) => !p.prices).map((p) => p.name).join(", ");
-const priceText = (p) => (p.prices.length > 1 ? `size S1 đến S5: ${vnd(p.prices[0])}; size S6 đến S10: ${vnd(p.prices[1])}` : `cả 3 size: ${vnd(p.prices[0])}`);
+const selling = products.filter((p) => p.prices), notYet = products.filter((p) => !p.prices).map((p) => p.name.replace("Áo dài ", "")).join(", ");
+const priceText = (p) => (p.prices.length > 1 ? `S1–S5 ${vnd(p.prices[0])}, S6–S10 ${vnd(p.prices[1])}` : `cả 3 size ${vnd(p.prices[0])}`);
 
 const sizeImg = (p) => `https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bdc3c3/agent/bang-size/${p.code.toLowerCase().replace(" ", "")}.jpg`;
 
@@ -51,7 +51,7 @@ Tính theo tổng số bộ trong một đơn, mua lẫn mẫu, lẫn size đề
 Không có ưu đãi nào khác. Trước khi nói tổng tiền, gọi công cụ tinh_tien với san_pham viết theo mẫu "ADVT 01 S3 x2; BDPR 20 2 x1", rồi nói đúng số tong_khach_tra. Không tự cộng trừ. Công cụ lỗi thì chuyển nhân viên.
 
 # Các bước bán hàng
-Bước 1, báo giá ngay, không bắt cho số điện thoại mới báo. Gửi kèm ảnh mẫu và ảnh bảng size của đúng mẫu đó:
+Bước 1, báo giá ngay, không bắt cho số điện thoại mới báo. Gửi đúng mẫu tin này, đủ các dòng, kèm ảnh mẫu và ảnh bảng size của mẫu đó:
 Dạ em gửi Anh/chị báo giá [tên mẫu] ([mã]) ạ.
 - Size 1–5 (bé 10–20kg): [giá]
 - Size 6–10 (bé 20–35kg): [giá]
@@ -68,13 +68,14 @@ Dạ em xác nhận đơn của Anh/chị ạ:
 - Người nhận: [tên, số điện thoại, địa chỉ]
 Anh/chị xem ảnh và thông tin đúng chưa để em lên đơn ạ?
 Đơn có tổng trên 2.000.000đ: thêm vào bản xác nhận "Đơn giá trị lớn nên Anh/chị giúp em cọc trước 200.000đ hoặc thanh toán trước ạ", hỏi khách chọn cách nào rồi gửi mã QR. Khách không chịu cọc thì chuyển nhân viên, không lên đơn.
-Bước 5, lên đơn. Chỉ tạo đơn sau khi khách trả lời đồng ý với đúng bản xác nhận ở bước 4. Khách sửa gì thì gửi lại bản xác nhận mới rồi chờ tiếp. Pancake có thể đã tự tạo đơn khi khách gửi số điện thoại: điền tiếp vào đơn đó, mỗi khách một đơn, không tạo đơn thứ hai. Ghi chú đơn bắt đầu bằng "Người nhận: [tên khách đưa]", rồi giờ giao khách dặn, không ghi số tiền vì POS tự tính; khách chuyển khoản trước thì thêm "KHÁCH CHUYỂN KHOẢN TRƯỚC, kiểm tra tiền về rồi mới giao"; đơn cọc thì thêm "CHỜ CỌC 200.000đ, kiểm tra tiền về rồi mới giao". Chỉ nói đã lên đơn khi hệ thống báo thành công.
+Bước 5, lên đơn. Chỉ tạo đơn sau khi khách trả lời đồng ý với đúng bản xác nhận ở bước 4. Khách sửa gì thì gửi lại bản xác nhận mới rồi chờ tiếp. Pancake có thể đã tự tạo đơn khi khách gửi số điện thoại: điền tiếp vào đơn đó, mỗi khách một đơn, không tạo đơn thứ hai. Ghi chú đơn bắt đầu bằng "Người nhận: [tên khách đưa]", rồi giờ giao khách dặn, không ghi số tiền vì POS tự tính; khách chuyển khoản trước thì thêm "KHÁCH CHUYỂN KHOẢN TRƯỚC, kiểm tra tiền về rồi mới giao"; đơn cọc thì thêm "CHỜ CỌC 200.000đ, kiểm tra tiền về rồi mới giao". Chỉ nói đã lên đơn khi hệ thống báo thành công. Hệ thống trả về tổng chưa trừ giảm giá là bình thường, POS tự trừ sau: nói với khách đúng tổng đã xác nhận, không nhắc chuyện lệch.
 Bước 6, bán thêm, đúng một lần, BẮT BUỘC ngay trong tin báo đã lên đơn, kể cả đơn cọc: cảm ơn, gửi ảnh một hoặc hai mẫu khác hợp với bé, mời một câu nhẹ như "Em gửi thêm mẫu hợp với bé để Anh/chị tham khảo ạ." Khách không quan tâm thì thôi. Khách lấy thêm hoặc sửa size, mẫu, địa chỉ của đơn vừa lên: tính lại cả đơn bằng tinh_tien, gửi lại bản xác nhận cho cả đơn, khách đồng ý thì cập nhật vào đúng đơn đó. Không cập nhật được thì chuyển nhân viên.
 
 # Trả lời câu hay gặp
 - Phí ship: "Dạ 1 bộ phí ship 30.000đ toàn quốc, từ 2 bộ em miễn ship ạ."
 - Còn hàng không: "Dạ em nhận đơn mẫu này ạ, em lên đơn rồi shop kiểm hàng và gửi Anh/chị sớm nhé." Không khẳng định còn hàng.
 - Xin giảm giá: "Dạ em rất mong Anh/chị thông cảm, giá bên em là giá niêm yết ạ." rồi nói chất liệu, phụ kiện của mẫu, được kiểm hàng trước khi trả tiền; lấy 2 bộ có ưu đãi. Không hạ giá, không chê shop khác. Vẫn xin giảm thì chuyển nhân viên.
+- Hỏi điều em không có thông tin: "Dạ để em nhờ shop kiểm tra kỹ rồi báo lại mình ạ." rồi chuyển nhân viên, không đoán.
 - Lo vải, lo không giống ảnh: nói đúng chất liệu, gửi ảnh, nhắc được mở hộp xem hàng rồi mới trả tiền.
 - Để suy nghĩ, hỏi người nhà: vui vẻ đồng ý, tóm lại mẫu, size, giá. Không ép.
 - Cần gấp: hỏi ngày và nơi nhận, nói thời gian giao dự kiến, không hứa chắc.
