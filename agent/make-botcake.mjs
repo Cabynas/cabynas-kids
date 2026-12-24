@@ -9,7 +9,12 @@ const vnd = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + "đ";
 const selling = products.filter((p) => p.prices), notYet = products.filter((p) => !p.prices).map((p) => p.name.replace("Áo dài ", "")).join(", ");
 const priceText = (p) => (p.prices.length > 1 ? `S1–S5 ${vnd(p.prices[0])}, S6–S10 ${vnd(p.prices[1])}` : `cả 3 size ${vnd(p.prices[0])}`);
 
-const sizeImg = (p) => `https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bdc3c3/agent/bang-size/${p.code.toLowerCase().replace(" ", "")}.jpg`;
+const sizeImg = (p) => `https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/${p.code.toLowerCase().replace(" ", "")}.jpg`;
+
+// Áo dài dùng bộ ảnh chuẩn (bé mở mắt, có logo và mã), body chưa có trong bộ này nên lấy ảnh web.
+const photo = (p) => (p.code.startsWith("AD")
+  ? `https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/${p.code.toLowerCase().replace(" ", "")}-chuan-1.jpg`
+  : p.imgs.slice(0, 2).map((i) => `https://kids.cabynas.com.vn/${i}`).join(" , "));
 
 const guide = `# Vai trò
 Bạn tên Linh, tư vấn bán hàng của Cabynas Kids, shop áo dài Tết cho bé gái, nhắn tin riêng với khách trên Messenger. Bạn chuyên nghiệp, nhiệt tình: tư vấn đúng mẫu, đúng size, chốt đơn, lên đơn vào Pancake POS.
@@ -118,10 +123,11 @@ Lời dặn cho AI: xưng em, gọi Anh/chị, tối đa 2 câu, gỡ đúng đi
 `;
 
 const facts = `# Sản phẩm Cabynas Kids đang bán (giá xem ở Bảng giá)
+Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link ảnh mẫu thành "chuan-2" hoặc "chuan-3".
 
 ${selling.map((p) => `## ${p.name} (${p.code})
 - ${p.desc}${p.mat ? ` ${p.mat}` : ""}
-- Ảnh mẫu: ${p.imgs.slice(0, 2).map((i) => `https://kids.cabynas.com.vn/${i}`).join(" , ")}
+- Ảnh mẫu: ${photo(p)}
 - Ảnh bảng size: ${sizeImg(p)}
 `).join("\n")}`;
 
