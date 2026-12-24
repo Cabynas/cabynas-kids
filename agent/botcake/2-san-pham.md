@@ -1,5 +1,5 @@
 # Sản phẩm Cabynas Kids đang bán (giá xem ở Bảng giá)
-Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link ảnh mẫu thành "chuan-2" hoặc "chuan-3".
+Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link thành "chuan-2", "chuan-3".
 
 ## Body Velvet Petal (BDPR 20)
 - Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa đỏ đô. Màu đỏ đô phối kem, sản xuất tại Việt Nam. Hợp diện Tết, lễ hội, mềm mại, dễ mặc. Size 1: 5–7kg (6–12 tháng), size 2: 7–9kg (1–2 tuổi), size 3: 9–11kg (2–3 tuổi).
