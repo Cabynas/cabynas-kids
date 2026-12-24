@@ -1,4 +1,5 @@
 # Sản phẩm Cabynas Kids đang bán (giá xem ở Bảng giá)
+Mỗi bộ áo dài gồm áo và quần, có thêm gì thì ghi ở từng mẫu.
 Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link thành "chuan-2", "chuan-3".
 
 ## Body Velvet Petal (BDPR 20)
@@ -7,7 +8,7 @@ Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link thành "chuan-2", 
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/bdpr20.jpg
 
 ## Áo dài An Chi (ADAC 06)
-- Áo dài ren thêu hoa màu kem dịu ngọt, điểm nút thắt hồng và ngọc trai. Kèm quần hồng ống rộng. Bé diện Tết, chụp ảnh, đi chúc Tết đều xinh. Chất liệu ren thêu hoa. Phụ kiện: nút thắt hồng, ngọc trai. Bộ gồm áo dài, quần.
+- Áo dài ren thêu hoa màu kem dịu ngọt, điểm nút thắt hồng và ngọc trai. Kèm quần hồng ống rộng. Chất liệu ren thêu hoa. Phụ kiện: nút thắt hồng, ngọc trai.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/adac06-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/adac06.jpg
 
@@ -17,41 +18,41 @@ Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link thành "chuan-2", 
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/aduk19.jpg
 
 ## Áo dài Nguyệt Cầm (ADNC 03)
-- Áo dài 2 lớp: thân trong gấm hoa hồng đậm, áo ngoài voan hồng mỏng nhẹ tay loe, cúc hoa kết đính ngọc. Kèm quần lụa hồng nhạt. Bé mặc chụp ảnh Tết, đi chúc Tết đều xinh. Chất liệu gấm hoa phối voan tơ. Phụ kiện: nút thắt kết hoa. Bộ gồm áo khoác voan, áo dài, quần.
+- Áo dài 2 lớp: thân trong gấm hoa hồng đậm, áo ngoài voan hồng mỏng nhẹ tay loe, cúc hoa kết đính ngọc. Kèm quần lụa hồng nhạt. Chất liệu gấm hoa phối voan tơ. Phụ kiện: nút thắt kết hoa. Bộ gồm áo khoác voan, áo dài, quần.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/adnc03-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/adnc03.jpg
 
 ## Áo dài Đan Hy (mẹ & bé) (ADDH 02)
-- Vải phối tơ đỏ đô, cúc hoa tết thủ công, tay loe mềm. Có mẫu đôi mẹ và bé mặc chụp ảnh Tết rất ăn ý. Chất liệu voan tơ. Phụ kiện: nút thắt hoa kem. Bộ gồm áo dài, quần.
+- Vải phối tơ đỏ đô, cúc hoa tết thủ công, tay loe mềm. Có mẫu đôi mẹ và bé mặc chụp ảnh Tết rất ăn ý. Chất liệu voan tơ. Phụ kiện: nút thắt hoa kem.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/addh02-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/addh02.jpg
 
 ## Áo dài Vân Tường (ADVT 01)
-- Vải tơ hoa thêu màu hồng phấn, tà nhẹ, thêu hoa tinh tế. Chất liệu tơ thêu hoa. Phụ kiện: nút thắt kết hoa. Bộ gồm áo dài, quần.
+- Vải tơ hoa thêu màu hồng phấn, tà nhẹ, thêu hoa tinh tế. Chất liệu tơ thêu hoa. Phụ kiện: nút thắt kết hoa.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/advt01-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/advt01.jpg
 
 ## Áo dài Mạn Châu (ADMC 07)
-- Áo dài 2 lớp: áo ngoài voan hoa vàng pha xanh nhạt tay loe, thân trong trắng, cúc ngọc trai. Kèm quần hồng. Chất liệu tơ rayon. Phụ kiện: nút thắt hồng đính ngọc trai. Bộ gồm áo dài, quần.
+- Áo dài 2 lớp: áo ngoài voan hoa vàng pha xanh nhạt tay loe, thân trong trắng, cúc ngọc trai. Kèm quần hồng. Chất liệu tơ rayon. Phụ kiện: nút thắt hồng đính ngọc trai.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/admc07-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/admc07.jpg
 
 ## Áo dài Uyển Chi (ADUC 08)
-- Áo dài voan đỏ đô thêu bướm và hoa trắng, cúc tết đỏ, tay loe. Kèm quần lụa đỏ. Chất liệu voan thêu. Phụ kiện: nút thắt kết hoa. Bộ gồm áo dài, quần.
+- Áo dài voan đỏ đô thêu bướm và hoa trắng, cúc tết đỏ, tay loe. Kèm quần lụa đỏ. Chất liệu voan thêu. Phụ kiện: nút thắt kết hoa.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/aduc08-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/aduc08.jpg
 
 ## Áo dài Vĩ Cầm (ADVC 09)
-- Áo dài nhung đỏ đính kim sa lấp lánh, cổ đứng, cài trâm hoa sen. Kèm quần đỏ. Chất liệu nhung phủ sequin. Phụ kiện: trâm hoa sen ngọc trai. Bộ gồm áo dài, quần.
+- Áo dài nhung đỏ đính kim sa lấp lánh, cổ đứng, cài trâm hoa sen. Kèm quần đỏ. Chất liệu nhung phủ sequin. Phụ kiện: trâm hoa sen ngọc trai.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/advc09-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/advc09.jpg
 
 ## Áo dài Thanh Lam (ADTL 13)
-- Áo dài trắng kem phủ kim sa lấp lánh, viền hồng, cài nơ tua rua hồng. Chất liệu sequin. Phụ kiện: nút thắt dây hồng, charm bướm, tua rua. Bộ gồm áo dài, quần.
+- Áo dài trắng kem phủ kim sa lấp lánh, viền hồng, cài nơ tua rua hồng. Chất liệu sequin. Phụ kiện: nút thắt dây hồng, charm bướm, tua rua.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/adtl13-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/adtl13.jpg
 
 ## Áo dài Cẩm Tú (ADCT 14)
-- Áo dài hồng đất phủ kim sa lấp lánh, cổ đứng, cài trâm chuồn chuồn. Kèm quần hồng nhạt. Chất liệu nhung phủ sequin. Phụ kiện: dây thắt nơ, trâm ngọc trai. Bộ gồm áo dài, quần.
+- Áo dài hồng đất phủ kim sa lấp lánh, cổ đứng, cài trâm chuồn chuồn. Kèm quần hồng nhạt. Chất liệu nhung phủ sequin. Phụ kiện: dây thắt nơ, trâm ngọc trai.
 - Ảnh mẫu: https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/adct14-chuan-1.jpg
 - Ảnh bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/adct14.jpg
