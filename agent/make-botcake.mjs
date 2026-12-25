@@ -9,11 +9,11 @@ const vnd = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + "đ";
 const selling = products.filter((p) => p.prices), notYet = products.filter((p) => !p.prices).map((p) => p.name.replace("Áo dài ", "")).join(", ");
 const priceText = (p) => (p.prices.length > 1 ? `S1–S5 ${vnd(p.prices[0])}, S6–S10 ${vnd(p.prices[1])}` : `cả 3 size ${vnd(p.prices[0])}`);
 
-const sizeImg = (p) => `https://raw.githubusercontent.com/Cabynas/cabynas-kids/c5687eb/agent/bang-size/${p.code.toLowerCase().replace(" ", "")}.jpg`;
+const sizeImg = (p) => `https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/${p.code.toLowerCase().replace(" ", "")}-s.jpg`;
 
 // Áo dài dùng bộ ảnh chuẩn (bé mở mắt, có logo và mã), body chưa có trong bộ này nên lấy ảnh web.
 const photo = (p) => (p.code.startsWith("AD")
-  ? `https://raw.githubusercontent.com/Cabynas/cabynas-kids/f6e616a/anh-tu-van/chuan/${p.code.toLowerCase().replace(" ", "")}-chuan-1.jpg`
+  ? `https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/${p.code.toLowerCase().replace(" ", "")}-1.jpg`
   : p.imgs.slice(0, 2).map((i) => `https://kids.cabynas.com.vn/${i}`).join(" , "));
 
 const guide = `# Vai trò
@@ -136,11 +136,11 @@ Nhắn thưa, ít tin. Ngày 25/12, sau khoảng 30 tin thử liên tục, Faceb
 
 const facts = `# Sản phẩm đang bán
 Mỗi bộ áo dài gồm áo và quần, có thêm gì thì ghi ở từng mẫu.
-Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link thành "chuan-2", "chuan-3".
+Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 
-## Bộ sưu tập (tất cả mẫu đang bán)
-- Gửi khi khách muốn xem thêm mẫu, kèm câu: Dạ em gửi Anh/chị bộ sưu tập Tết của Cabynas Kids ạ. Anh/chị ưng mẫu nào nhắn em tên hoặc mã, em báo giá và chọn size cho bé ngay ạ.
-- Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bce3f7/agent/bst/bst-1.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bce3f7/agent/bst/bst-2.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bce3f7/agent/bst/bst-3.jpg
+## Bộ sưu tập
+- Câu kèm: Dạ em gửi Anh/chị bộ sưu tập Tết của Cabynas Kids ạ. Anh/chị ưng mẫu nào nhắn em tên hoặc mã nhé.
+- Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b1.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b2.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b3.jpg
 
 ${selling.map((p) => `## ${p.name} (${p.code})
 - ${p.desc.replace(/Bé (diện|mặc)[^.]*đều xinh\.\s*/, "").trim()}${p.mat ? ` ${p.mat.replace(" Bộ gồm áo dài, quần.", "")}` : ""}
