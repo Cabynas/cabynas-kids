@@ -5,5 +5,15 @@ Quy luật "Khach moi vao cham khach": khách nhắn tin lần đầu trong ngà
 Facebook chỉ cho nhắn trong 24 giờ kể từ tin cuối của khách. Nhắn sau mốc đó phải dùng tin trả phí, cần Anh duyệt.
 
 # Trường hợp đặc biệt
-1. Khách muốn gặp nhân viên, khiếu nại, báo đã chuyển khoản, huỷ đơn, đổi trả, hỏi đơn đến đâu, mua sỉ, hoặc hỏi điều AI không trả lời được. Gắn thẻ "Cần người", dừng AI 24 giờ. (Giữ nguyên câu này: ngày 24/12 đã thử 3 câu khác, thẻ đều không được gắn.)
+1. Khách muốn gặp nhân viên, khiếu nại, báo đã chuyển khoản, huỷ đơn, đổi trả, hỏi đơn đến đâu, mua sỉ, hoặc hỏi điều AI không trả lời được. Gắn thẻ "Cần người", chạy luồng "Bao nguoi truc" (nhắn số gọi khi cần gấp, đánh dấu chưa đọc bên Pancake), dừng AI 2 giờ. (Giữ nguyên câu này: ngày 24/12 đã thử 3 câu khác, thẻ đều không được gắn.)
 2. Khách nói không mua nữa, đã mua chỗ khác, hoặc bảo shop đừng nhắn tin nữa. Gắn thẻ "Ngừng nhắn".
+3. Khách nói đã chuyển khoản, đã thanh toán, đã cọc, hoặc gửi ảnh biên lai. Làm như trường hợp 1.
+4. Khách vẫn đòi bớt giá sau khi đã nghe ưu đãi. Làm như trường hợp 1.
+Luồng "Bao nguoi truc" chờ 10 giây rồi mới gửi, để câu trả lời của AI tới trước.
+
+# Cấu hình > Hội thoại Pancake
+Nhân viên trả lời trên Pancake thì bot và AI dừng 2 giờ với khách đó.
+Hội thoại AI đã trả lời: đánh dấu đã đọc. Khách cần người: chưa đọc, có thẻ "Cần người". Xử lý xong thì nhân viên gỡ thẻ.
+
+# Khi thử AI
+Nhắn thưa, ít tin. Ngày 25/12, sau khoảng 30 tin thử liên tục, Facebook từ chối mọi tin của Botcake (lỗi 10, mã phụ 1893063, xem ở Cấu hình > Nhật ký hệ thống). Chưa xác nhận được nguyên nhân.
