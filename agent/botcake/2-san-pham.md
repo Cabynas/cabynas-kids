@@ -7,7 +7,7 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 - Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b1.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b2.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b3.jpg
 
 ## Body Velvet Petal (BDPR 20)
-- Body liền thân đỏ đô phối kem cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa. Mềm mại, dễ mặc, sản xuất tại Việt Nam.
+- Body liền thân đỏ đô phối kem cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa. Mềm mại, dễ mặc.
 - Ảnh: https://kids.cabynas.com.vn/assets/products/body-velvet-petal-1.jpg
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/bdpr20-s.jpg
 
@@ -22,7 +22,7 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/aduk19-s.jpg
 
 ## Áo dài Nguyệt Cầm (ADNC 03)
-- Màu hồng, 2 lớp: áo trong gấm hoa hồng đậm, áo khoác ngoài voan tơ mỏng nhẹ tay loe. Quần lụa hồng nhạt. Cúc hoa đính ngọc.
+- Màu hồng, 2 lớp: áo trong gấm hoa hồng đậm, áo khoác ngoài voan tơ mỏng nhẹ tay loe. Quần lụa hồng nhạt.
 - Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/adnc03-1.jpg
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/adnc03-s.jpg
 
@@ -32,7 +32,7 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/addh02-s.jpg
 
 ## Áo dài Vân Tường (ADVT 01)
-- Màu hồng phấn, tà nhẹ. Vải tơ thêu hoa tinh tế. Nút thắt kết hoa.
+- Màu hồng phấn, tà nhẹ. Vải tơ thêu hoa tinh tế.
 - Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/advt01-1.jpg
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/advt01-s.jpg
 
@@ -42,7 +42,7 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/admc07-s.jpg
 
 ## Áo dài Uyển Chi (ADUC 08)
-- Màu đỏ đô, tay loe. Vải voan thêu bướm và hoa trắng. Quần lụa đỏ. Cúc tết đỏ.
+- Màu đỏ đô, tay loe. Vải voan thêu bướm và hoa trắng. Quần lụa đỏ.
 - Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/aduc08-1.jpg
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/aduc08-s.jpg
 
