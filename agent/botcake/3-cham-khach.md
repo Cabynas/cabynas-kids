@@ -1,7 +1,9 @@
 # Nhắc khách (Botcake, Kịch bản chăm sóc "Nhac khach 8h-22h")
 Quy luật "Khach moi vao cham khach": khách nhắn tin lần đầu trong ngày thì vào kịch bản. Chỉ gửi từ 8 giờ đến 22 giờ. "Tự động bám đuổi" của AI đã tắt vì không có giờ nghỉ đêm.
-- Tin 1, sau 3 giờ, luồng "Nhac khach chua mua": khách chưa để lại số điện thoại, đã im lặng trên 1 giờ, không có thẻ "Cần người" hay "Ngừng nhắn".
-- Tin 2, sau 19 giờ, luồng "Cham khach da mua": khách đã để lại số điện thoại, nhắn lần cuối chưa quá 24 giờ, không có hai thẻ trên.
+- Tin 1, sau 1 giờ, luồng "Nhac khach chua mua": khách chưa để lại số điện thoại, đã im lặng trên 30 phút, không có thẻ "Cần người" hay "Ngừng nhắn".
+- Tin 2, sau 6 giờ, luồng "Tin nhắn Kịch bản chăm sóc 4": khách chưa để lại số điện thoại, đã im lặng trên 1 giờ, nhắn lần cuối chưa quá 24 giờ, không có hai thẻ trên. Gợi ý ưu đãi từ 2 bộ và mời xem bộ sưu tập.
+- Tin 3, sau 19 giờ, luồng "Cham khach da mua": khách đã để lại số điện thoại, nhắn lần cuối chưa quá 24 giờ, không có hai thẻ trên.
+Giờ tính từ lúc khách vào kịch bản, không phải từ tin cuối của khách.
 Facebook chỉ cho nhắn trong 24 giờ kể từ tin cuối của khách. Nhắn sau mốc đó phải dùng tin trả phí, cần Anh duyệt.
 
 # Trường hợp đặc biệt
@@ -12,7 +14,8 @@ Facebook chỉ cho nhắn trong 24 giờ kể từ tin cuối của khách. Nh�
 Luồng "Bao nguoi truc" chờ 10 giây rồi mới gửi, để câu trả lời của AI tới trước.
 
 # Cấu hình > Hội thoại Pancake
-Nhân viên trả lời trên Pancake thì bot và AI dừng 2 giờ với khách đó.
+Nhân viên trả lời trên Pancake thì bot và AI dừng 15 phút với khách đó, sau đó khách nhắn tiếp thì AI trả lời.
+Bot gửi không được: hội thoại tự thành chưa đọc để người vào trả lời.
 Hội thoại AI đã trả lời: đánh dấu đã đọc. Khách cần người: chưa đọc, có thẻ "Cần người". Xử lý xong thì nhân viên gỡ thẻ.
 
 # Khi thử AI
