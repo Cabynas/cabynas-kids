@@ -2,6 +2,10 @@
 Mỗi bộ áo dài gồm áo và quần, có thêm gì thì ghi ở từng mẫu.
 Khách xin thêm ảnh áo dài: đổi "chuan-1" cuối link thành "chuan-2", "chuan-3".
 
+## Bộ sưu tập (tất cả mẫu đang bán)
+- Gửi khi khách muốn xem thêm mẫu, kèm câu: Dạ em gửi Anh/chị bộ sưu tập Tết của Cabynas Kids ạ. Anh/chị ưng mẫu nào nhắn em tên hoặc mã, em báo giá và chọn size cho bé ngay ạ.
+- Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bce3f7/agent/bst/bst-1.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bce3f7/agent/bst/bst-2.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/8bce3f7/agent/bst/bst-3.jpg
+
 ## Body Velvet Petal (BDPR 20)
 - Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa đỏ đô. Màu đỏ đô phối kem, sản xuất tại Việt Nam. Hợp diện Tết, lễ hội, mềm mại, dễ mặc. Size 1: 5–7kg (6–12 tháng), size 2: 7–9kg (1–2 tuổi), size 3: 9–11kg (2–3 tuổi).
 - Ảnh: https://kids.cabynas.com.vn/assets/products/body-velvet-petal-1.jpg , https://kids.cabynas.com.vn/assets/products/body-velvet-petal-2.jpg
