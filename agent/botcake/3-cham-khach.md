@@ -8,7 +8,7 @@ Facebook chỉ cho nhắn trong 24 giờ kể từ tin cuối của khách. Nh�
 1. Khách muốn gặp nhân viên, khiếu nại, báo đã chuyển khoản, huỷ đơn, đổi trả, hỏi đơn đến đâu, mua sỉ, hoặc hỏi điều AI không trả lời được. Gắn thẻ "Cần người", chạy luồng "Bao nguoi truc" (nhắn số gọi khi cần gấp, đánh dấu chưa đọc bên Pancake), dừng AI 2 giờ. (Giữ nguyên câu này: ngày 24/12 đã thử 3 câu khác, thẻ đều không được gắn.)
 2. Khách nói không mua nữa, đã mua chỗ khác, hoặc bảo shop đừng nhắn tin nữa. Gắn thẻ "Ngừng nhắn".
 3. Khách nói đã chuyển khoản, đã thanh toán, đã cọc, hoặc gửi ảnh biên lai. Làm như trường hợp 1.
-4. Khách vẫn đòi bớt giá sau khi đã nghe ưu đãi. Làm như trường hợp 1.
+4. Khách vẫn đòi bớt giá sau khi đã được giảm thêm 50.000đ. Làm như trường hợp 1.
 Luồng "Bao nguoi truc" chờ 10 giây rồi mới gửi, để câu trả lời của AI tới trước.
 
 # Cấu hình > Hội thoại Pancake
