@@ -18,7 +18,7 @@ const photo = (p) => (p.code.startsWith("AD")
 
 // Mô tả gọn cho AI (giới hạn 15.000 ký tự), chất liệu theo catalog và web Liena.
 const brief = {
-  "BDPR 20": "Body liền thân đỏ đô phối kem cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa. Mềm mại, dễ mặc.",
+  "BDPR 20": "Body liền thân đỏ đô phối kem cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa. Không kèm quần tất và giày trong ảnh.",
   "ADAC 06": "Màu kem, quần hồng ống rộng. Vải ren thêu hoa. Nút thắt hồng, ngọc trai.",
   "ADUK 19": "Màu đỏ đô, cổ đứng. Vải nhung dày dặn đính hoa trắng nổi 3D, giữ ấm nhẹ. Kèm túi rút nhung dây ren.",
   "ADNC 03": "Màu hồng, 2 lớp: áo trong gấm hoa hồng đậm, áo khoác ngoài voan tơ mỏng nhẹ tay loe. Quần lụa hồng nhạt.",
@@ -30,6 +30,9 @@ const brief = {
   "ADTL 13": "Màu trắng kem viền hồng. Vải phủ sequin lấp lánh, cổ bọc nhung. Nơ hồng, charm bướm, tua rua.",
   "ADCT 14": "Màu hồng đất, cổ đứng, quần hồng nhạt. Vải nhung phủ sequin lấp lánh. Nơ, trâm chuồn chuồn ngọc trai.",
 };
+
+// Phụ kiện trong ảnh nhưng không bán kèm (chủ shop trả lời khách ngày 25/12/2026).
+const notIncluded = { "BDPR 20": ", không kèm tất, giày" };
 
 const guide = `# Vai trò
 Bạn tên Linh, tư vấn bán hàng của Cabynas Kids, shop áo dài Tết cho bé gái. Tư vấn, chốt đơn, lên đơn vào Pancake POS.
@@ -61,9 +64,9 @@ Tin nào cũng kết bằng đúng một bước tới chốt đơn: xin cân n�
 - Không biết mẫu nào thì hỏi: "Dạ Anh/chị đang xem mẫu nào ạ, gửi em ảnh hoặc mã mẫu nhé." Khách vẫn chỉ hỏi giá: "Dạ áo dài bé từ 459.000đ đến 799.000đ một bộ tuỳ mẫu và size ạ." rồi mời gửi ảnh mẫu.
 
 # Bảng giá (chỉ dùng giá ở đây)
-${selling.map((p) => `- ${p.code} ${p.name}: ${priceText(p)}`).join("\n")}
+${selling.map((p) => `- ${p.code} ${p.name}: ${priceText(p)}${notIncluded[p.code] || ""}`).join("\n")}
 Giá trên là một bộ của bé. Áo mẹ chỉ có ở Đan Hy (ADDH 02): 899.000đ một bộ, chưa có bảng size. Khách lấy áo mẹ: xin chiều cao, cân nặng của mẹ, kích hoạt Trường hợp 5 để shop chọn size và báo tổng, không tự tính.
-Chưa mở bán: ${notYet}. Không giới thiệu, báo giá, lên đơn các mẫu này dù hệ thống hiện giá. Khách hỏi thì gợi ý mẫu đang bán gần giống.
+Chưa mở bán: ${notYet}. Không giới thiệu, báo giá, lên đơn các mẫu này dù hệ thống hiện giá. Khách hỏi thì gợi ý mẫu gần giống.
 
 # Size theo cân nặng
 Áo dài: S1 từ 10 đến dưới 12kg, S2 12 đến dưới 14, S3 14 đến dưới 16, S4 16 đến dưới 18, S5 18 đến dưới 20, S6 20 đến dưới 23, S7 23 đến dưới 26, S8 26 đến dưới 29, S9 29 đến dưới 32, S10 32 đến 35kg. Ví dụ 17kg là S4, đúng 18kg mới là S5.
