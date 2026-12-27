@@ -18,7 +18,7 @@ const photo = (p) => (p.code.startsWith("AD")
 
 // Mô tả gọn cho AI (giới hạn 15.000 ký tự), chất liệu theo catalog và web Liena.
 const brief = {
-  "BDPR 20": "Có 2 màu, cùng giá: thân ren kem trắng (ảnh 1) và thân ren đỏ đô (ảnh 2), cả hai đều cổ và quần đỏ đô. Body liền thân cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa. Không kèm quần tất và giày trong ảnh.",
+  "BDPR 20": "Body liền thân cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô.",
   "ADAC 06": "Màu kem, quần hồng ống rộng. Vải ren thêu hoa. Nút thắt hồng, ngọc trai.",
   "ADUK 19": "Màu đỏ đô, cổ đứng. Vải nhung dày dặn đính hoa trắng nổi 3D, giữ ấm nhẹ. Kèm túi rút nhung dây ren.",
   "ADNC 03": "Màu hồng, 2 lớp: áo trong gấm hoa hồng đậm, áo khoác ngoài voan tơ mỏng nhẹ tay loe. Quần lụa hồng nhạt.",
@@ -173,7 +173,7 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 
 ${selling.map((p) => `## ${p.name} (${p.code})
 - ${brief[p.code]}
-- Ảnh: ${photo(p)}${p.code === "BDPR 20" ? ` , https://kids.cabynas.com.vn/${p.imgs[1]}` : ""}
+- Ảnh${p.code === "BDPR 20" ? " màu kem trắng" : ""}: ${photo(p)}${p.code === "BDPR 20" ? ` , màu đỏ đô: đổi "-1" thành "-2"` : ""}
 - Bảng size: ${sizeImg(p)}
 `).join("\n")}`;
 
