@@ -14,7 +14,7 @@ const SHOP = {
    shape: tee | dress | set | romper | jacket | aodai | pants | hoodie | bag | bow */
 const PRODUCTS = [
   // Áo dài Tết thật (ảnh Liena's Closet, Cabynas Kids là đại lý). price:null = "Liên hệ"
-  {id:118, code:"BDPR 20", alias:"BD01", name:"Body Velvet Petal", price:299000, cats:["hot","new","baby","tet"], shape:"romper", colors:["#7A1230","#F6EEE4"], bg:"#F6EEE4", imgs:["assets/products/body-velvet-petal-1.jpg","assets/products/body-velvet-petal-2.jpg"], sizes:["1","2","3"], desc:"Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa đỏ đô. Màu đỏ đô phối kem, sản xuất tại Việt Nam. Hợp diện Tết, lễ hội, mềm mại, dễ mặc. Size 1: 5–7kg (6–12 tháng), size 2: 7–9kg (1–2 tuổi), size 3: 9–11kg (2–3 tuổi)."},
+  {id:118, code:"BDPR 20", alias:"BD01", name:"Body Velvet Petal", price:299000, cats:["hot","new","baby","tet"], shape:"romper", colors:["#7A1230","#F6EEE4"], bg:"#F6EEE4", imgs:["assets/products/body-velvet-petal-1.jpg","assets/products/body-velvet-petal-2.jpg","assets/products/body-velvet-petal-3.jpg"], colorOpts:[{n:"Tay trắng",hex:"#F6EEE4",img:"assets/products/body-velvet-petal-1.jpg"},{n:"Tay đỏ",hex:"#7A1230",img:"assets/products/body-velvet-petal-2.jpg"}], sizes:["1","2","3"], desc:"Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa đỏ đô. Có 2 màu, phân biệt theo màu tay áo: tay trắng (kem) hoặc tay đỏ đô; quần ren đỏ đô ở cả 2 màu. Sản xuất tại Việt Nam. Hợp diện Tết, lễ hội, mềm mại, dễ mặc. Size 1: 5–7kg (6–12 tháng), size 2: 7–9kg (1–2 tuổi), size 3: 9–11kg (2–3 tuổi)."},
   {id:120, code:"ADAC 06", alias:"CKAD06", name:"Áo dài An Chi", price:659000, price2:799000, cats:["girl","tet","new","hot"], shape:"aodai", colors:["#F3E6D6","#F2B8C6"], bg:"#F8EFE6", imgs:["assets/products/an-chi-1.jpg","assets/products/an-chi-2.jpg","assets/products/an-chi-3.jpg","assets/products/an-chi-4.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài ren thêu hoa màu kem dịu ngọt, điểm nút thắt hồng và ngọc trai. Kèm quần hồng ống rộng. Bé diện Tết, chụp ảnh, đi chúc Tết đều xinh."},
   {id:119, code:"ADUK 19", alias:"CKAD19", name:"Áo dài Uyển Khuê", price:699000, price2:799000, cats:["girl","tet","new"], shape:"aodai", colors:["#8E1520","#FFFFFF"], bg:"#F1DFDB", imgs:["assets/products/uyen-khue-c1.jpg","assets/products/uyen-khue-c2.jpg","assets/products/uyen-khue-c3.jpg","assets/products/uyen-khue-c4.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài nhung đỏ đô đính hoa trắng nổi 3D, cổ đứng cài nút thắt hoa, kèm quần và túi rút nhung dây ren trắng. Nhung dày dặn giữ ấm nhẹ, hợp tiết trời se lạnh dịp Tết, lên ảnh sang trọng."},
   {id:107, code:"ADNC 03", alias:"CKAD03", name:"Áo dài Nguyệt Cầm", price:459000, price2:659000, cats:["girl","tet","new","hot"], shape:"aodai", colors:["#D46A9A","#F6D3E2"], bg:"#F7E4EC", imgs:["assets/products/nguyet-cam-c1.jpg","assets/products/nguyet-cam-c2.jpg","assets/products/nguyet-cam-c3.jpg","assets/products/nguyet-cam-c4.jpg"], sizes:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"], desc:"Áo dài 2 lớp: thân trong gấm hoa hồng đậm, áo ngoài voan hồng mỏng nhẹ tay loe, cúc hoa kết đính ngọc. Kèm quần lụa hồng nhạt. Bé mặc chụp ảnh Tết, đi chúc Tết đều xinh."},
@@ -136,17 +136,19 @@ function specHTML(p){
     <details class="pspec"><summary>Bảng thông số chi tiết (cm)</summary><div class="table-wrap"><table><thead><tr><th>Size</th><th>Cân nặng (kg)</th><th>Dài áo</th><th>Vòng ngực</th><th>Dài tay</th><th>Dài quần</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
 }
 function openQV(id){
-  const p = PRODUCTS.find(x => x.id===id); let size = null, qty = 1;
+  const p = PRODUCTS.find(x => x.id===id); let size = null, qty = 1, color = null;
   $("#qv").innerHTML = `<div class="pic${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p,"main")}${p.imgs&&p.imgs.length>1?`<div class="thumbs">${p.imgs.map(u=>`<img src="${u}" data-big="${u}" alt="">`).join("")}</div>`:""}</div>
     <div class="d">${p.code?`<span class="code">Mã: ${p.code}</span>`:""}<h3>${esc(p.name)}</h3><div class="price"><b id="qvPrice">${priceLabel(p)}</b>${p.old?`<s>${vnd(p.old)}</s>`:""}</div>${p.price2?`<p class="psize-note">Size 1–5: ${vnd(p.price)} · Size 6–10: ${vnd(p.price2)}</p>`:""}
     <p class="desc">${esc(p.desc)}</p>${specHTML(p)}
+    ${p.colorOpts?`<div class="opt"><label>Chọn màu <span style="font-weight:500;color:var(--muted);font-size:13px">(phân biệt theo màu tay áo)</span></label><div class="sizes">${p.colorOpts.map(c=>`<button data-c="${c.n}"><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c.hex};border:1px solid #ccc;margin-right:6px;vertical-align:-1px"></i>${c.n}</button>`).join("")}</div></div>`:""}
     <div class="opt"><label>Chọn size <a href="#size" data-close style="color:var(--peach-d);font-weight:600;font-size:13px">(xem bảng size)</a></label><div class="sizes">${p.sizes.map(s=>`<button data-s="${s}">${s}</button>`).join("")}</div></div>
     <div class="opt"><label>Số lượng</label><div class="qty"><button data-q="-1">−</button><input id="qvQty" value="1" inputmode="numeric"><button data-q="1">+</button></div></div>
     <div class="acts">${p.price==null?`<a class="btn" style="background:#0068FF" href="https://zalo.me/${SHOP.zalo}" target="_blank" rel="noopener">Nhắn Zalo hỏi giá</a><button class="btn ghost" id="addBtn">Thêm vào giỏ</button>`:`<button class="btn" id="addBtn">Thêm vào giỏ</button><button class="btn ghost" id="buyBtn">Mua ngay</button>`}</div></div>`;
   const box = $("#qv");
   box.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { size=b.dataset.s; box.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b)); if(p.price2) $("#qvPrice").textContent = vnd(unitPrice(p,size)); });
+  box.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { color=b.dataset.c; box.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x===b)); const c=p.colorOpts.find(x=>x.n===color); if(c&&box.querySelector(".ph.main")) box.querySelector(".ph.main").src=c.img; });
   box.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { qty=Math.max(1,(+$("#qvQty").value||1)+ +b.dataset.q); $("#qvQty").value=qty; });
-  const add = () => { qty = Math.max(1, +$("#qvQty").value||1); if(!size){ toast("Mẹ chọn size cho bé nhé 💛"); return false; } addCart(p.id,size,qty); $("#modal").hidden=true; return true; };
+  const add = () => { qty = Math.max(1, +$("#qvQty").value||1); if(p.colorOpts&&!color){ toast("Mẹ chọn màu (tay trắng hay tay đỏ) nhé 💛"); return false; } if(!size){ toast("Mẹ chọn size cho bé nhé 💛"); return false; } addCart(p.id,size,qty,color); $("#modal").hidden=true; return true; };
   $("#addBtn").onclick = () => { if(add()) toast("Đã thêm vào giỏ 🧸"); };
   if ($("#buyBtn")) $("#buyBtn").onclick = () => { if(add()) openCart(); };
   box.querySelectorAll("[data-big]").forEach(t => t.onclick = () => box.querySelector(".ph.main").src = t.dataset.big);
@@ -156,7 +158,8 @@ function openQV(id){
 /* ====== Giỏ hàng ====== */
 let cart = JSON.parse(localStorage.getItem("cbk_cart") || "[]");
 const save = () => { localStorage.setItem("cbk_cart", JSON.stringify(cart)); drawCart(); };
-function addCart(id,size,qty){ const f = cart.find(i=>i.id===id&&i.size===size); f ? f.qty+=qty : cart.push({id,size,qty}); save(); }
+function addCart(id,size,qty,c){ const f = cart.find(i=>i.id===id&&i.size===size&&(i.c||null)===(c||null)); f ? f.qty+=qty : cart.push(c?{id,size,qty,c}:{id,size,qty}); save(); }
+const nm = (p,i) => p.name + (i.c ? ` – ${i.c}` : "");
 /* Chính sách Anh chốt 24/12: mua 1 bộ +30.000đ ship. Từ 2 bộ miễn ship và giảm mỗi bộ:
    2 bộ 30.000đ/bộ, 3 bộ 35.000đ/bộ, 4 bộ 40.000đ/bộ, cứ thêm 1 bộ giảm thêm 5.000đ/bộ (mọi mẫu). */
 const SHIP_1 = 30000;
@@ -175,7 +178,7 @@ const lineTotal = (p,i) => p.price==null ? "Liên hệ" : vnd(unitPrice(p,i.size
 function drawCart(){
   $("#cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
   if(!cart.length){ $("#cartBody").innerHTML = `<p class="empty">Giỏ hàng đang trống.<br>Mẹ dạo một vòng chọn đồ cho bé nhé 🌷</p>`; $("#cartFoot").innerHTML=""; return; }
-  $("#cartBody").innerHTML = cart.map((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="ci-row"><div class="thumb${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p)}</div><div><h5>${esc(p.name)}${p.code?` (${p.code})`:""}</h5><small>Size ${i.size} × ${i.qty}</small><div class="price"><b>${lineTotal(p,i)}</b></div></div><button class="rm" data-rm="${k}" aria-label="Xóa">×</button></div>`; }).join("");
+  $("#cartBody").innerHTML = cart.map((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="ci-row"><div class="thumb${p.imgs?" photo":""}" style="background:${p.bg}">${pic(p)}</div><div><h5>${esc(nm(p,i))}${p.code?` (${p.code})`:""}</h5><small>Size ${i.size} × ${i.qty}</small><div class="price"><b>${lineTotal(p,i)}</b></div></div><button class="rm" data-rm="${k}" aria-label="Xóa">×</button></div>`; }).join("");
   const t = sum(), D = deal(), ship = D.ship;
   $("#cartFoot").innerHTML = `<p class="deal-note">🎁 ${D.note}</p>${D.off?`<div class="total" style="font-weight:500;font-size:14px"><span>Ưu đãi ${D.n} bộ</span><span>-${vnd(D.off)}</span></div>`:""}<div class="total" style="font-weight:500;font-size:14px"><span>Phí ship</span><span>${D.shipTxt}</span></div><div class="total"><span>Tổng thanh toán</span><span>${vnd(t-D.off+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" + hàng Liên hệ":""}</span></div>
     <form class="form" id="orderForm"><input name="name" placeholder="Tên người nhận" required><input name="phone" placeholder="Số điện thoại" required pattern="0[0-9]{9}"><input name="addr" placeholder="Địa chỉ nhận hàng" required><textarea name="note" rows="2" placeholder="Ghi chú (cân nặng, chiều cao của bé…)"></textarea><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" type="submit">Đặt hàng</button></form>`;
@@ -190,13 +193,13 @@ $("#cartBtn").onclick = openCart; $("#overlay").onclick = closeCart; document.qu
 async function sendToSheet(fd, lines, t, D){
   if(!SHOP.orderUrl) return false;
   const body = new URLSearchParams({ name:fd.get("name")||"", phone:fd.get("phone")||"", address:fd.get("addr")||"", note:[fd.get("note")||"", D.per?`Ưu đãi ${D.n} bộ (-${D.per/1000}k/bộ, freeship)`:""].filter(Boolean).join(" | "), website:fd.get("website")||"",
-    items: lines.replace(/^- /gm,""), cart: JSON.stringify([...cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {code:p.code||"",name:p.name,size:i.size,qty:i.qty,price:p.price?unitPrice(p,i.size)-D.per:""};}), ...(D.ship?[{code:"SHIP",name:"Phí ship (đơn 1 bộ)",size:"",qty:1,price:D.ship}]:[])]), qty: cart.reduce((s,i)=>s+i.qty,0), total: t, source: sessionStorage.getItem("cbk_src")||"", page: location.href.slice(0,300) });
+    items: lines.replace(/^- /gm,""), cart: JSON.stringify([...cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {code:p.code||"",name:nm(p,i),size:i.size,qty:i.qty,price:p.price?unitPrice(p,i.size)-D.per:""};}), ...(D.ship?[{code:"SHIP",name:"Phí ship (đơn 1 bộ)",size:"",qty:1,price:D.ship}]:[])]), qty: cart.reduce((s,i)=>s+i.qty,0), total: t, source: sessionStorage.getItem("cbk_src")||"", page: location.href.slice(0,300) });
   try{ await fetch(SHOP.orderUrl,{method:"POST",mode:"no-cors",body}); return true; }catch(e){ return false; }
 }
 async function placeOrder(fd){
   const btn=$("#orderForm button[type=submit]"); if(btn){ btn.disabled=true; btn.textContent="Đang gửi đơn…"; }
   const D = deal(), t = sum() - D.off, ship = D.ship;
-  const lines = cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `- ${p.code?p.code+" ":""}${p.name} | size ${i.size} | SL ${i.qty} | ${lineTotal(p,i)}`;}).join("\n");
+  const lines = cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `- ${p.code?p.code+" ":""}${nm(p,i)} | size ${i.size} | SL ${i.qty} | ${lineTotal(p,i)}`;}).join("\n");
   const msg = `ĐƠN HÀNG CABYNAS KIDS\n${lines}\n${D.off?`Ưu đãi ${D.n} bộ (-${vnd(D.per)}/bộ): -${vnd(D.off)}\n`:""}Phí ship: ${D.shipTxt}\nTổng: ${vnd(t+ship)}${cart.some(i=>PRODUCTS.find(p=>p.id===i.id).price==null)?" (chưa gồm hàng giá Liên hệ, shop báo giá sau)":""}\n---\nTên: ${fd.get("name")}\nSĐT: ${fd.get("phone")}\nĐịa chỉ: ${fd.get("addr")}\nGhi chú: ${fd.get("note")||""}`;
   const sent = await sendToSheet(fd, lines, t+ship, D);
   if(sent){ try{ window.fbq&&fbq("track","Purchase",{value:t+ship,currency:"VND"}); }catch(e){} }
