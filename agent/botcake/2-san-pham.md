@@ -7,7 +7,7 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 - Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b1.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b2.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b3.jpg
 
 ## Body Velvet Petal (BDPR 20)
-- Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô.
+- Liền thân, bé 6 tháng–3 tuổi. Ren hoa lót vải trắng không hở, voan tơ, cổ sen nhung đỏ đô.
 - Ảnh màu trắng: https://kids.cabynas.com.vn/assets/products/body-velvet-petal-1.jpg , màu đỏ: đổi "-1" thành "-2"
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/bdpr20-s.jpg
 

@@ -18,7 +18,7 @@ const photo = (p) => (p.code.startsWith("AD")
 
 // Mô tả gọn cho AI (giới hạn 15.000 ký tự), chất liệu theo catalog và web Liena.
 const brief = {
-  "BDPR 20": "Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô.",
+  "BDPR 20": "Liền thân, bé 6 tháng–3 tuổi. Ren hoa lót vải trắng không hở, voan tơ, cổ sen nhung đỏ đô.",
   "ADAC 06": "Màu kem, quần hồng ống rộng. Vải ren thêu hoa. Nút thắt hồng, ngọc trai.",
   "ADUK 19": "Màu đỏ đô, cổ đứng. Vải nhung dày dặn đính hoa trắng nổi 3D, giữ ấm nhẹ. Kèm túi rút nhung dây ren.",
   "ADNC 03": "Màu hồng, 2 lớp: áo trong gấm hoa hồng đậm, áo khoác ngoài voan tơ mỏng nhẹ tay loe. Quần lụa hồng nhạt.",
