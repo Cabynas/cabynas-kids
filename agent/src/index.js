@@ -226,9 +226,9 @@ async function priceCheck(req) {
   if (!text && req.method === "POST") text = (await req.json().catch(() => null))?.san_pham;
   try {
     const items = String(text ?? "").slice(0, 1000).split(/[;,\n]+/).filter((x) => x.trim()).map((line) => {
-      const m = line.trim().match(/^([a-z]{4}\s*\d{2})[\s-]+(?:size\s*)?(s?\d{1,2})(?:\s*x\s*(\d{1,3}))?$/i);
+      const m = line.trim().match(/^([a-z]{4})\s*[dt]?(\d{2})[\s-]+(?:size\s*)?(s?\d{1,2})(?:\s*x\s*(\d{1,3}))?$/i);
       if (!m) throw new Error(`Không đọc được "${line.trim()}". Viết theo mẫu: ADVT 01 S3 x2; BDPR 20 2 x1`);
-      return { ma: m[1], size: m[2], so_luong: Number(m[3] ?? 1) };
+      return { ma: `${m[1]} ${m[2]}`, size: m[3], so_luong: Number(m[4] ?? 1) };
     });
     const q = quote(items);
     return json({ ok: true, so_bo: q.sets, tien_hang: q.goods, giam_moi_bo: offPerSet(q.sets), tong_giam: q.off, phi_ship: q.ship, tong_khach_tra: q.total, noi_dung: describe(q) });

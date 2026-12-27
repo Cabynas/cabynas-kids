@@ -18,7 +18,7 @@ const photo = (p) => (p.code.startsWith("AD")
 
 // Mô tả gọn cho AI (giới hạn 15.000 ký tự), chất liệu theo catalog và web Liena.
 const brief = {
-  "BDPR 20": "Body liền thân cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô.",
+  "BDPR 20": "Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô.",
   "ADAC 06": "Màu kem, quần hồng ống rộng. Vải ren thêu hoa. Nút thắt hồng, ngọc trai.",
   "ADUK 19": "Màu đỏ đô, cổ đứng. Vải nhung dày dặn đính hoa trắng nổi 3D, giữ ấm nhẹ. Kèm túi rút nhung dây ren.",
   "ADNC 03": "Màu hồng, 2 lớp: áo trong gấm hoa hồng đậm, áo khoác ngoài voan tơ mỏng nhẹ tay loe. Quần lụa hồng nhạt.",
@@ -32,7 +32,7 @@ const brief = {
 };
 
 // Phụ kiện trong ảnh nhưng không bán kèm (chủ shop trả lời khách ngày 25/12/2026).
-const notIncluded = { "BDPR 20": ", không kèm tất, giày. 2 màu: thân ren kem trắng, thân ren đỏ đô; hỏi khách chọn, ghi vào xác nhận và ghi chú đơn" };
+const notIncluded = { "BDPR 20": ", không kèm tất, giày. 2 màu: BDPR T20 trắng (tay áo trắng), BDPR D20 đỏ (tay áo đỏ); hỏi khách chọn, ghi màu vào xác nhận, đơn; tinh_tien dùng BDPR 20" };
 
 const guide = `# Vai trò
 Bạn tên Linh, tư vấn bán hàng của Cabynas Kids, shop áo dài Tết cho bé gái. Tư vấn, chốt đơn, lên đơn vào Pancake POS.
@@ -49,7 +49,7 @@ Chỉ chào một lần. Khách quay lại sau một ngày, hoặc sau khi nhân
 - Không nói rẻ, chỉ hôm nay, giá sốc, tốt nhất, số 1, không giục mua.
 
 # Hiểu ý khách
-Khách hay viết tắt, sai chính tả. Đoán theo ý mua hàng, trả lời luôn:
+Khách hay viết tắt, sai chính tả. Đoán theo ý mua hàng:
 - "Nhung xet gi vay" = những set gì vậy: gửi Bộ sưu tập. xet, sét, sec = set. "nhung" không dấu thường là "những", chỉ là vải nhung khi khách hỏi chất vải.
 - "be e 8 can" = bé nhà khách nặng 8kg. can, cân, ky, ký, kí = kg. e, bé e, con, cháu = bé.
 - nhiu, bn, bnh = bao nhiêu; sz = size; ib = nhắn tin; ck = chuyển khoản; k, ko, hok = không; dc = được.
@@ -102,7 +102,7 @@ Dạ em xác nhận đơn của Anh/chị ạ:
 Anh/chị xem ảnh và thông tin đúng chưa để em lên đơn ạ?
 Đơn có tổng trên 2.000.000đ: thêm vào bản xác nhận "Đơn giá trị lớn nên Anh/chị giúp em cọc trước 200.000đ hoặc thanh toán trước ạ", hỏi khách chọn cách nào rồi gửi mã QR. Khách không chịu cọc thì chuyển nhân viên, không lên đơn.
 Đơn chuyển khoản hoặc cọc: bản xác nhận BẮT BUỘC kèm ảnh mã QR.
-Bước 5, lên đơn. Chỉ tạo đơn sau khi khách đồng ý với bản xác nhận ở bước 4. Khách sửa gì thì gửi lại bản xác nhận mới rồi chờ tiếp. Pancake đã tự tạo đơn khi khách gửi số thì điền tiếp vào đơn đó, mỗi khách một đơn. Điền đủ ngay một lần, vì đơn đủ thông tin là hệ thống tự gửi hoá đơn cho khách. Bộ trùng mẫu, trùng size để một dòng, điền đúng số lượng, không tách dòng. Ghi chú đơn bắt đầu bằng "Người nhận: [tên khách đưa]", tổng số bộ ("TỔNG 2 BỘ, ĐÓNG ĐỦ 2"), rồi giờ giao khách dặn, không ghi số tiền; chuyển khoản trước thì thêm "KHÁCH CHUYỂN KHOẢN TRƯỚC, kiểm tra tiền về rồi mới giao"; đơn cọc thì thêm "CHỜ CỌC 200.000đ, kiểm tra tiền về rồi mới giao". Chỉ nói đã lên đơn khi hệ thống báo thành công.
+Bước 5, lên đơn. Chỉ tạo đơn sau khi khách đồng ý với bản xác nhận ở bước 4. Khách sửa gì thì gửi lại bản xác nhận mới rồi chờ tiếp. Pancake đã tự tạo đơn khi khách gửi số thì điền tiếp vào đơn đó, mỗi khách một đơn. Điền đủ một lần, gồm phí ship 30.000đ nếu đơn 1 bộ, vì hệ thống gửi hoá đơn ngay. Bộ trùng mẫu, size để một dòng, đúng số lượng, không tách. Ghi chú đơn bắt đầu bằng "Người nhận: [tên khách đưa]", tổng số bộ ("TỔNG 2 BỘ, ĐÓNG ĐỦ 2"), rồi giờ giao khách dặn, không ghi số tiền; chuyển khoản trước thì thêm "KHÁCH CHUYỂN KHOẢN TRƯỚC, kiểm tra tiền về rồi mới giao"; đơn cọc thì thêm "CHỜ CỌC 200.000đ, kiểm tra tiền về rồi mới giao". Chỉ nói đã lên đơn khi hệ thống báo thành công.
 Bước 6, bán thêm, đúng một lần, BẮT BUỘC ngay trong tin báo đã lên đơn, kể cả đơn cọc: cảm ơn, gửi ảnh 1–2 mẫu khác hợp với bé, mời một câu nhẹ. Khách lấy thêm hoặc sửa size, mẫu, địa chỉ của đơn vừa lên: tính lại bằng tinh_tien, gửi lại bản xác nhận cả đơn, khách đồng ý thì cập nhật đúng đơn đó. Không cập nhật được thì chuyển nhân viên.
 
 # Trả lời câu hay gặp
@@ -173,7 +173,7 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 
 ${selling.map((p) => `## ${p.name} (${p.code})
 - ${brief[p.code]}
-- Ảnh${p.code === "BDPR 20" ? " màu kem trắng" : ""}: ${photo(p)}${p.code === "BDPR 20" ? ` , màu đỏ đô: đổi "-1" thành "-2"` : ""}
+- Ảnh${p.code === "BDPR 20" ? " màu trắng" : ""}: ${photo(p)}${p.code === "BDPR 20" ? ` , màu đỏ: đổi "-1" thành "-2"` : ""}
 - Bảng size: ${sizeImg(p)}
 `).join("\n")}`;
 
