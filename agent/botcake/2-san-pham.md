@@ -7,8 +7,8 @@ Khách xin thêm ảnh áo dài: đổi "-1" cuối link thành "-2", "-3".
 - Ảnh: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b1.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b2.jpg , https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/b3.jpg
 
 ## Body Velvet Petal (BDPR 20)
-- Body liền thân đỏ đô phối kem cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa. Không kèm quần tất và giày trong ảnh.
-- Ảnh: https://kids.cabynas.com.vn/assets/products/body-velvet-petal-1.jpg
+- Có 2 màu, cùng giá: thân ren kem trắng (ảnh 1) và thân ren đỏ đô (ảnh 2), cả hai đều cổ và quần đỏ đô. Body liền thân cho bé 6 tháng–3 tuổi. Vải ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa. Không kèm quần tất và giày trong ảnh.
+- Ảnh: https://kids.cabynas.com.vn/assets/products/body-velvet-petal-1.jpg , https://kids.cabynas.com.vn/assets/products/body-velvet-petal-2.jpg
 - Bảng size: https://raw.githubusercontent.com/Cabynas/cabynas-kids/abd2ba1/i/bdpr20-s.jpg
 
 ## Áo dài An Chi (ADAC 06)
