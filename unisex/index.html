@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabynas Unisex – Áo thun form rộng cho nam, nữ và cặp đôi</title>
+<meta name="description" content="Áo thun unisex Cabynas cotton 250GSM, form rộng, đủ size S đến XXL. 1 áo 299.000đ, 2 áo 490.000đ miễn phí ship. Kiểm hàng trước khi nhận, đổi trả trong 7 ngày.">
+<link rel="canonical" href="https://kids.cabynas.com.vn/unisex/">
+<link rel="icon" href="../assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kids.cabynas.com.vn/unisex/">
+<meta property="og:title" content="Cabynas Unisex – Áo thun form rộng">
+<meta property="og:description" content="1 áo 299.000đ, 2 áo 490.000đ miễn phí ship. Kiểm hàng trước khi nhận.">
+<meta property="og:image" content="https://kids.cabynas.com.vn/unisex/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20">
+<link rel="stylesheet" href="unisex.css?v=1">
+</head>
+<body class="unisex">
+
+<div class="eco">
+  <div class="wrap eco-in">
+    <span>Hệ sinh thái <b>CABYNAS</b>:</span>
+    <a href="./" class="eco-link on">Cabynas Unisex</a>
+    <a href="../" class="eco-link">Cabynas Kids</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap head-in">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <a href="#top" class="logo" aria-label="Cabynas Unisex, đầu trang"><span>Cabynas<em>Unisex</em></span></a>
+    <nav class="nav" id="nav">
+      <a href="#shop" data-filter="all">Tất cả áo</a>
+      <a href="#shop" data-filter="doi">Áo đôi</a>
+      <a href="#shop" data-filter="cute">Dễ thương</a>
+      <a href="#shop" data-filter="catinh">Cá tính</a>
+      <a href="#shop" data-filter="he">Mùa hè</a>
+      <a href="#size">Bảng size</a>
+      <a href="../">Đồ trẻ em</a>
+    </nav>
+    <div class="head-act">
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="lhero" id="top">
+    <div class="wrap lhero-in">
+      <div class="lhero-txt">
+        <h1>Áo thun form rộng,<br><em>mặc riêng hay mặc đôi</em></h1>
+        <p class="lsub">Cotton 250GSM, hình in mặt trước, lưng trơn. Đủ size S đến XXL cho cả nam và nữ.</p>
+        <div class="offer">
+          <div><b>299.000đ</b><span>1 áo</span></div>
+          <div class="best"><b>490.000đ</b><span>2 áo bất kỳ, miễn phí ship</span></div>
+        </div>
+        <div class="lbtns"><a href="#shop" class="btn gold">Chọn áo</a> <a href="#size" class="btn line">Tìm size của bạn</a></div>
+      </div>
+      <button class="lhero-pic" data-qv="CB007" aria-label="Xem mẫu Teddy"><img src="img/cb007-be.webp" width="800" height="1000" alt="Nam và nữ mặc áo Teddy màu be của Cabynas Unisex"></button>
+    </div>
+  </section>
+
+  <section class="wrap block" id="shop">
+    <div class="shop-head">
+      <div><h2 class="serif">Chọn <em>mẫu áo</em></h2><p class="shop-sub" id="shopTitle" aria-live="polite"></p></div>
+      <input id="searchInput" type="search" placeholder="Tìm tên hoặc mã, ví dụ CB027" aria-label="Tìm áo theo tên hoặc mã">
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-filter="all">Tất cả</button>
+      <button data-filter="doi">Áo đôi</button>
+      <button data-filter="cute">Dễ thương</button>
+      <button data-filter="catinh">Cá tính</button>
+      <button data-filter="he">Mùa hè</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Không có mẫu nào khớp. Bạn thử gõ mã áo, hoặc nhắn shop gửi ảnh mẫu bạn đang tìm.</p>
+  </section>
+
+  <section class="wrap block sizesec" id="size">
+    <h2 class="serif">Tìm <em>size của bạn</em></h2>
+    <div class="sizegrid">
+      <form class="fit" id="fit">
+        <div class="fitrow">
+          <label>Chiều cao (cm)<input id="fitH" type="number" inputmode="numeric" min="130" max="210" placeholder="168"></label>
+          <label>Cân nặng (kg)<input id="fitW" type="number" inputmode="numeric" min="30" max="150" placeholder="62"></label>
+        </div>
+        <p class="fitout" id="fitOut" aria-live="polite">Nhập chiều cao và cân nặng để xem size gợi ý.</p>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Size</th><th>Cân nặng</th><th>Cao dưới</th><th>Dài áo</th><th>Ngang áo</th><th>Dài tay</th></tr></thead>
+          <tbody id="sizeRows"></tbody>
+        </table>
+        <p class="sizenote">Số đo tính bằng cm, đo trên áo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block policy">
+    <h2 class="serif">Mua hàng <em>và đổi trả</em></h2>
+    <details open><summary>Cách đặt áo</summary><p>Chọn mẫu, màu và size rồi thêm vào giỏ. Điền tên, số điện thoại, địa chỉ, sau đó gửi tin đơn hàng cho shop qua Messenger hoặc Zalo. Shop xác nhận lại rồi mới gửi hàng.</p></details>
+    <details><summary>Giá và phí ship</summary><p>1 áo 299.000đ, chưa gồm phí ship, shop báo phí khi xác nhận đơn. 2 áo 490.000đ và miễn phí ship. Từ áo thứ 3, mỗi áo thêm 245.000đ, vẫn miễn phí ship. Bạn được chọn khác mẫu, khác màu, khác size.</p></details>
+    <details><summary>Nhận hàng và thanh toán</summary><p>Bạn kiểm hàng trước, đúng mẫu đúng size thì trả tiền cho người giao.</p></details>
+    <details><summary>Đổi trả trong 7 ngày</summary><p>Giữ áo chưa giặt, chưa mặc ra ngoài và quay video lúc mở hàng. Nhắn shop trong 7 ngày kể từ khi nhận để được đổi.</p></details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div><a href="#top" class="logo light"><span>Cabynas<em>Unisex</em></span></a><p>Thuộc hệ sinh thái thời trang CABYNAS.</p></div>
+    <div><h4>Liên hệ</h4><p>Hotline/Zalo: <a href="tel:0385552366">038 555 2366</a></p><p><a href="https://m.me/cabynas" target="_blank" rel="noopener">Nhắn Messenger</a></p><p>23 Bà Triệu, Hoàn Kiếm, Hà Nội</p></div>
+    <div><h4>Hỗ trợ</h4><p><a href="#size">Bảng size</a></p><p><a href="#shop">Tất cả áo</a></p></div>
+    <div><h4>Cho bé</h4><p><a href="../">Cabynas Kids, thời trang trẻ em</a></p></div>
+  </div>
+  <div class="copy">© 2026 Cabynas Unisex.</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Chi tiết áo" hidden>
+  <div class="modal-box"><button class="close" data-close aria-label="Đóng">×</button><div class="qv" id="qv"></div></div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Giỏ hàng" inert>
+  <div class="drawer-head"><h3>Giỏ hàng</h3><button class="close" id="closeCart" aria-label="Đóng giỏ hàng">×</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+<div class="overlay" id="overlay" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="unisex.js?v=1"></script>
+</body>
+</html>
