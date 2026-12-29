@@ -1,0 +1,69 @@
+/* Trang đặt hàng HDCINO: xanh navy, vàng đồng, nền trắng */
+:root{color-scheme:light;--navy:#0e1a2e;--navy2:#1a2b49;--gold:#d9ae62;--bronze:#80571a;--ink:#141b28;--soft:#515b6c;--line:#dcdfe5;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:21px}
+p,dl,dd,ul,fieldset{margin:0;padding:0}ul{list-style:none}fieldset{border:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.demo{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;padding:8px 16px;background:#f3ead9;font-size:14px}
+.demo a{color:var(--ink);padding:8px 0;font-weight:600}.demo a[aria-current]{text-decoration:none;color:var(--bronze)}
+.in{max-width:1120px;margin:auto;padding:clamp(36px,6vw,72px) max(4vw,16px)}
+.hero{background:var(--navy);color:#fff}
+.hero .in{display:grid;gap:26px;padding-block:18px 36px}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}
+.shots img{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;object-fit:cover}
+.dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.dots button{padding:0;border:2px solid transparent;background:none}.dots img{aspect-ratio:1;object-fit:cover;width:100%}
+.dots button[aria-current=true]{border-color:var(--gold)}
+.buy{display:grid;gap:18px;align-content:center}
+.code{color:var(--gold);font-weight:600}
+.price{font-family:var(--serif);font-size:38px;line-height:1.1;font-variant-numeric:lining-nums}
+.price s{font:400 18px "Be Vietnam Pro",sans-serif;color:#aeb7c6;margin-left:12px}
+.lead{color:#d5dbe6}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:1px solid transparent;border-radius:2px;font-weight:600;text-decoration:none;text-align:center}
+.gold{background:var(--gold);color:var(--navy)}.gold:hover{background:#e8c27c}
+.navy{background:var(--navy);color:#fff}.edge{border-color:var(--navy);background:#fff}
+.ok li{padding:9px 0;border-top:1px solid #ffffff26}
+.film .in{display:grid;gap:26px}.film video{width:100%;max-width:380px;margin:auto;background:var(--navy)}
+.mat{display:grid;gap:18px;align-content:center}.mat dt{font-weight:600;margin-top:12px}.mat dd{color:var(--soft)}
+.near{background:#f5f1e9}
+.near ul{display:grid;gap:26px;margin-top:26px}
+.near img{width:100%;aspect-ratio:4/3;object-fit:cover}.near h3{margin:14px 0 4px}
+.tbl{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center}th{background:var(--navy);color:#fff;font-weight:600;font-size:14px}
+tr.on td{background:#f3e3c5;font-weight:600}
+.fit{display:grid;gap:26px}.fitf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+label.f{display:grid;gap:6px;font-weight:600}
+label.f input,label.f textarea{width:100%;min-height:50px;padding:11px 13px;border:1px solid #8f98a8;border-radius:2px;background:#fff;font-weight:400;font-size:16px}
+.say{min-height:3.2em;margin-top:14px;color:var(--bronze);font-weight:600}
+.order{background:var(--navy)}
+.card{background:#fff;padding:clamp(20px,4vw,40px);display:grid;gap:20px;max-width:680px;margin:auto}
+.pick{display:grid;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.pick legend,.pick b{font-weight:600}
+.sz{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sz label{position:relative}.sz input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sz span{display:grid;place-items:center;min-height:48px;border:1px solid #8f98a8;border-radius:2px}
+.sz input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}.sz input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:48px;height:48px;border:1px solid #8f98a8;background:#fff;border-radius:2px;font-size:22px}.qty output{min-width:28px;text-align:center;font-weight:600}
+.add{display:flex;gap:14px;align-items:center;cursor:pointer}.add input{width:24px;height:24px;flex:none;accent-color:var(--navy)}.add img{width:64px;height:76px;object-fit:cover;flex:none}
+.sum p{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.sum .big{font-size:20px;font-weight:600;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.hint{color:var(--bronze)}.err{color:#a3201a;font-weight:600}.hp{position:absolute;left:-9999px}
+.shop{display:grid;gap:30px}.shop dt{font-weight:600;margin-top:14px}.shop dd{color:var(--soft)}
+.shop li{padding:11px 0;border-bottom:1px solid var(--line)}.shop li b{display:block}
+footer{background:var(--navy);color:#d5dbe6}footer .in{display:grid;gap:16px;padding-block:36px}footer img{width:150px}
+footer a{color:#fff;display:inline-block;padding:10px 18px 10px 0}
+.bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px);background:#fff;border-top:1px solid var(--line)}
+.bar b{font-size:20px;display:block;line-height:1.2}.bar span{font-size:14px;color:var(--soft)}
+dialog{width:min(560px,calc(100vw - 32px));border:0;padding:26px;color:var(--ink)}dialog::backdrop{background:#0e1a2ecc}
+dialog textarea{width:100%;margin:14px 0;padding:12px;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:820px){
+.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-block:40px 56px}
+.film .in,.fit,.shop{grid-template-columns:1fr 1fr;gap:56px}.near ul{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

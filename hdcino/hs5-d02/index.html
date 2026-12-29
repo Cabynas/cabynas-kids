@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Sơ mi trắng trơn HS5-D02 | HDCINO</title>
+<meta name="description" content="Sơ mi nam trắng trơn, 799.000đ. Nhận hàng rồi thanh toán, đổi trả trong 7 ngày.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sơ mi trắng trơn HS5-D02 | HDCINO">
+<meta property="og:description" content="Sơ mi nam trắng trơn, 799.000đ. Nhận hàng rồi thanh toán, đổi trả trong 7 ngày.">
+<meta property="og:url" content="https://kids.cabynas.com.vn/hdcino/hs5-d02/">
+<meta property="og:image" content="https://kids.cabynas.com.vn/hdcino/img/hs5-d02-1.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-ma="hs5-d02">
+<nav id="demo" hidden></nav>
+<header class="hero"><div class="in">
+  <div><div class="shots" id="shots" tabindex="0" aria-label="Ảnh sản phẩm"></div><div class="dots" id="dots"></div></div>
+  <div class="buy">
+    <p class="code" data-t="code"></p>
+    <h1 data-t="name"></h1>
+    <p class="price"><span data-t="price"></span><s data-t="old"></s></p>
+    <p class="lead" data-t="lead"></p>
+    <button type="button" class="btn gold" data-go>Đặt hàng, nhận áo rồi trả tiền</button>
+    <ul class="ok"><li>Nhận hàng rồi thanh toán</li><li>Đổi trả trong 7 ngày</li><li>Từ 2 áo: miễn phí giao hàng, giảm 10.000đ mỗi áo</li></ul>
+  </div>
+</div></header>
+<main>
+<section class="film"><div class="in">
+  <video id="film" controls playsinline preload="none" width="720" height="1280"></video>
+  <div class="mat"><h2>Xem kỹ chiếc áo trước khi đặt</h2>
+    <dl><dt>Chất liệu</dt><dd data-t="mat"></dd><dt>Phom dáng</dt><dd>Regular Fit, tay dài</dd><dt>Phối cùng</dt><dd data-t="wear"></dd><dt>Size</dt><dd>38 đến 43</dd></dl>
+    <button type="button" class="btn navy" data-go>Chọn size và đặt hàng</button></div>
+</div></section>
+<section class="near"><div class="in"><h2>Đẹp ở từng chi tiết</h2><ul id="near"></ul></div></section>
+<section><div class="in fit">
+  <div><h2>Quý khách mặc size nào?</h2>
+    <div class="fitf"><label class="f">Chiều cao (cm)<input id="fh" inputmode="decimal" placeholder="172" autocomplete="off"></label><label class="f">Cân nặng (kg)<input id="fw" inputmode="decimal" placeholder="68" autocomplete="off"></label></div>
+    <p class="say" id="say" aria-live="polite">Quý khách nhập chiều cao và cân nặng để xem size gợi ý.</p></div>
+  <div class="tbl"><table><thead><tr><th>Size</th><th>Cao (cm)</th><th>Nặng (kg)</th><th>Vòng ngực áo</th><th>Dài áo</th></tr></thead><tbody id="sizes"></tbody></table></div>
+</div></section>
+<section class="order" id="dat-hang"><div class="in"><form class="card" id="order" novalidate>
+  <h2>Đặt hàng</h2>
+  <fieldset class="pick"><legend><span data-t="name"></span>, chọn size</legend><div class="sz" id="sza"></div>
+    <div class="qty"><b>Số lượng</b><button type="button" data-q="a,-1" aria-label="Bớt một áo">−</button><output id="qa">1</output><button type="button" data-q="a,1" aria-label="Thêm một áo">+</button></div></fieldset>
+  <div class="pick"><label class="add"><input type="checkbox" id="addb"><img id="oimg" alt="" width="64" height="76"><span><b data-t="oname"></b><br><span data-t="oprice"></span></span></label>
+    <div id="more" class="pick" style="border:0;padding:0" hidden><div class="sz" id="szb" role="group" aria-label="Size áo lấy thêm"></div><div class="qty"><b>Số lượng</b><button type="button" data-q="b,-1" aria-label="Bớt một áo">−</button><output id="qb">1</output><button type="button" data-q="b,1" aria-label="Thêm một áo">+</button></div></div></div>
+  <label class="f">Họ và tên<input id="oName" autocomplete="name" maxlength="80"></label>
+  <label class="f">Số điện thoại<input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"></label>
+  <label class="f">Địa chỉ nhận hàng<textarea id="oAddr" rows="2" autocomplete="street-address" maxlength="300"></textarea></label>
+  <label class="f">Ghi chú, nếu có<input id="oNote" autocomplete="off" maxlength="300"></label>
+  <label class="hp" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+  <div class="sum" id="sum" aria-live="polite"></div>
+  <p class="err" id="oErr" role="alert"></p>
+  <button class="btn gold" id="oSend">Đặt hàng, nhận áo rồi trả tiền</button>
+</form></div></section>
+<section><div class="in shop">
+  <div><h2>Giao hàng, đổi trả</h2><dl><dt>Phí giao hàng</dt><dd>30.000đ cho đơn 1 áo, miễn phí từ 2 áo.</dd><dt>Đổi trả trong 7 ngày</dt><dd>Áo chưa mặc, chưa giặt, còn nguyên tem mác.</dd><dt>Ai trả phí giao hàng khi đổi?</dt><dd>Lỗi do HDCINO thì HDCINO chịu. Quý khách muốn đổi size hoặc đổi ý thì Quý khách thanh toán.</dd></dl></div>
+  <div><h2>Cửa hàng trong hệ thống IHDC</h2><ul id="stores"></ul></div>
+</div></section>
+</main>
+<footer><div class="in"><img src="img/logo-day-du.png" alt="HDCINO Premium Fashion by IHDC" width="440" height="357"><p>HDCINO by IHDC, tên thương hiệu mới của thời trang nam HDC Fashion.</p><p><a href="tel:0385552366">Hotline 038 555 2366</a><a href="https://zalo.me/0385552366" target="_blank" rel="noopener">Zalo</a><a href="https://m.me/61597756307327" target="_blank" rel="noopener">Messenger</a></p></div></footer>
+<div class="bar" id="bar"><p><b data-t="price"></b><span data-t="code"></span></p><button type="button" class="btn gold" data-go>Đặt hàng</button></div>
+<dialog id="msg" aria-labelledby="mH"><h2 id="mH"></h2><p id="mP"></p><textarea id="mT" rows="8" readonly aria-label="Nội dung đơn"></textarea><div class="row"><button type="button" class="btn navy" id="mC">Sao chép</button><button type="button" class="btn edge" id="mX">Đóng</button></div><p id="mS" aria-live="polite"></p></dialog>
+<script src="app.js"></script>
+</body></html>
