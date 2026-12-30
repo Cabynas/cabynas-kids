@@ -15,6 +15,7 @@ Website thời trang trẻ em Cabynas Kids (HTML/CSS/JS tĩnh).
 ## Trang đặt hàng HDCINO (`hdcino/`), đặt tạm
 
 - `/hdcino/hs5-d02/` và `/hdcino/hs4-d003/`, tách hẳn khỏi web Cabynas Kids. Đơn vào cùng Google Sheet, cột nguồn ghi "HDCINO trang <mã>".
+- `/hdcino/` là web chung áo, quần HDCINO (file trong `hdcino/shop/`). Link nhanh: `/hdcino/#quan-au`, `/hdcino/#ao-so-mi`, `/hdcino/#<mã viết thường>`. Đơn ghi nguồn "HDCINO web".
 - Thư mục này được xuất tự động từ bản gốc `trang-dat-hang/build.py` của dự án HDCINO, đừng sửa tay. Có tên miền riêng thì đổi `BASE` trong file đó rồi xuất lại.
 
 ## Trang đồng phục HDCINO (`dongphuc/`), đặt tạm
