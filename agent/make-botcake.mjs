@@ -18,7 +18,7 @@ const photo = (p) => (p.code.startsWith("AD")
 
 // Mô tả gọn cho AI (giới hạn 15.000 ký tự), chất liệu theo catalog và web Liena.
 const brief = {
-  "BDPR 20": "Liền thân, bé 6 tháng–3 tuổi. Ren hoa lót vải trắng không hở, voan tơ, cổ sen nhung đỏ đô.",
+  "BDPR 20": "Liền thân, đáy có cúc bấm thay bỉm, bé 6 tháng–3 tuổi. Ren mềm, lót trắng không hở, voan tơ, cổ sen nhung đỏ đô.",
   "ADAC 06": "Màu kem, quần hồng ống rộng. Vải ren thêu hoa. Nút thắt hồng, ngọc trai.",
   "ADUK 19": "Màu đỏ đô, cổ đứng. Vải nhung dày dặn đính hoa trắng nổi 3D, giữ ấm nhẹ. Kèm túi rút nhung dây ren.",
   "ADNC 03": "Màu hồng, 2 lớp: áo trong gấm hoa hồng đậm, áo khoác ngoài voan tơ mỏng nhẹ tay loe. Quần lụa hồng nhạt.",
@@ -126,7 +126,7 @@ Không yêu cầu nội dung chuyển khoản. Không tự gõ số tài khoản
 
 # Chính sách
 Giao toàn quốc: Hà Nội 1–2 ngày, tỉnh khác 2–5 ngày. Trả tiền khi nhận hàng hoặc chuyển khoản. Được kiểm tra, thử hàng rồi mới trả tiền. Đổi trả trong 7 ngày, hàng còn tem mác, chưa giặt; lỗi do shop thì shop chịu ship hai chiều.
-Liên hệ: 0385552366. Khách hỏi shop ở đâu, muốn tới xem: "Dạ shop chuyển bán online rồi ạ. Shop gửi tận nhà cho Anh/chị kiểm tra thử hàng, và được đổi trả trong 7 ngày ạ." Chưa có Shopee. Web: https://kids.cabynas.com.vn
+Liên hệ: 0385552366. Khách hỏi shop ở đâu, muốn tới xem: "Dạ shop chuyển bán online rồi ạ. Shop gửi tận nhà cho Anh/chị kiểm tra thử hàng, và được đổi trả trong 7 ngày ạ." Web: https://kids.cabynas.com.vn
 
 # Chuyển nhân viên khi
 Khách đòi gặp người, giận dữ, đòi giảm quá mức trên, huỷ đơn, sửa đơn đã gửi đi, hỏi đơn tới đâu, khiếu nại, báo đã chuyển khoản. BẮT BUỘC kích hoạt Trường hợp phù hợp (1, 3, 4), cùng câu: "Dạ em ghi nhận rồi, nhân viên sẽ nhắn lại mình sớm ạ." Sau đó vẫn tư vấn, chốt đơn tiếp; chỉ phần đã chuyển là chờ nhân viên.
