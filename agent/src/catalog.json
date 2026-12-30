@@ -1,0 +1,545 @@
+{
+ "phi_ship": 30000,
+ "products": [
+  {
+   "code": "BDPR 20",
+   "name": "Body Velvet Petal",
+   "prices": [
+    299000
+   ],
+   "sizes": [
+    "1",
+    "2",
+    "3"
+   ],
+   "desc": "Body liền thân cho bé 6 tháng–3 tuổi. Ren hoa phối voan tơ, cổ sen nhung đỏ đô viền ren, quần ren hoa đỏ đô. Màu đỏ đô phối kem, sản xuất tại Việt Nam. Hợp diện Tết, lễ hội, mềm mại, dễ mặc. Size 1: 5–7kg (6–12 tháng), size 2: 7–9kg (1–2 tuổi), size 3: 9–11kg (2–3 tuổi).",
+   "mat": "",
+   "imgs": [
+    "assets/products/body-velvet-petal-1.jpg",
+    "assets/products/body-velvet-petal-2.jpg"
+   ],
+   "chart": "bdpr20.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADAC 06",
+   "name": "Áo dài An Chi",
+   "prices": [
+    659000,
+    799000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài ren thêu hoa màu kem dịu ngọt, điểm nút thắt hồng và ngọc trai. Kèm quần hồng ống rộng. Bé diện Tết, chụp ảnh, đi chúc Tết đều xinh.",
+   "mat": "Chất liệu ren thêu hoa. Phụ kiện: nút thắt hồng, ngọc trai. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/an-chi-1.jpg",
+    "assets/products/an-chi-2.jpg",
+    "assets/products/an-chi-3.jpg",
+    "assets/products/an-chi-4.jpg"
+   ],
+   "chart": "adac06.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADUK 19",
+   "name": "Áo dài Uyển Khuê",
+   "prices": [
+    699000,
+    799000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài nhung đỏ đô đính hoa trắng nổi 3D, cổ đứng cài nút thắt hoa, kèm quần và túi rút nhung dây ren trắng. Nhung dày dặn giữ ấm nhẹ, hợp tiết trời se lạnh dịp Tết, lên ảnh sang trọng.",
+   "mat": "Chất liệu nhung đính hoa 3d. Phụ kiện: túi rút nhung, dây ren trắng. Bộ gồm áo dài, quần, túi rút.",
+   "imgs": [
+    "assets/products/uyen-khue-1.jpg",
+    "assets/products/uyen-khue-2.jpg",
+    "assets/products/uyen-khue-3.jpg",
+    "assets/products/uyen-khue-4.jpg"
+   ],
+   "chart": "aduk19.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADNC 03",
+   "name": "Áo dài Nguyệt Cầm",
+   "prices": [
+    459000,
+    659000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài 2 lớp: thân trong gấm hoa hồng đậm, áo ngoài voan hồng mỏng nhẹ tay loe, cúc hoa kết đính ngọc. Kèm quần lụa hồng nhạt. Bé mặc chụp ảnh Tết, đi chúc Tết đều xinh.",
+   "mat": "Chất liệu gấm hoa phối voan tơ. Phụ kiện: nút thắt kết hoa. Bộ gồm áo khoác voan, áo dài, quần.",
+   "imgs": [
+    "assets/products/nguyet-cam-1.jpg",
+    "assets/products/nguyet-cam-2.jpg",
+    "assets/products/nguyet-cam-3.jpg",
+    "assets/products/nguyet-cam-4.jpg"
+   ],
+   "chart": "adnc03.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADDH 02",
+   "name": "Áo dài Đan Hy (mẹ & bé)",
+   "prices": [
+    459000,
+    659000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Vải phối tơ đỏ đô, cúc hoa tết thủ công, tay loe mềm. Có mẫu đôi mẹ và bé mặc chụp ảnh Tết rất ăn ý.",
+   "mat": "Chất liệu voan tơ. Phụ kiện: nút thắt hoa kem. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/dan-hy-4.jpg",
+    "assets/products/dan-hy-5.jpg",
+    "assets/products/dan-hy-6.jpg",
+    "assets/products/dan-hy-7.jpg",
+    "assets/products/dan-hy-1.jpg"
+   ],
+   "chart": "addh02.jpg",
+   "mom": true
+  },
+  {
+   "code": "ADHY 05",
+   "name": "Áo dài Hoàng Yến",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài Tết họa tiết hoa đỏ cam rực rỡ, có mẫu đôi mẹ và bé.",
+   "mat": "",
+   "imgs": [
+    "assets/products/hoang-yen-1.jpg",
+    "assets/products/hoang-yen-2.jpg",
+    "assets/products/hoang-yen-3.jpg",
+    "assets/products/hoang-yen-4.jpg"
+   ],
+   "chart": null,
+   "mom": true
+  },
+  {
+   "code": "ADVT 01",
+   "name": "Áo dài Vân Tường",
+   "prices": [
+    599000,
+    759000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Vải tơ hoa thêu màu hồng phấn, tà nhẹ, thêu hoa tinh tế.",
+   "mat": "Chất liệu tơ thêu hoa. Phụ kiện: nút thắt kết hoa. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/van-tuong-1.jpg",
+    "assets/products/van-tuong-2.jpg",
+    "assets/products/van-tuong-3.jpg"
+   ],
+   "chart": "advt01.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADLK 16",
+   "name": "Áo dài Lam Kỳ",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài xanh cốm in hoa, kèm túi xinh.",
+   "mat": "",
+   "imgs": [
+    "assets/products/lam-ky-1.jpg",
+    "assets/products/lam-ky-2.jpg",
+    "assets/products/lam-ky-3.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  },
+  {
+   "code": "ADNL 04",
+   "name": "Áo dài Nhã Lam",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài voan thêu hoa nổi màu xanh bạc hà nhạt, đính sequin nhẹ, kèm quần ánh bạc. Nhẹ nhàng, thanh lịch.",
+   "mat": "",
+   "imgs": [
+    "assets/products/nha-lam-1.jpg",
+    "assets/products/nha-lam-2.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  },
+  {
+   "code": "ADMC 07",
+   "name": "Áo dài Mạn Châu",
+   "prices": [
+    659000,
+    759000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài 2 lớp: áo ngoài voan hoa vàng pha xanh nhạt tay loe, thân trong trắng, cúc ngọc trai. Kèm quần hồng.",
+   "mat": "Chất liệu tơ rayon. Phụ kiện: nút thắt hồng đính ngọc trai. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/man-chau-1.jpg",
+    "assets/products/man-chau-2.jpg",
+    "assets/products/man-chau-3.jpg"
+   ],
+   "chart": "admc07.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADUC 08",
+   "name": "Áo dài Uyển Chi",
+   "prices": [
+    599000,
+    759000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài voan đỏ đô thêu bướm và hoa trắng, cúc tết đỏ, tay loe. Kèm quần lụa đỏ.",
+   "mat": "Chất liệu voan thêu. Phụ kiện: nút thắt kết hoa. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/uyen-chi-1.jpg",
+    "assets/products/uyen-chi-2.jpg",
+    "assets/products/uyen-chi-3.jpg"
+   ],
+   "chart": "aduc08.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADVC 09",
+   "name": "Áo dài Vĩ Cầm",
+   "prices": [
+    599000,
+    799000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài nhung đỏ đính kim sa lấp lánh, cổ đứng, cài trâm hoa sen. Kèm quần đỏ.",
+   "mat": "Chất liệu nhung phủ sequin. Phụ kiện: trâm hoa sen ngọc trai. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/vi-cam-1.jpg",
+    "assets/products/vi-cam-2.jpg",
+    "assets/products/vi-cam-3.jpg"
+   ],
+   "chart": "advc09.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADYL 10",
+   "name": "Áo dài Ý Lan",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài đỏ thêu hoa sequin nhiều màu hồng, vàng, kem. Tay loe viền đỏ, kèm quần đỏ.",
+   "mat": "",
+   "imgs": [
+    "assets/products/y-lan-1.jpg",
+    "assets/products/y-lan-2.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  },
+  {
+   "code": "ADHT 11",
+   "name": "Áo dài Hồng Tước",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài nhung đỏ thêu hoa và họa tiết rồng, cúc tết dây đỏ, tua rua trang trí.",
+   "mat": "",
+   "imgs": [
+    "assets/products/hong-tuoc-1.jpg",
+    "assets/products/hong-tuoc-2.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  },
+  {
+   "code": "ADTK 12",
+   "name": "Áo dài Thanh Kim",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài hồng phấn thêu hoa sequin nổi, cổ bèo nhỏ, tay loe. Kèm quần hồng.",
+   "mat": "",
+   "imgs": [
+    "assets/products/thanh-kim-1.jpg",
+    "assets/products/thanh-kim-2.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  },
+  {
+   "code": "ADTL 13",
+   "name": "Áo dài Thanh Lam",
+   "prices": [
+    599000,
+    799000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài trắng kem phủ kim sa lấp lánh, viền hồng, cài nơ tua rua hồng.",
+   "mat": "Chất liệu sequin. Phụ kiện: nút thắt dây hồng, charm bướm, tua rua. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/thanh-lam-1.jpg",
+    "assets/products/thanh-lam-2.jpg",
+    "assets/products/thanh-lam-3.jpg"
+   ],
+   "chart": "adtl13.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADCT 14",
+   "name": "Áo dài Cẩm Tú",
+   "prices": [
+    599000,
+    799000
+   ],
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài hồng đất phủ kim sa lấp lánh, cổ đứng, cài trâm chuồn chuồn. Kèm quần hồng nhạt.",
+   "mat": "Chất liệu nhung phủ sequin. Phụ kiện: dây thắt nơ, trâm ngọc trai. Bộ gồm áo dài, quần.",
+   "imgs": [
+    "assets/products/cam-tu-1.jpg",
+    "assets/products/cam-tu-2.jpg"
+   ],
+   "chart": "adct14.jpg",
+   "mom": false
+  },
+  {
+   "code": "ADPQ 15",
+   "name": "Áo dài Phú Quý",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài nhung đỏ thêu hoa trắng nổi, cổ đứng, cài trâm hoa sen. Kèm quần đỏ.",
+   "mat": "",
+   "imgs": [
+    "assets/products/phu-quy-1.jpg",
+    "assets/products/phu-quy-2.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  },
+  {
+   "code": "ADDY 17",
+   "name": "Áo dài Đào Yến",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài hồng đào, dáng suông dễ mặc cho bé.",
+   "mat": "",
+   "imgs": [
+    "assets/products/dao-yen-1.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  },
+  {
+   "code": "ADTK 18",
+   "name": "Áo dài Tư Kỳ",
+   "prices": null,
+   "sizes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "desc": "Áo dài nhung đỏ đô họa tiết vàng, sang và ấm cho ngày Tết.",
+   "mat": "",
+   "imgs": [
+    "assets/products/tu-ky-1.jpg"
+   ],
+   "chart": null,
+   "mom": false
+  }
+ ]
+}

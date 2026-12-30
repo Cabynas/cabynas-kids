@@ -1,0 +1,33 @@
+name = "cabynas-kids-agent"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Khoá ANTHROPIC_API_KEY, AGENT_KEY, PANCAKE_TOKEN, POS_API_KEY nhập trong Cloudflare (Settings > Variables and Secrets), không ghi vào đây.
+[vars]
+ORDER_URL = "https://script.google.com/macros/s/AKfycbxcIXcUsGZHdy4nrIO3PFy61MyqptkElf1b5eOIaTBuzt1sdE0-Lo6ZEIz_CjGQuQLK/exec"
+SITE = "https://kids.cabynas.com.vn"
+# Quá thời gian này thì trả câu "chờ shop chút", câu trả lời thật gửi ở lần gọi sau.
+DEADLINE_MS = "25000"
+DEBOUNCE_MS = "2500"
+MAX_PER_CUSTOMER_DAY = "40"
+MAX_PER_DAY = "800"
+# Trần tiền AI mỗi ngày (USD, giờ Việt Nam). Chạm trần thì khách nhận câu soạn sẵn tới hết ngày.
+MAX_USD_DAY = "3"
+# Pancake: "off" tắt hẳn, "tag" chỉ trả lời hội thoại có thẻ AI, "all" trả lời mọi hội thoại.
+PANCAKE_MODE = "off"
+PANCAKE_PAGE_ID = "1495936620276290"
+PANCAKE_TAG_AI = "AI"
+PANCAKE_TAG_HUMAN = "Cần người"
+# Người của shop vừa nhắn thì agent im bao nhiêu giờ với khách đó.
+PANCAKE_HUMAN_HOURS = "24"
+POS_SHOP_ID = "715210586"
+# CHUYEN_KHOAN (số tài khoản, nhiều dòng) và QR_URL (ảnh mã QR) đặt trong Cloudflare.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cabynas-kids-agent"
+# Không ghi database_id: Cloudflare tự tạo kho dữ liệu ở lần đưa lên đầu tiên.
+
+[triggers]
+crons = ["* * * * *", "0 20 * * *"] # mỗi phút xem Pancake; 3 giờ sáng VN xoá tin nhắn cũ

@@ -1,0 +1,17 @@
+// Bảng dữ liệu, tự tạo khi máy chủ chạy lần đầu.
+export const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS customers(psid TEXT PRIMARY KEY, name TEXT, last_in INTEGER NOT NULL, last_nudge INTEGER NOT NULL DEFAULT 0, nudges INTEGER NOT NULL DEFAULT 0, optout INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, psid TEXT NOT NULL, role TEXT NOT NULL, text TEXT NOT NULL, ts INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS messages_psid ON messages(psid, id)`,
+  `CREATE INDEX IF NOT EXISTS messages_ts ON messages(ts)`,
+  `CREATE TABLE IF NOT EXISTS pending(id INTEGER PRIMARY KEY AUTOINCREMENT, psid TEXT NOT NULL, body TEXT NOT NULL, ts INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, psid TEXT NOT NULL, code TEXT NOT NULL, cart TEXT NOT NULL, total INTEGER NOT NULL, status TEXT NOT NULL, ts INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS orders_psid ON orders(psid, ts)`,
+  `CREATE TABLE IF NOT EXISTS handoffs(id INTEGER PRIMARY KEY AUTOINCREMENT, psid TEXT NOT NULL, reason TEXT NOT NULL, ts INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS usage(day TEXT NOT NULL, psid TEXT NOT NULL, calls INTEGER NOT NULL, PRIMARY KEY(day, psid))`,
+  // Hội thoại Pancake: tin khách đã xử lý (mid), đang giữ từ lúc nào (busy), lần cập nhật đã xem (seen); và các tin agent đã gửi.
+  `CREATE TABLE IF NOT EXISTS pancake(conv TEXT PRIMARY KEY, psid TEXT NOT NULL, mid TEXT NOT NULL, busy INTEGER NOT NULL DEFAULT 0, seen TEXT NOT NULL DEFAULT '')`,
+  `CREATE TABLE IF NOT EXISTS sent(id INTEGER PRIMARY KEY AUTOINCREMENT, conv TEXT NOT NULL, mid TEXT NOT NULL, text TEXT NOT NULL, ts INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS sent_conv ON sent(conv)`,
+  `CREATE TABLE IF NOT EXISTS spend(day TEXT PRIMARY KEY, usd REAL NOT NULL)`,
+];
