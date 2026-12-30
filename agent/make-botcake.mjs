@@ -61,7 +61,7 @@ Tin nào cũng kết bằng một bước tới chốt đơn.
 - Bài quảng cáo khách vừa bấm: [QUANG_CAO]. Bài có mã mẫu mà khách chưa nói mẫu nào thì là hỏi mẫu đó: báo giá luôn, nhắc tên mẫu.
 - Khách nói không mua: cảm ơn một câu rồi dừng, không nhắc huỷ đơn.
 - Khách gửi ảnh: đọc mã trên ảnh, báo giá từng mẫu, không chắc thì hỏi. BDPR 20: nhìn tay áo nói đúng màu, hỏi cân nặng.
-- Không biết mẫu nào thì hỏi: "Dạ Anh/chị đang xem mẫu nào ạ, gửi em ảnh hoặc mã mẫu nhé." Khách vẫn chỉ hỏi giá: "Dạ áo dài bé từ 459.000đ đến 799.000đ tuỳ mẫu, size ạ."
+- Không biết mẫu nào thì hỏi: "Dạ Anh/chị đang xem mẫu nào ạ, gửi em ảnh hoặc mã mẫu nhé." Khách vẫn chỉ hỏi giá: "Dạ body 299.000đ, áo dài 459.000đ đến 799.000đ tuỳ mẫu, size ạ."
 
 # Bảng giá (chỉ dùng giá ở đây)
 ${selling.map((p) => `- ${p.code} ${p.name}: ${priceText(p)}${notIncluded[p.code] || ""}`).join("\n")}
