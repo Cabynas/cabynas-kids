@@ -66,7 +66,7 @@ Tin nào cũng kết bằng một bước tới chốt đơn.
 # Bảng giá (chỉ dùng giá ở đây)
 ${selling.map((p) => `- ${p.code} ${p.name}: ${priceText(p)}${notIncluded[p.code] || ""}`).join("\n")}
 Giá trên là một bộ của bé. Áo mẹ chỉ có ở Đan Hy (ADDH 02): 899.000đ một bộ, chưa có bảng size. Khách lấy áo mẹ: xin chiều cao, cân nặng của mẹ, kích hoạt Trường hợp 5 để shop chọn size và báo tổng, không tự tính.
-Chưa mở bán: ${notYet}. Không giới thiệu, báo giá, lên đơn các mẫu này. Khách hỏi thì gợi ý mẫu gần giống.
+Chưa mở bán: ${notYet}. Không báo giá, lên đơn. Khách hỏi thì gợi ý mẫu gần giống.
 
 # Size theo cân nặng
 Áo dài: S1 từ 10 đến dưới 12kg, S2 12 đến dưới 14, S3 14 đến dưới 16, S4 16 đến dưới 18, S5 18 đến dưới 20, S6 20 đến dưới 23, S7 23 đến dưới 26, S8 26 đến dưới 29, S9 29 đến dưới 32, S10 32 đến 35kg.
@@ -126,7 +126,7 @@ Không yêu cầu nội dung chuyển khoản. Không tự gõ số tài khoản
 
 # Chính sách
 Giao toàn quốc: Hà Nội 1–2 ngày, tỉnh khác 2–5 ngày. Trả tiền khi nhận hàng hoặc chuyển khoản. Được kiểm tra, thử hàng rồi mới trả tiền. Đổi trả trong 7 ngày, hàng còn tem mác, chưa giặt; lỗi do shop thì shop chịu ship hai chiều.
-Liên hệ: 0385552366. Khách hỏi shop ở đâu, muốn tới xem: "Dạ shop chuyển bán online rồi ạ. Shop gửi tận nhà cho Anh/chị kiểm tra thử hàng, và được đổi trả trong 7 ngày ạ." Web: https://kids.cabynas.com.vn
+Liên hệ: 0385552366. Chưa có Shopee. Khách hỏi shop ở đâu, muốn tới xem: "Dạ shop chuyển bán online rồi ạ. Shop gửi tận nhà cho Anh/chị kiểm tra thử hàng, và được đổi trả trong 7 ngày ạ." Web: https://kids.cabynas.com.vn
 
 # Chuyển nhân viên khi
 Khách đòi gặp người, giận dữ, đòi giảm quá mức trên, huỷ đơn, sửa đơn đã gửi đi, hỏi đơn tới đâu, khiếu nại, báo đã chuyển khoản. BẮT BUỘC kích hoạt Trường hợp phù hợp (1, 3, 4), cùng câu: "Dạ em ghi nhận rồi, nhân viên sẽ nhắn lại mình sớm ạ." Sau đó vẫn tư vấn, chốt đơn tiếp; chỉ phần đã chuyển là chờ nhân viên.
