@@ -21,4 +21,6 @@ Website thời trang trẻ em Cabynas Kids (HTML/CSS/JS tĩnh).
 ## Trang đồng phục HDCINO (`dongphuc/`), đặt tạm
 
 - `/dongphuc/`, tách khỏi web Cabynas Kids. Khách chọn mẫu rồi gửi phiếu báo giá, phiếu vào cùng Google Sheet, cột nguồn ghi "Đồng phục HDCINO".
-- Sửa hotline, link page, mẫu ở đầu `dongphuc/app.js`. Ảnh đặt tên `dongphuc/img/<mã>.webp`. Link thẳng tới mẫu: `/dongphuc/#sm04`.
+- Sửa hotline, link page, mã Meta Pixel, ngành, mẫu ở đầu `dongphuc/app.js`; hình áo minh họa ở `dongphuc/ao.js`. Sửa file nào thì tăng số `?v=` của file đó trong `index.html`.
+- Link cho từng quảng cáo: `/dongphuc/?nganh=` cộng `cong-ty`, `truong-hoc`, `nha-hang`, `spa`, `ca-phe`, `bao-ho`, `y-te`, `doi-nhom`. Thêm `utm_source`, `utm_campaign` thì cột nguồn ghi theo.
+- Ảnh đặt tên `dongphuc/img/<mã>.webp`. Link thẳng tới mẫu: `/dongphuc/#sm04`.

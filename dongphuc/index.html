@@ -2,100 +2,45 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đồng phục HDCINO</title>
-<meta name="claude:search" content="Trang bán hàng đồng phục: xem mẫu sơ mi, polo, đồng phục học sinh, chọn mẫu quan tâm rồi gửi yêu cầu báo giá. Nền trắng, xanh navy và vàng đồng, có ảnh từng mẫu kèm mã. Uniform catalogue and quote request page.">
-<meta name="description" content="May đồng phục công ty, trường học, nhà hàng, đội nhóm. Tư vấn mẫu, in thêu logo theo yêu cầu, báo giá theo số lượng.">
-<meta property="og:title" content="Đồng phục HDCINO: may theo yêu cầu, in thêu logo">
-<meta property="og:description" content="Chọn mẫu, gửi số lượng, nhận báo giá.">
+<meta name="claude:search" content="Trang giới thiệu và nhận báo giá đồng phục cho mọi ngành: chọn ngành, thử màu và tên đơn vị trên áo minh họa, xem mẫu có mã, gửi phiếu báo giá. Màu xanh navy, vàng đồng, nền kem. Uniform landing page with configurator and quote form.">
+<meta name="description" content="Nhận may tất cả các loại đồng phục: công ty, trường học, nhà hàng, spa, quán cà phê, nhà máy, đội nhóm. In, thêu logo theo yêu cầu. Để lại số điện thoại để nhận báo giá.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đồng phục HDCINO: may cho mọi ngành, in thêu logo riêng">
+<meta property="og:description" content="Công ty, trường học, nhà hàng, spa, quán cà phê, đội nhóm. Thử màu áo và nhận báo giá.">
 <meta property="og:image" content="https://kids.cabynas.com.vn/dongphuc/img/og.jpg">
 <meta property="og:url" content="https://kids.cabynas.com.vn/dongphuc/">
+<link rel="canonical" href="https://kids.cabynas.com.vn/dongphuc/">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0e1a2e;--navy2:#1a2b49;--gold:#d9ae62;--bronze:#80571a;--cream:#efe2c6;--pale:#f5f1e9;--ink:#141b28;--serif:"Playfair Display",Georgia,serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",Arial,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2{font-family:var(--serif)}h1{font-size:clamp(34px,5vw,52px);line-height:1.12;font-weight:600;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight:600;text-wrap:balance}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-a{color:inherit}button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none}
-.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
-header .in{display:flex;align-items:center;gap:28px;height:68px}
-header img{height:52px;width:auto}header .in>a:first-child{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--gold);line-height:1.15}
-nav{display:flex;gap:24px;margin-left:auto}nav a{text-decoration:none;font-weight:500;padding:10px 0}
-.call{font-weight:700;color:var(--gold);text-decoration:none;white-space:nowrap;padding:10px 0}
-.hero{background:var(--cream);overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
-.hero .t{padding-block:clamp(40px,7vw,96px)}
-.hero p{font-size:18px;margin:18px 0 28px;max-width:30em}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.hero img{width:100%;max-height:600px;object-fit:contain;object-position:bottom}
-.facts{background:var(--navy);color:#fff}
-.facts ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:26px}
-.facts b{display:block;font-size:18px}
-section{padding-block:clamp(44px,6vw,84px)}
-.lead{max-width:42em;margin-top:12px}
-#loc{display:flex;gap:10px;overflow-x:auto;margin:26px 0;padding:3px}
-#loc button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--pale);color:var(--ink);font-weight:500}
-#loc button[aria-pressed=true]{background:var(--navy);color:#fff}
-#mau{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
-#mau li{display:flex;flex-direction:column;scroll-margin-top:90px}
-#mau li:target .ph{outline:4px solid var(--gold)}
-.ph{aspect-ratio:1;background:#f4f8fe;border-radius:10px;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}.ph img.fit{object-fit:contain}
-#mau h3{font-size:17px;line-height:1.35;margin-top:12px}
-#mau small{font-size:14px;color:#4a5b74;margin-bottom:10px}
-#mau button{margin-top:auto;min-height:44px;border:0;border-radius:8px;background:var(--pale);color:var(--ink);font-weight:700}
-#mau button[aria-pressed=true]{background:var(--navy);color:#fff}
-.note{font-size:14px;color:#4a5b74;margin-top:26px}
-.vai{background:var(--pale)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:center}
-.vai img{width:100%;border-radius:10px;aspect-ratio:5/4;object-fit:cover}
-.vai dl{margin:22px 0 0}.vai dt{font-weight:700;margin-top:16px}.vai dd{margin:0}
-#quy ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px;counter-reset:b}
-#quy li{counter-increment:b;border-top:3px solid var(--gold);padding-top:14px}
-#quy li::before{content:counter(b);display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--bronze);font-family:var(--serif)}
-#quy b{display:block;margin:4px 0}#quy li span{font-size:15px}
-.gia{background:var(--navy2);color:#fff}.gia .two{align-items:start}
-form{background:#fff;color:var(--ink);border-radius:12px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{font-weight:500;font-size:15px}.w{grid-column:1/-1}
-input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;font:inherit;color:inherit;background:#fff;border:1.5px solid #9db2bf;border-radius:8px}
-#hp{position:absolute;left:-9999px}
-#pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-#pick button{min-height:44px;border:0;border-radius:8px;background:var(--pale);color:var(--ink);padding:0 12px;font-size:15px}
-#err{color:#b3261e;font-weight:500}#err:empty{display:none}
-.gia ul.c{margin-top:24px;display:grid;gap:14px}.gia ul.c b{display:block}
-.big{display:inline-block;font-size:clamp(28px,4vw,40px);font-weight:800;text-decoration:none;margin-top:22px}
-footer{background:var(--navy);color:#fff;padding-block:36px 100px}
-footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center}
-footer img{height:130px;width:auto}
-.bar{position:fixed;inset:auto 0 0;display:none;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -1px 0 #dbe6ea;z-index:6}
-.bar a{flex:1;padding:0 8px}.bar .line{color:var(--navy)}
-dialog{border:0;border-radius:12px;padding:28px;max-width:min(440px,calc(100vw - 32px));color:var(--ink)}dialog::backdrop{background:#0b1c3aa0}
-dialog p{margin:12px 0 20px}dialog h2{font-size:26px}
-@media(max-width:1000px){#mau{grid-template-columns:repeat(3,minmax(0,1fr))}#quy ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){nav{display:none}.call{margin-left:auto}.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .in{gap:0}.hero .t{padding-block:36px 20px}.hero img{max-height:360px}
-.facts ul,#mau{grid-template-columns:repeat(2,minmax(0,1fr))}#mau{gap:24px 14px}#mau h3{font-size:16px}#quy ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{display:flex}}
-@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<header><div class="in"><a href="#top"><img src="img/logo-gon.webp" alt="HDCINO" width="440" height="268"><span>Đồng phục</span></a><nav><a href="#san-pham">Mẫu đồng phục</a><a href="#chat-lieu">Chất liệu</a><a href="#quy">Quy trình</a><a href="#bao-gia">Nhận báo giá</a></nav><a class="call" data-tel></a></div></header>
+<link rel="stylesheet" href="style.css?v=2"></head><body>
+<header><div class="in"><a class="lg" href="#top"><img src="img/logo-gon.webp" alt="HDCINO" width="440" height="268"><span>Đồng phục</span></a><nav><a href="#nganh">Ngành nghề</a><a href="#thu">Thử màu áo</a><a href="#san-pham">Mẫu có sẵn</a><a href="#quy">Quy trình</a></nav><a class="call" data-tel></a><a class="btn sm" href="#bao-gia">Nhận báo giá</a></div></header>
 <main id="top">
-<div class="hero"><div class="in"><div class="t"><h1>May đồng phục mang logo của đơn vị bạn</h1><p>Sơ mi, polo, vest, đồng phục học sinh, nhà hàng. Bạn chọn mẫu và cho biết số lượng, HDCINO tư vấn, lên thiết kế rồi gửi báo giá.</p><div class="row"><a class="btn" href="#bao-gia">Nhận báo giá</a><a class="btn line" href="#san-pham">Xem các mẫu</a></div></div><img src="img/hero.webp" alt="Bốn nhân viên mặc đồng phục sơ mi xanh nhạt và quần, chân váy xanh navy"></div></div>
-<div class="facts"><ul class="in"><li><b>In, thêu logo</b>Theo yêu cầu của bạn</li><li><b>Thiết kế theo đơn vị</b>Màu vải, kiểu cổ, vị trí logo</li><li><b>Người lớn và trẻ em</b>Công ty, trường học, đội nhóm</li><li><b>Báo giá theo số lượng</b>Kèm tư vấn mẫu và vải</li></ul></div>
-<section id="san-pham"><div class="in"><h2>Chọn mẫu bạn thích</h2><p class="lead">Bấm “Chọn mẫu” ở một hoặc nhiều mẫu, mã sẽ tự vào phiếu báo giá. Màu vải và logo thay được theo đơn vị của bạn.</p><div id="loc" role="group" aria-label="Lọc theo nhóm"></div><ul id="mau"></ul><p class="note">Logo trên ảnh là của HDC Fashion, tên trước đây của HDCINO. Áo của bạn sẽ in, thêu logo của bạn.</p></div></section>
-<section class="vai" id="chat-lieu"><div class="in two"><img src="img/vai.webp" alt="Dãy áo sơ mi nhiều màu treo trên giá" loading="lazy"><div><h2>Chất vải mặc cả ngày vẫn dễ chịu</h2><dl><dt>Sơ mi sợi tự nhiên</dt><dd>Modal mềm mượt, bamboo bền và giữ màu, sợi bạc hà thoáng khí, sợi sen không cần là ủi.</dd><dt>Sơ mi không đường may</dt><dd>Tay áo, nẹp áo và vạt áo liền mạch. Vải co giãn 4 chiều, áo nhẹ.</dd><dt>Polo thấm hút</dt><dd>Vải thấm hút tốt, có tính năng chống tia UV, hợp đội nhóm và sự kiện ngoài trời.</dd></dl></div></div></section>
-<section id="quy"><div class="in"><h2>Từ ý tưởng đến áo hoàn thiện</h2><ol><li><b>Tư vấn</b><span>Nghe nhu cầu, ngành nghề, số lượng.</span></li><li><b>Chọn mẫu, thiết kế</b><span>Lên mẫu có logo của bạn.</span></li><li><b>Báo giá</b><span>Theo mẫu, vải và số lượng.</span></li><li><b>Ký hợp đồng</b><span>Chốt mẫu và điều khoản.</span></li><li><b>Chọn size</b><span>Lên bảng size cho từng người.</span></li><li><b>Sản xuất</b><span>May, in thêu và giao hàng.</span></li></ol></div></section>
-<section class="gia" id="bao-gia"><div class="in two"><div><h2>Nhận báo giá cho đơn vị của bạn</h2><p class="lead">Để lại vài thông tin, HDCINO gọi lại tư vấn mẫu, vải và giá theo số lượng.</p><a class="big" data-tel></a><ul class="c"><li><b>Trụ sở</b>LK 16, 17 Dạ Hợp, đường Năng Lượng, Hoà Bình</li><li><b>Email</b>HDCgroup2017@gmail.com</li></ul></div>
-<form id="f" novalidate><label>Họ tên<input id="name" name="name" autocomplete="name" maxlength="80"></label><label>Số điện thoại<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="15"></label><label>Tên đơn vị<input id="org" autocomplete="organization" maxlength="120"></label><label>Số lượng dự kiến<input id="qty" type="number" min="1" inputmode="numeric"></label><label class="w">Loại đồng phục<select id="kind"><option>Công ty, văn phòng</option><option>Trường học</option><option>Nhà hàng, khách sạn, cafe</option><option>Spa, thẩm mỹ viện</option><option>Đội nhóm, sự kiện, thể thao</option><option>Bảo hộ lao động</option><option>Bệnh viện, phòng khám</option><option>Khác</option></select></label><div class="w"><b>Mẫu đã chọn</b><div id="pick"></div></div><label class="w">Yêu cầu thêm<textarea id="note" rows="3" maxlength="300" placeholder="Màu áo, vị trí logo, ngày cần hàng"></textarea></label><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p id="err" class="w" role="alert"></p><button class="btn w" id="send">Gửi yêu cầu báo giá</button></form></div></section>
+<div class="hero"><div class="in"><div class="t"><h1 id="h1">Đồng phục cho mọi ngành, mang dấu ấn đơn vị của bạn</h1><p id="hp1">Công ty, trường học, nhà hàng, spa, quán cà phê hay đội nhóm, HDCINO đều nhận làm. May theo mẫu bạn chọn, in hoặc thêu logo riêng.</p><div class="row"><a class="btn" href="#bao-gia">Nhận báo giá</a><a class="btn line" href="#thu">Thử màu áo</a></div></div><div class="pic" id="pic"><img src="img/hero.webp" alt="Bốn nhân viên mặc đồng phục sơ mi xanh nhạt, quần và chân váy xanh navy" width="1119" height="1040" fetchpriority="high"></div></div></div>
+<div class="facts"><ul class="in"><li><b>Từ năm 2017</b>HDC Group thành lập</li><li><b>Trên 100 nhân sự</b>Quy mô HDC Group</li><li><b>In, thêu logo</b>Theo yêu cầu của bạn</li><li><b>Người lớn và trẻ em</b>Nhiều kiểu áo, nhiều size</li></ul></div>
+
+<section id="nganh"><div class="in"><h2>Ngành của bạn mặc gì?</h2><p class="lead">Chọn ngành để xem gợi ý và điền sẵn phiếu báo giá.</p><ul id="ng"></ul></div></section>
+
+<section class="thu" id="thu"><div class="in two"><div class="stage" id="stage" aria-live="polite"></div><div><h2>Thử áo với màu và tên của đơn vị bạn</h2><p class="lead">Chọn kiểu áo, đổi màu, gõ tên hoặc tải logo lên. Phối màu bạn chọn sẽ đi kèm phiếu báo giá.</p>
+<fieldset><legend>Kiểu áo</legend><div id="kieu" class="chips"></div></fieldset>
+<fieldset><legend>Màu chính</legend><div id="mc" class="sw"></div></fieldset>
+<fieldset><legend>Màu phối</legend><div id="mp" class="sw"></div></fieldset>
+<div class="g2"><label>Tên trên áo<input id="ten" maxlength="16" placeholder="Ví dụ: Lotus Spa"></label><label>Hoặc logo của bạn<input id="lgo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label></div>
+<p class="note">Hình vẽ minh họa, áo thật may theo mẫu hai bên chốt. Logo chỉ hiện trên máy của bạn, chưa gửi cho HDCINO. <button type="button" id="xoa" hidden>Bỏ logo</button></p>
+<button type="button" class="btn" id="dung">Báo giá mẫu này</button></div></div></section>
+
+<section id="san-pham"><div class="in"><h2>Mẫu áo có sẵn để chọn</h2><p class="lead">Chọn một hoặc nhiều mẫu, mã sẽ tự vào phiếu báo giá.</p><div id="loc" role="group" aria-label="Lọc theo nhóm"></div><ul id="mau"></ul><button type="button" class="btn line more" id="them"></button><p class="note">Logo trên ảnh là của HDC Fashion, tên trước đây của HDCINO. Áo của bạn sẽ in, thêu logo của bạn.</p></div></section>
+
+<section class="vai" id="chat-lieu"><div class="in two"><div><h2>Chọn vải theo công việc</h2><dl><dt>Ngồi văn phòng, gặp khách</dt><dd>Sơ mi modal mềm mượt, bamboo bền và giữ màu, sợi sen không cần là ủi.</dd><dt>Đứng và di chuyển nhiều</dt><dd>Sơ mi không đường may, vải co giãn 4 chiều, áo nhẹ. Sợi bạc hà thoáng khí.</dd><dt>Hoạt động ngoài trời</dt><dd>Polo thấm hút tốt, có tính năng chống tia UV.</dd></dl></div><img src="img/vai.webp" alt="Dãy áo sơ mi nhiều màu treo trên giá" loading="lazy"></div></section>
+
+<section id="quy"><div class="in"><h2>Sáu bước để có đồng phục</h2><ol><li><b>Tư vấn</b><span>Nghe nhu cầu, ngành nghề, số lượng.</span></li><li><b>Chọn mẫu, thiết kế</b><span>Lên mẫu có logo của bạn.</span></li><li><b>Báo giá</b><span>Theo mẫu, vải và số lượng.</span></li><li><b>Ký hợp đồng</b><span>Chốt mẫu và điều khoản.</span></li><li><b>Chọn size</b><span>Lên bảng size cho từng người.</span></li><li><b>Sản xuất</b><span>May, in thêu và giao hàng.</span></li></ol></div></section>
+
+<section class="gia" id="bao-gia"><div class="in two"><div><h2>Nhận báo giá cho đơn vị của bạn</h2><p class="lead">Chỉ cần tên và số điện thoại. HDCINO gọi lại tư vấn mẫu, vải và giá theo số lượng.</p><a class="big" data-tel></a><p class="row" id="lk"></p></div>
+<form id="f" novalidate><label>Họ tên<input id="name" name="name" autocomplete="name" maxlength="80"></label><label>Số điện thoại<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="15"></label><label>Loại đồng phục<select id="kind"></select></label><label>Số lượng dự kiến<select id="qty"><option value="">Chưa rõ</option><option>Dưới 20</option><option>20 đến 50</option><option>50 đến 100</option><option>100 đến 300</option><option>Trên 300</option></select></label><div class="w" id="pw"><b>Mẫu đã chọn</b><div id="pick"></div></div><details class="w" id="dt"><summary>Thêm tên đơn vị, yêu cầu riêng</summary><label>Tên đơn vị<input id="org" autocomplete="organization" maxlength="120"></label><label>Yêu cầu thêm<textarea id="note" rows="3" maxlength="250" placeholder="Màu áo, vị trí logo, ngày cần hàng"></textarea></label></details><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p id="err" class="w" role="alert"></p><button class="btn w" id="send">Gửi yêu cầu báo giá</button></form></div></section>
+
+<section id="hoi"><div class="in two top"><div><h2>Câu hỏi thường gặp</h2><details><summary>Giá đồng phục tính thế nào?</summary><p>Giá tùy mẫu áo, loại vải, số lượng, cách in hay thêu và số vị trí logo. Gửi phiếu hoặc gọi, HDCINO báo giá theo đúng nhu cầu của bạn.</p></details><details><summary>Ngành của tôi không có trong danh sách thì sao?</summary><p>Vẫn làm được. Bạn chọn “Ngành khác” trong phiếu và mô tả công việc, HDCINO tư vấn kiểu áo phù hợp.</p></details><details><summary>Tôi đã có mẫu riêng, có may theo được không?</summary><p>Có. Bạn gửi ảnh mẫu qua Zalo 038 555 2366 để được tư vấn vải và cách may.</p></details><details><summary>Chưa có file logo thì làm sao?</summary><p>Bạn gửi ảnh chụp logo hoặc tên đơn vị, phần logo sẽ được trao đổi ở bước thiết kế.</p></details><details><summary>Chọn size cho nhiều người thế nào?</summary><p>Sau khi chốt mẫu, hai bên lên bảng size cho từng người trước khi may.</p></details></div><figure><img src="img/tru-so.webp" alt="Mặt tiền trụ sở HDC Group với biển hiệu HDC" loading="lazy" width="1000" height="827"><figcaption><b>Trụ sở HDC Group</b>LK 16, 17 Dạ Hợp, đường Năng Lượng, Hoà Bình</figcaption></figure></div></section>
 </main>
-<footer><div class="in"><img src="img/logo.webp" alt="HDCINO Premium Fashion by IHDC" width="440" height="357"><p>Công ty TNHH HDC Group VN<br>Đồng phục HDCINO by IHDC</p><p id="lk"></p></div></footer>
-<div class="bar"><a class="btn line" data-tel="Gọi ngay"></a><a class="btn" href="#bao-gia" id="bb">Nhận báo giá</a></div>
+<footer><div class="in"><img src="img/logo.webp" alt="HDCINO Premium Fashion by IHDC" width="440" height="357"><p>Công ty TNHH HDC Group VN<br>Đồng phục HDCINO by IHDC</p><p><a data-tel></a><br>HDCgroup2017@gmail.com</p></div></footer>
+<div class="bar"><a class="btn line" data-tel="Gọi"></a><a class="btn line" id="bz" target="_blank" rel="noopener">Zalo</a><a class="btn" href="#bao-gia" id="bb">Nhận báo giá</a></div>
 <dialog id="dg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><button class="btn" id="dx">Đóng</button></dialog>
-<script src="app.js"></script></body></html>
+<script src="ao.js?v=2"></script><script src="app.js?v=2"></script></body></html>
