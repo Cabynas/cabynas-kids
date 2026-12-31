@@ -3,7 +3,7 @@
 const SHOP = {
   live: true,       // false: bản xem thử, KHÔNG gửi đơn. Đổi thành true khi trang lên tên miền thật.
   ship: 30000,      // phí giao hàng cho đơn 1 áo
-  off: 10000,       // giảm mỗi áo khi mua từ 2 áo
+  off: n => n >= 3 ? 20000 : n === 2 ? 10000 : 0,   // giảm mỗi áo theo tổng số áo
   orderUrl: "https://script.google.com/macros/s/AKfycbxcIXcUsGZHdy4nrIO3PFy61MyqptkElf1b5eOIaTBuzt1sdE0-Lo6ZEIz_CjGQuQLK/exec",
 };
 const PRODUCTS = {
@@ -46,9 +46,9 @@ const sizeOf = k => document.querySelector(`[name=size-${k}]:checked`)?.value;
 const lines = () => [{p: P, k: "a"}].concat($("addb").checked ? [{p: O, k: "b"}] : []).map(x => ({...x, q: qty[x.k], size: sizeOf(x.k)}));
 function sum() {
   const L = lines(), n = L.reduce((a, x) => a + x.q, 0), goods = L.reduce((a, x) => a + x.q * x.p.price, 0);
-  const off = n > 1 ? n * SHOP.off : 0, ship = n > 1 ? 0 : SHOP.ship, total = goods - off + ship;
+  const off = n * SHOP.off(n), ship = n > 1 ? 0 : SHOP.ship, total = goods - off + ship;
   $("qa").textContent = qty.a; $("qb").textContent = qty.b;
-  $("sum").innerHTML = `<p><span>Tiền hàng, ${n} áo</span><span>${vnd(goods)}</span></p>${off ? `<p><span>Giảm khi mua từ 2 áo</span><span>-${vnd(off)}</span></p>` : ""}<p><span>Phí giao hàng</span><span>${ship ? vnd(ship) : "Miễn phí"}</span></p><p class="big"><span>Trả khi nhận hàng</span><span>${vnd(total)}</span></p>${n === 1 ? `<p class="hint">Lấy từ 2 áo, Quý khách được miễn phí giao hàng và giảm 10.000đ mỗi áo.</p>` : ""}`;
+  $("sum").innerHTML = `<p><span>Tiền hàng, ${n} áo</span><span>${vnd(goods)}</span></p>${off ? `<p><span>Giảm ${vnd(SHOP.off(n))} mỗi áo</span><span>-${vnd(off)}</span></p>` : ""}<p><span>Phí giao hàng</span><span>${ship ? vnd(ship) : "Miễn phí"}</span></p><p class="big"><span>Trả khi nhận hàng</span><span>${vnd(total)}</span></p>${n === 1 ? `<p class="hint">Lấy từ 2 áo, Quý khách được miễn phí giao hàng và giảm 10.000đ mỗi áo.</p>` : n === 2 ? `<p class="hint">Lấy từ 3 áo, mức giảm là 20.000đ mỗi áo.</p>` : ""}`;
   return {L, n, off, ship, total};
 }
 document.addEventListener("click", e => {
@@ -84,7 +84,7 @@ $("order").addEventListener("submit", async e => {
   $("oErr").textContent = bad ? bad[1] : ""; if (bad) { $(bad[0]).focus(); return; }
   const text = ["ĐƠN HÀNG HDCINO", `Họ tên: ${f.name}`, `Điện thoại: ${f.phone}`, `Địa chỉ: ${f.address}`, f.note && `Ghi chú: ${f.note}`, ...s.L.map(x => `${x.p.code}, ${x.p.name}, size ${x.size}, số lượng ${x.q}`), `Tổng: ${vnd(s.total)}, nhận hàng rồi thanh toán`].filter(Boolean).join("\n");
   if (!SHOP.live) return say("Bản xem thử, đơn chưa được gửi", "Trên trang thật, khách sẽ thấy lời cảm ơn và đơn có nội dung như sau.", text);
-  const rows = s.L.map(x => ({code: x.p.code, name: x.p.name, size: x.size, qty: x.q, price: x.p.price - (s.n > 1 ? SHOP.off : 0)}));
+  const rows = s.L.map(x => ({code: x.p.code, name: x.p.name, size: x.size, qty: x.q, price: x.p.price - SHOP.off(s.n)}));
   if (s.ship) rows.push({code: "SHIP", name: "Phí ship (đơn 1 áo)", size: "", qty: 1, price: s.ship});
   const ad = new URLSearchParams(location.search).get("utm_content");
   const body = new URLSearchParams({...f, website: $("website").value, items: s.L.map(x => `${x.p.code} size ${x.size} x${x.q}`).join("; "), cart: JSON.stringify(rows), qty: s.n, total: s.total, source: `HDCINO trang ${P.code}` + (ad ? `, ads ${ad.slice(0, 60)}` : ""), page: location.href.split(/[?#]/)[0]});

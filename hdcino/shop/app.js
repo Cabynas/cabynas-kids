@@ -2,8 +2,8 @@
 {
 const SHOP = {
   phone: "038 555 2366",
-  ship: 30000,          // phí giao hàng cho đơn 1 áo
-  off: 10000,           // giảm mỗi áo khi mua từ 2 áo
+  ship: 30000,          // phí giao hàng cho đơn 1 món
+  off: n => n >= 3 ? 20000 : n === 2 ? 10000 : 0,   // giảm mỗi món theo tổng số món, áo và quần tính chung
   // Nơi nhận đơn, dùng chung với app quản lý. Đơn từ web này ghi nguồn "HDCINO web".
   orderUrl: "https://script.google.com/macros/s/AKfycbxcIXcUsGZHdy4nrIO3PFy61MyqptkElf1b5eOIaTBuzt1sdE0-Lo6ZEIz_CjGQuQLK/exec",
 };
@@ -11,7 +11,7 @@ const GROUPS = [["tat-ca","Tất cả"],["so-mi","Sơ mi"],["quan","Quần âu"]
 const STORES = [["Hòa Bình","LK 16, 17 Dạ Hợp 6 tầng, đường Năng Lượng"],["Hòa Bình","631 Cù Chính Lan"],["Ba Vì, Hà Nội","334 Tây Đằng"],["Hưng Yên","230 Văn Giang"],["Vĩnh Yên, Vĩnh Phúc","Định Trung"],["Vĩnh Yên, Vĩnh Phúc","Số 106 Mê Linh, Đống Đa"]];
 const PAGE = 16;
 /* Mẫu khách tự đặt được trên web. Mẫu khác có giá thì khách nhắn tin để hỏi hàng còn. Mở bán thêm mẫu nào thì thêm slug vào đây. */
-const SELL = new Set(["hs5-d02", "hs4-d003"]);
+const SELL = new Set(["hs5-d02", "hs4-d003", ...PRODUCTS.filter(p => p.group === "quan" && p.price && p.sizes.length).map(p => p.slug)]);
 const HIDE = new Set(["ca-vat"]);   // nhóm tạm ẩn: cà vạt chưa xác nhận chất liệu
 const FIRST = ["hs5-d02", "hs4-d003", "hqa904dn", "hqa901-kot", "hsmdt607", "hqa03"];   // đứng đầu danh sách, áo quần xen nhau
 const LIST = PRODUCTS.filter(p => !HIDE.has(p.group)).sort((a, b) => (FIRST.indexOf(a.slug) + 1 || 99) - (FIRST.indexOf(b.slug) + 1 || 99));
@@ -33,7 +33,7 @@ try {
 function sums() {
   const n = cart.reduce((a, x) => a + x.qty, 0);
   const goods = cart.reduce((a, x) => a + x.qty * bySlug.get(x.slug).price, 0);
-  const off = n >= 2 ? n * SHOP.off : 0;
+  const off = n * SHOP.off(n);
   const ship = n === 1 ? SHOP.ship : 0;
   return {n, goods, off, ship, total: goods - off + ship};
 }
@@ -79,7 +79,7 @@ function view(p) {
   ${p.desc?.length ? `<div class="txt">${p.desc.map(d => `<p>${esc(d)}</p>`).join("")}</div>` : ""}
   <p class="kv"><b>Loại:</b> ${esc(p.type)}<br><b>Màu:</b> ${esc(p.color)}${p.mat ? `<br><b>Chất liệu:</b> ${esc(p.mat)}` : ""}</p>
   ${p.sizes.length ? `<fieldset><legend>Size</legend><div class="sizes">${p.sizes.map(s => `<label><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("")}</div></fieldset>` : p.group === "ca-vat" ? "" : `<p>Quý khách nhắn mã này để HDCINO báo size đang có.</p>`}
-  ${SELL.has(p.slug) ? `<div class="qty"><button type="button" data-q="-1" aria-label="Bớt một">−</button><output id="vQty">1</output><button type="button" data-q="1" aria-label="Thêm một">+</button></div><p class="err" id="vErr" role="alert"></p><button type="button" class="btn gold" id="add">Thêm vào giỏ</button><button type="button" class="btn edge" id="ask">Nhờ tư vấn size</button><p>1 áo thêm 30.000đ phí giao hàng. Từ 2 áo miễn phí giao hàng, mỗi áo giảm 10.000đ.</p>`
+  ${SELL.has(p.slug) ? `<div class="qty"><button type="button" data-q="-1" aria-label="Bớt một">−</button><output id="vQty">1</output><button type="button" data-q="1" aria-label="Thêm một">+</button></div><p class="err" id="vErr" role="alert"></p><button type="button" class="btn gold" id="add">Thêm vào giỏ</button><button type="button" class="btn edge" id="ask">Nhờ tư vấn size</button><p>1 món thêm 30.000đ phí giao hàng. Từ 2 món miễn phí giao hàng: 2 món giảm 10.000đ mỗi món, từ 3 món giảm 20.000đ mỗi món. Áo và quần tính chung.</p>`
     : `<button type="button" class="btn gold" id="ask">${p.price ? "Nhắn HDCINO đặt mẫu này" : "Nhắn HDCINO báo giá"}</button><p>HDCINO báo ${p.price ? "" : "giá và "}size đang có rồi mới lên đơn. Quý khách nhận hàng rồi thanh toán.</p>`}${VIDEO.has(p.slug) ? `<video class="clip" controls playsinline preload="none" poster="shop/vid/${p.slug}-poster.jpg" src="shop/vid/${p.slug}.mp4" width="720" height="1280" aria-label="Video ${esc(p.name)}"></video>` : ""}</div></div>`;
   const shots = $("shots");
   shots.onscroll = () => { const i = Math.round(shots.scrollLeft / shots.clientWidth); $("viewBody").querySelectorAll(".thumbs button").forEach((b, k) => b.setAttribute("aria-pressed", k === i)); };
@@ -116,14 +116,16 @@ addEventListener("hashchange", route);
 $("view").addEventListener("close", () => { if (cur && location.hash.toLowerCase() === "#" + cur.slug) { try { history.replaceState(null, "", "#san-pham"); } catch {} } });
 
 /* Giỏ hàng và đặt hàng */
+const hasPants = () => cart.some(x => bySlug.get(x.slug).group === "quan");
 function drawCart() {
   try { localStorage.setItem("hdcino-cart", JSON.stringify(cart)); } catch {}
   const s = sums();
   $("cartN").textContent = s.n;
   $("order").hidden = !s.n;
+  $("fitBox").hidden = !hasPants();
   $("cartBody").innerHTML = !s.n ? `<p class="none">Giỏ hàng đang trống. Quý khách chọn mẫu và size để thêm vào giỏ.</p>` :
     cart.map((x, i) => { const p = bySlug.get(x.slug); return `<div class="row"><img src="${img(p)}" alt="" width="72" height="90"><div><b>${esc(p.name)}</b><span>${esc(p.code)}, size ${esc(x.size)}</span><span class="qty"><button type="button" data-d="-1" data-k="${i}" aria-label="Bớt một ${esc(p.code)}">−</button><output>${x.qty}</output><button type="button" data-d="1" data-k="${i}" aria-label="Thêm một ${esc(p.code)}">+</button></span></div><div><span class="sum">${vnd(p.price * x.qty)}</span><button type="button" class="del" data-x="${i}" aria-label="Bỏ ${esc(p.code)} size ${esc(x.size)}">Bỏ</button></div></div>`; }).join("") +
-    `<div class="tot"><p><span>Tiền hàng</span><span>${vnd(s.goods)}</span></p>${s.off ? `<p><span>Ưu đãi từ 2 áo</span><span>-${vnd(s.off)}</span></p>` : ""}<p><span>Phí giao hàng</span><span>${s.ship ? vnd(s.ship) : "Miễn phí"}</span></p><p class="big"><span>Tổng thanh toán</span><span id="total">${vnd(s.total)}</span></p></div>${s.n === 1 ? `<p class="hint">Thêm 1 áo nữa, Quý khách được miễn phí giao hàng và giảm 10.000đ mỗi áo.</p>` : ""}`;
+    `<div class="tot"><p><span>Tiền hàng</span><span>${vnd(s.goods)}</span></p>${s.off ? `<p><span>Giảm ${vnd(SHOP.off(s.n))} mỗi món</span><span>-${vnd(s.off)}</span></p>` : ""}<p><span>Phí giao hàng</span><span>${s.ship ? vnd(s.ship) : "Miễn phí"}</span></p><p class="big"><span>Tổng thanh toán</span><span id="total">${vnd(s.total)}</span></p></div>${s.n === 1 ? `<p class="hint">Thêm 1 món nữa, áo hoặc quần, Quý khách được miễn phí giao hàng và giảm 10.000đ mỗi món.</p>` : s.n === 2 ? `<p class="hint">Thêm 1 món nữa, mức giảm là 20.000đ mỗi món.</p>` : ""}`;
 }
 $("cartBody").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -136,19 +138,19 @@ $("openCart").onclick = () => { drawCart(); $("cart").showModal(); };
 function orderText(f, s) {
   return ["ĐƠN HÀNG HDCINO", `Họ tên: ${f.name}`, `Điện thoại: ${f.phone}`, `Địa chỉ: ${f.address}`, f.note && `Ghi chú: ${f.note}`,
     ...cart.map(x => { const p = bySlug.get(x.slug); return `${p.code}, ${p.name}, size ${x.size}, số lượng ${x.qty}: ${vnd(p.price * x.qty)}`; }),
-    s.off && `Ưu đãi từ 2 áo: -${vnd(s.off)}`, `Phí giao hàng: ${s.ship ? vnd(s.ship) : "miễn phí"}`, `Tổng: ${vnd(s.total)}, nhận hàng rồi thanh toán`].filter(Boolean).join("\n");
+    s.off && `Giảm ${vnd(SHOP.off(s.n))} mỗi món: -${vnd(s.off)}`, `Phí giao hàng: ${s.ship ? vnd(s.ship) : "miễn phí"}`, `Tổng: ${vnd(s.total)}, nhận hàng rồi thanh toán`].filter(Boolean).join("\n");
 }
 let sending = false;
 $("order").onsubmit = async e => {
   e.preventDefault();
   if (sending || !cart.length) return;
-  const f = {name: $("oName").value.trim(), phone: $("oPhone").value.replace(/[\s.\-]/g, "").replace(/^\+84/, "0"), address: $("oAddr").value.trim(), note: $("oNote").value.trim()};
+  const f = {name: $("oName").value.trim(), phone: $("oPhone").value.replace(/[\s.\-]/g, "").replace(/^\+84/, "0"), address: $("oAddr").value.trim(), note: [hasPants() && $("oFit").value.trim() && `Cao, nặng: ${$("oFit").value.trim()}`, $("oNote").value.trim()].filter(Boolean).join(". ")};
   const bad = f.name.length < 2 ? ["oName", "Quý khách vui lòng ghi họ tên."] : !/^0\d{9}$/.test(f.phone) ? ["oPhone", "Số điện thoại cần đủ 10 số, bắt đầu bằng 0."] : f.address.length < 8 ? ["oAddr", "Quý khách vui lòng ghi địa chỉ nhận hàng đầy đủ."] : null;
   $("oErr").textContent = bad ? bad[1] : "";
   if (bad) { $(bad[0]).focus(); return; }
-  const s = sums(), each = s.n >= 2 ? SHOP.off : 0, text = orderText(f, s);
+  const s = sums(), each = SHOP.off(s.n), text = orderText(f, s);
   const rows = cart.map(x => { const p = bySlug.get(x.slug); return {code: p.code, name: p.name, size: x.size, qty: x.qty, price: p.price - each}; });
-  if (s.ship) rows.push({code: "SHIP", name: "Phí ship (đơn 1 áo)", size: "", qty: 1, price: s.ship});
+  if (s.ship) rows.push({code: "SHIP", name: "Phí ship (đơn 1 món)", size: "", qty: 1, price: s.ship});
   const ad = new URLSearchParams(location.search).get("utm_content");
   const body = new URLSearchParams({...f, website: $("website").value, items: cart.map(x => `${bySlug.get(x.slug).code} size ${x.size} x${x.qty}`).join("; "), cart: JSON.stringify(rows), qty: s.n, total: s.total, source: "HDCINO web" + (ad ? `, ads ${ad.slice(0, 60)}` : ""), page: location.href.split(/[?#]/)[0]});
   sending = true; $("oSend").disabled = true; $("oSend").textContent = "Đang gửi đơn";
