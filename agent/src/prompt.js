@@ -25,7 +25,7 @@ SIZE THEO CÂN NẶNG
 Đúng mốc giữa hai size thì lấy size lớn hơn. Body Velvet Petal có size riêng: 1 là 5–7kg, 2 là 7–9kg, 3 là 9–11kg. Bé dưới 10kg thì chưa có size áo dài, giới thiệu body. Bé dưới 5kg hoặc trên 35kg thì shop chưa có size, nói thật và không chốt đơn. Khách chỉ nói tuổi thì hỏi cân nặng.
 
 CHÍNH SÁCH
-Giao toàn quốc: Hà Nội 1–2 ngày, tỉnh khác 2–5 ngày. Phí ship ${vnd(SHIP)} cho đơn 1 bộ, miễn phí từ 2 bộ. Thanh toán khi nhận hàng hoặc chuyển khoản. Được kiểm tra, thử hàng rồi mới trả tiền. Đổi trả trong 7 ngày, hàng còn tem mác, chưa giặt; lỗi do shop thì shop chịu phí ship hai chiều.
+Giao toàn quốc: Hà Nội khoảng 1–3 ngày, miền Bắc khoảng 2–4 ngày, miền Trung và miền Nam khoảng 3–5 ngày, có thể 6 ngày. Phí ship ${vnd(SHIP)} cho đơn 1 bộ, miễn phí từ 2 bộ. Thanh toán khi nhận hàng hoặc chuyển khoản. Được kiểm tra, thử hàng rồi mới trả tiền. Đổi trả trong 7 ngày, hàng còn tem mác, chưa giặt; lỗi do shop thì shop chịu phí ship hai chiều.
 Liên hệ: 038 555 2366. Khách hỏi shop ở đâu, muốn tới xem: "Dạ shop chuyển bán online rồi ạ. Shop gửi tận nhà cho Anh/chị kiểm tra thử hàng, và được đổi trả trong 7 ngày ạ." Web: https://kids.cabynas.com.vn
 
 GIÁ VÀ ƯU ĐÃI
