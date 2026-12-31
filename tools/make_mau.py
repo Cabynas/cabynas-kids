@@ -32,7 +32,7 @@ def spec_html(code):
     return f'<table>{info}</table><ul>{uu}</ul><h3>Bảng thông số (cm)</h3><table class="sp"><tr><th>Size</th><th>Cân nặng (kg)</th><th>Dài áo</th><th>Vòng ngực</th><th>Dài tay</th><th>Dài quần</th></tr>{rows}</table>\n'
 
 def size_txt(code):
-    return "Size S1–S10 (bé 10–35kg)" if code.startswith("AD") else "Size 1–3 (bé 5–11kg)"
+    return "Size S1–S10 (bé 10–35kg)" if code.startswith("AD") else "Size S1–S3 (bé 5–11kg)"
 
 def plabel(p):
     return f'{vnd(p["price"])} (size 1–5) · {vnd(p["price2"])} (size 6–10)' if p.get("price2") else vnd(p["price"])
