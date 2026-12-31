@@ -145,7 +145,10 @@
   {
    "code": "ADHY 05",
    "name": "Áo dài Hoàng Yến",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -166,7 +169,7 @@
     "assets/products/hoang-yen-3.jpg",
     "assets/products/hoang-yen-4.jpg"
    ],
-   "chart": null,
+   "chart": "adhy05.jpg",
    "mom": true
   },
   {
@@ -201,7 +204,10 @@
   {
    "code": "ADLK 16",
    "name": "Áo dài Lam Kỳ",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -221,13 +227,16 @@
     "assets/products/lam-ky-2.jpg",
     "assets/products/lam-ky-3.jpg"
    ],
-   "chart": null,
+   "chart": "adlk16.jpg",
    "mom": false
   },
   {
    "code": "ADNL 04",
    "name": "Áo dài Nhã Lam",
-   "prices": null,
+   "prices": [
+    459000,
+    659000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -246,7 +255,7 @@
     "assets/products/nha-lam-1.jpg",
     "assets/products/nha-lam-2.jpg"
    ],
-   "chart": null,
+   "chart": "adnl04.jpg",
    "mom": false
   },
   {
@@ -339,7 +348,10 @@
   {
    "code": "ADYL 10",
    "name": "Áo dài Ý Lan",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -358,13 +370,16 @@
     "assets/products/y-lan-1.jpg",
     "assets/products/y-lan-2.jpg"
    ],
-   "chart": null,
+   "chart": "adyl10.jpg",
    "mom": false
   },
   {
    "code": "ADHT 11",
    "name": "Áo dài Hồng Tước",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -383,13 +398,16 @@
     "assets/products/hong-tuoc-1.jpg",
     "assets/products/hong-tuoc-2.jpg"
    ],
-   "chart": null,
+   "chart": "adht11.jpg",
    "mom": false
   },
   {
    "code": "ADTK 12",
    "name": "Áo dài Thanh Kim",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -408,7 +426,7 @@
     "assets/products/thanh-kim-1.jpg",
     "assets/products/thanh-kim-2.jpg"
    ],
-   "chart": null,
+   "chart": "adtk12.jpg",
    "mom": false
   },
   {
@@ -471,7 +489,10 @@
   {
    "code": "ADPQ 15",
    "name": "Áo dài Phú Quý",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -490,13 +511,16 @@
     "assets/products/phu-quy-1.jpg",
     "assets/products/phu-quy-2.jpg"
    ],
-   "chart": null,
+   "chart": "adpq15.jpg",
    "mom": false
   },
   {
    "code": "ADDY 17",
    "name": "Áo dài Đào Yến",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -514,13 +538,16 @@
    "imgs": [
     "assets/products/dao-yen-1.jpg"
    ],
-   "chart": null,
+   "chart": "addy17.jpg",
    "mom": false
   },
   {
    "code": "ADTK 18",
    "name": "Áo dài Tư Kỳ",
-   "prices": null,
+   "prices": [
+    599000,
+    799000
+   ],
    "sizes": [
     "S1",
     "S2",
@@ -538,7 +565,7 @@
    "imgs": [
     "assets/products/tu-ky-1.jpg"
    ],
-   "chart": null,
+   "chart": "adtk18.jpg",
    "mom": false
   }
  ]

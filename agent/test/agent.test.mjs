@@ -82,7 +82,7 @@ test("tính tiền đúng các ví dụ trong bảng giá Anh duyệt, lẫn m�
     await chat(`${n}`, "tổng bao nhiêu");
     assert.ok(lastResult().content.endsWith(`Tổng khách trả: ${total}`), lastResult().content);
   }
-  for (const [items, why] of [[[one("ADYL 10", "S3", 1)], /chưa mở bán/], [[one("BDPR 20", "S4", 1)], /không có size/], [[one("ADVT 01", "S3", 11)], /trên 10 bộ/]]) {
+  for (const [items, why] of [[[one("ADZZ 99", "S3", 1)], /Không có mã/], [[one("BDPR 20", "S4", 1)], /không có size/], [[one("ADVT 01", "S3", 11)], /trên 10 bộ/]]) {
     n++; script = [use("tinh_tien", { san_pham: items }), say("Dạ vâng ạ.")];
     await chat(`${n}`, "a");
     assert.match(JSON.stringify(lastResult().content), why);
@@ -207,7 +207,8 @@ test("máy tính tiền cho Botcake: không cần khoá, tính đúng, báo lỗ
   const a = await ask("ADVT 01 S6 x1; aduk19-s5; BDPR 20 size 2 x1");
   assert.deepEqual([a.so_bo, a.tong_giam, a.phi_ship, a.tong_khach_tra], [3, 105000, 0, 1652000]);
   assert.equal((await ask("ADAC 06 S10")).tong_khach_tra, 829000);
-  assert.match((await ask("ADYL 10 S3 x1")).loi, /chưa mở bán.*nhân viên/);
+  assert.deepEqual([(await ask("ADTK 12 S3 x1")).tong_khach_tra, (await ask("ADTK 12 S7 x1")).tong_khach_tra, (await ask("ADTK 12 S3 x2")).tong_khach_tra], [629000, 829000, 1138000]);
+  assert.equal((await ask("ADNL 04 S6 x1")).tong_khach_tra, 689000);
   assert.match((await ask("hai bộ Vân Tường")).loi, /Viết theo mẫu/);
   assert.equal((await ask("")).ok, false);
   const get = await (await mf.dispatchFetch(`http://agent/tinh-tien?san_pham=${encodeURIComponent("ADVT 01 S3 x2")}`)).json();
