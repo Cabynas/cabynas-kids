@@ -1,3 +1,4 @@
+// Bản chuẩn là botcake/1-huong-dan-cho-AI.txt (chép từ Botcake 1/1/2027). File này tạo bản cũ hơn: đừng chạy rồi dán đè lên Botcake.
 // Tạo phần hướng dẫn và tài liệu kiến thức cho AI của Botcake từ cùng một bảng giá với agent.
 // Chạy: QR_URL=<ảnh QR> node make-botcake.mjs <thư mục ghi ra>. Ảnh QR có số tài khoản nên không ghi kết quả vào repo.
 // LƯU Ý: bản AI đang chạy được sửa tay, xem botcake/1-huong-dan-cho-AI.txt. Không dán đè bản do file này tạo ra.
