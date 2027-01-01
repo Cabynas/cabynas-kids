@@ -25,6 +25,12 @@ const catalog = products.map((p) => {
     imgs: p.imgs, chart: sold ? chart : null, mom: p.cats.includes("mom"),
   };
 });
+// Mã giá cũ chỉ dùng cho máy tính tiền, không đưa vào lời dặn AI.
+for (const [code, { goc, gia }] of Object.entries(own.gia_cu ?? {})) {
+  const p = catalog.find((x) => x.code === goc);
+  if (!p?.prices || gia.length !== p.prices.length) throw new Error(`Giá cũ ${code} sai khuôn`);
+  catalog.push({ ...p, code, prices: gia, old: true });
+}
 if (new Set(catalog.map((p) => p.code)).size !== catalog.length) throw new Error("Trùng mã sản phẩm");
 writeFileSync(new URL("./src/catalog.json", import.meta.url), JSON.stringify({ phi_ship: own.phi_ship, products: catalog }, null, 1) + "\n");
 console.log(`${catalog.length} mẫu, ${catalog.filter((p) => p.prices).length} mẫu có giá`);

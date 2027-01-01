@@ -1,7 +1,7 @@
 import { catalog, MAX_SETS, SHIP, vnd } from "./price.js";
 
 const priceText = (p) => (p.prices.length > 1 ? `S1 đến S5 ${vnd(p.prices[0])}, S6 đến S10 ${vnd(p.prices[1])}` : vnd(p.prices[0]));
-const selling = catalog.filter((p) => p.prices).map((p) =>
+const selling = catalog.filter((p) => p.prices && !p.old).map((p) =>
   `- ${p.code} | ${p.name} | ${priceText(p)}${p.mom ? " | có áo mẹ đi đôi (áo mẹ chưa có giá)" : ""} | ${p.desc} ${p.mat}`.trim()).join("\n");
 const notYet = catalog.filter((p) => !p.prices).map((p) => `${p.name} (${p.code})`).join(", ");
 

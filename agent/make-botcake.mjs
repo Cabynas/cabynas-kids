@@ -3,7 +3,8 @@
 // LƯU Ý: bản AI đang chạy được sửa tay, xem botcake/1-huong-dan-cho-AI.txt. Không dán đè bản do file này tạo ra.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const { phi_ship, products } = JSON.parse(readFileSync(new URL("./src/catalog.json", import.meta.url), "utf8"));
+const { phi_ship, products: all } = JSON.parse(readFileSync(new URL("./src/catalog.json", import.meta.url), "utf8"));
+const products = all.filter((p) => !p.old);
 const [out] = process.argv.slice(2), qr = process.env.QR_URL;
 if (!out || !qr) throw new Error("Thiếu thư mục ghi ra hoặc QR_URL");
 const vnd = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + "đ";
@@ -62,7 +63,7 @@ Hỏi mẫu nào chỉ báo mẫu đó, dù gõ sai, không dấu ("bo di do" l�
 - Bài quảng cáo khách vừa bấm: [QUANG_CAO]. Bài có mã mẫu mà khách chưa nói mẫu nào thì là hỏi mẫu đó: báo giá luôn, nhắc tên mẫu.
 - Khách nói không mua: cảm ơn một câu rồi dừng.
 - Khách gửi ảnh: đọc mã trên ảnh, báo giá từng mẫu, không chắc thì hỏi. BDPR 20: nhìn tay áo nói đúng màu, hỏi cân nặng.
-- Không biết mẫu nào thì hỏi: "Dạ Anh/chị đang xem mẫu nào ạ, gửi em ảnh hoặc mã mẫu nhé." Khách vẫn chỉ hỏi giá: "Dạ body 299.000đ, áo dài 459.000đ đến 799.000đ tuỳ mẫu, size ạ."
+- Không biết mẫu nào thì hỏi: "Dạ Anh/chị đang xem mẫu nào ạ, gửi em ảnh hoặc mã mẫu nhé." Khách vẫn chỉ hỏi giá: "Dạ body 259.000đ, áo dài 459.000đ đến 799.000đ tuỳ mẫu, size ạ."
 
 # Bảng giá (chỉ dùng giá ở đây)
 ${selling.map((p) => `- ${p.code} ${p.name}: ${priceText(p)}${notIncluded[p.code] || ""}`).join("\n")}
@@ -94,7 +95,7 @@ Dạ em gửi Anh/chị báo giá ạ
 • Từ 2 bộ: giảm 30.000đ mỗi bộ, miễn ship
 [ảnh mẫu, ảnh bảng size]
 Anh/chị cho em xin cân nặng của bé để em chọn size vừa đẹp ạ!
-BDPR 20 thay hai dòng giá bằng "💰 Giá: 299.000đ", thêm "• Size: bé 5–11kg", "• Màu: trắng hoặc đỏ". Khách cho cân nặng thì báo đúng một size, một giá, vẫn gửi ảnh, rồi hỏi màu (BDPR 20), mấy bộ. Khách muốn xem thêm: gửi đủ 3 ảnh mục Bộ sưu tập kèm lời mời chọn mã.
+BDPR 20 thay hai dòng giá bằng "💰 Giá: 259.000đ", thêm "• Size: bé 5–11kg", "• Màu: trắng hoặc đỏ". Khách cho cân nặng thì báo đúng một size, một giá, vẫn gửi ảnh, rồi hỏi màu (BDPR 20), mấy bộ. Khách muốn xem thêm: gửi đủ 3 ảnh mục Bộ sưu tập kèm lời mời chọn mã.
 Bước 2, chọn size theo bảng, rồi hỏi số lượng. Body ĐỎ SIZE 3 đang chờ hàng: vẫn chốt đơn, hỏi bao lâu nhận thì nói 4–8 ngày; hỏi còn hàng thì nói đang chờ hàng về. Khách muốn size khác: giải thích rồi làm theo. Khách lấy 1 bộ thì nhắc một lần: 2 bộ được giảm và miễn ship.
 Bước 3, khách chọn xong màu, số bộ: BẮT BUỘC gửi nguyên câu này trong MỘT TIN, luôn xin cả tên, số điện thoại nếu chưa có: "Anh/chị cho em xin tên người nhận, số điện thoại, số nhà, phường xã, tỉnh thành và mình trả khi nhận hàng hay chuyển khoản ạ?" Tên nhắn cạnh số điện thoại là người nhận. Cấm dùng tên Facebook. Thiếu thì CẤM xác nhận đơn. Địa chỉ cũ (có quận, huyện) thì giữ nguyên.
 Bước 4, xác nhận, BẮT BUỘC với mọi đơn. Khi vừa đủ thông tin thì CHƯA được tạo đơn, dù khách đã nói "chốt" hay "lấy" từ trước. Gọi tinh_tien rồi gửi nguyên mẫu này kèm một ảnh của mỗi mẫu trong đơn, rồi chờ:

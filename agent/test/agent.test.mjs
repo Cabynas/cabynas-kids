@@ -67,7 +67,7 @@ test("phần dặn AI có đúng giá đã duyệt, không có giá nhập hay s
   const ok = new Set([...Object.values(gia).flat(), phi_ship, 30000, 35000, 40000, 5000]);
   assert.deepEqual(nums.filter((x) => !ok.has(x)), []);
   assert.match(text, /ADVT 01 \| Áo dài Vân Tường \| S1 đến S5 599\.000đ, S6 đến S10 759\.000đ/);
-  assert.match(text, /BDPR 20 \| Body Velvet Petal \| 299\.000đ/);
+  assert.match(text, /BDPR 20 \| Body Velvet Petal \| 259\.000đ/);
   assert.doesNotMatch(text, /\d{11,}/);
 });
 
@@ -76,7 +76,7 @@ test("tính tiền đúng các ví dụ trong bảng giá Anh duyệt, lẫn m�
   for (const [items, total] of [
     [[one("ADVT 01", "S3", 1)], "629.000đ"], [[one("ADVT 01", "S3", 2)], "1.138.000đ"], [[one("ADVT 01", "S3", 3)], "1.692.000đ"],
     [[one("ADVT 01", "S5", 4)], "2.236.000đ"], [[one("ADVT 01", "S5", 5)], "2.770.000đ"],
-    [[one("ADVT 01", "S6", 1), one("ADUK 19", "S5", 1), one("BDPR 20", "S2", 1)], "1.652.000đ"], // 759 + 699 + 299 - 105
+    [[one("ADVT 01", "S6", 1), one("ADUK 19", "S5", 1), one("BDPR 20", "S2", 1)], "1.612.000đ"], // 759 + 699 + 259 - 105
   ]) {
     n++; script = [use("tinh_tien", { san_pham: items }), say("Dạ vâng ạ.")];
     await chat(`${n}`, "tổng bao nhiêu");
@@ -205,7 +205,9 @@ test("chưa cài số tài khoản thì không gửi, và chặn dãy số lạ 
 test("máy tính tiền cho Botcake: không cần khoá, tính đúng, báo lỗi dễ hiểu", async () => {
   const ask = async (san_pham) => (await mf.dispatchFetch("http://agent/tinh-tien", { method: "POST", body: JSON.stringify({ san_pham }) })).json();
   const a = await ask("ADVT 01 S6 x1; aduk19-s5; BDPR 20 size 2 x1");
-  assert.deepEqual([a.so_bo, a.tong_giam, a.phi_ship, a.tong_khach_tra], [3, 105000, 0, 1652000]);
+  assert.deepEqual([a.so_bo, a.tong_giam, a.phi_ship, a.tong_khach_tra], [3, 105000, 0, 1612000]);
+  const body = async (ma, sl) => (await ask(`${ma} 2 x${sl}`)).tong_khach_tra;
+  assert.deepEqual([await body("BDPR 20", 1), await body("BDPR 20", 2), await body("BDCU 20", 1), await body("BDCU 20", 2)], [289000, 458000, 329000, 538000]);
   assert.equal((await ask("ADAC 06 S10")).tong_khach_tra, 829000);
   assert.deepEqual([(await ask("ADTK 12 S3 x1")).tong_khach_tra, (await ask("ADTK 12 S7 x1")).tong_khach_tra, (await ask("ADTK 12 S3 x2")).tong_khach_tra], [629000, 829000, 1138000]);
   assert.equal((await ask("ADNL 04 S6 x1")).tong_khach_tra, 689000);
